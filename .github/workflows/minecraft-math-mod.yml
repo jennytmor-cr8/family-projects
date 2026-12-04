@@ -1,0 +1,36 @@
+name: Build Minecraft math mod
+
+on:
+  push:
+    paths:
+      - 'minecraft-math-mod/**'
+      - '.github/workflows/minecraft-math-mod.yml'
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: minecraft-math-mod
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Smoke-test question and reward generators (plain Java)
+        run: |
+          javac -encoding UTF-8 -d /tmp/out $(find src/main/java/com/family/mathmod/question src/main/java/com/family/mathmod/reward src/test -name '*.java')
+          java -cp /tmp/out com.family.mathmod.CoreSmokeTest
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.10.2
+      - name: Build the mod
+        run: gradle build --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mathmod-jar
+          path: |
+            minecraft-math-mod/build/libs/mathmod-*.jar
+            !minecraft-math-mod/build/libs/*-sources.jar

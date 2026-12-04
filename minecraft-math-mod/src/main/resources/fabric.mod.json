@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "mathmod",
+  "version": "${version}",
+  "name": "Math Practice",
+  "description": "Every few minutes a math question pops up. Answer correctly and pick one of three rewards.",
+  "authors": ["Family"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.family.mathmod.MathMod"],
+    "client": ["com.family.mathmod.client.MathModClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
