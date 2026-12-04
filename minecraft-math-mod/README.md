@@ -3,10 +3,10 @@
 מוד לתרגול חשבון בתוך מיינקראפט. בכניסה לעולם בוחרים נושאים (כמה שרוצים); כל 3–5 דקות קופצת שאלה
 באחד מהנושאים. עונים נכון — בוחרים פרס אחד מתוך שלושה. עונים לא נכון או סוגרים את המסך — לא קורה כלום.
 
-**Minecraft Java 1.21.1 · Fabric Loader ≥ 0.16 · Fabric API · Java 21**
+**Minecraft Java 26.2 · Fabric Loader ≥ 0.20.1 · Fabric API · Java 25**
 
 ## התקנה
-1. התקינו [Fabric](https://fabricmc.net/use/) ל־1.21.1 והוסיפו את [Fabric API](https://modrinth.com/mod/fabric-api).
+1. התקינו [Fabric](https://fabricmc.net/use/) ל־26.2 והוסיפו את [Fabric API](https://modrinth.com/mod/fabric-api).
 2. שימו את `mathmod-1.0.0.jar` בתיקיית `mods`.
 3. **חשוב:** הגדירו את שפת המשחק ל־**עברית** (Options → Language), אחרת הטקסט העברי יוצג הפוך.
    (המשוואות עצמן מוצגות תמיד משמאל לימין.)

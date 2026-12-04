@@ -12,7 +12,7 @@ import java.util.Set;
 
 /**
  * Plain-Java smoke test of the Minecraft-independent core:
- *   javac -d /tmp/out $(find src/main/java/com/family/mathmod/question src/main/java/com/family/mathmod/reward src/test -name '*.java')
+ *   javac -d /tmp/out $(find src/main/java/com/family/mathmod/question src/main/java/com/family/mathmod/reward tools -name '*.java')
  *   java -cp /tmp/out com.family.mathmod.CoreSmokeTest
  */
 public class CoreSmokeTest {

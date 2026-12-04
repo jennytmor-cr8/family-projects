@@ -3,14 +3,14 @@ package com.family.mathmod.client;
 import com.family.mathmod.net.Payloads.ChoosePayload;
 import com.family.mathmod.net.Payloads.RewardPayload;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
-import net.minecraft.client.gui.DrawContext;
-import net.minecraft.client.gui.screen.Screen;
-import net.minecraft.client.gui.widget.ButtonWidget;
-import net.minecraft.item.ItemStack;
-import net.minecraft.item.Items;
-import net.minecraft.registry.Registries;
-import net.minecraft.text.Text;
-import net.minecraft.util.Identifier;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.components.Button;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -22,13 +22,13 @@ class RewardScreen extends Screen {
     private boolean chosen = false;
 
     RewardScreen(RewardPayload payload) {
-        super(Text.literal("תשובה נכונה!"));
+        super(Component.literal("תשובה נכונה!"));
         this.payload = payload;
         for (String e : payload.entries()) {
             String[] parts = e.split("\\|");
-            var item = Registries.ITEM.get(Identifier.of(parts[0]));
+            var item = BuiltInRegistries.ITEM.getValue(Identifier.parse(parts[0]));
             int count = parts.length > 1 ? Integer.parseInt(parts[1]) : 1;
-            stacks.add(item == Items.AIR ? ItemStack.EMPTY : new ItemStack(item, Math.min(count, item.getMaxCount())));
+            stacks.add(item == Items.AIR ? ItemStack.EMPTY : new ItemStack(item, Math.min(count, item.getDefaultMaxStackSize())));
         }
     }
 
@@ -39,10 +39,10 @@ class RewardScreen extends Screen {
         for (int i = 0; i < stacks.size(); i++) {
             ItemStack s = stacks.get(i);
             int idx = i;
-            Text label = s.isEmpty() ? Text.literal("?")
-                    : s.getName().copy().append(Text.literal("  x" + s.getCount()));
-            addDrawableChild(ButtonWidget.builder(label, b -> choose(idx))
-                    .dimensions(cx - 90, y, 200, 24).build());
+            Component label = s.isEmpty() ? Component.literal("?")
+                    : s.getHoverName().copy().append(Component.literal("  x" + s.getCount()));
+            addRenderableWidget(Button.builder(label, b -> choose(idx))
+                    .bounds(cx - 90, y, 200, 24).build());
             y += 30;
         }
     }
@@ -50,7 +50,7 @@ class RewardScreen extends Screen {
     private void choose(int index) {
         chosen = true;
         ClientPlayNetworking.send(new ChoosePayload(index));
-        close();
+        onClose();
     }
 
     @Override
@@ -67,21 +67,21 @@ class RewardScreen extends Screen {
     }
 
     @Override
-    public boolean shouldPause() {
+    public boolean isPauseScreen() {
         return false;
     }
 
     @Override
-    public void render(DrawContext context, int mouseX, int mouseY, float delta) {
-        super.render(context, mouseX, mouseY, delta);
+    public void extractRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
+        super.extractRenderState(context, mouseX, mouseY, delta);
         int cx = width / 2;
-        context.drawCenteredTextWithShadow(textRenderer, title, cx, height / 2 - 70, 0x55FF55);
-        context.drawCenteredTextWithShadow(textRenderer, Text.literal("רצף תשובות נכונות: " + payload.streak()),
+        context.centeredText(font, title, cx, height / 2 - 70, 0x55FF55);
+        context.centeredText(font, Component.literal("רצף תשובות נכונות: " + payload.streak()),
                 cx, height / 2 - 56, 0xFFD27F);
-        context.drawCenteredTextWithShadow(textRenderer, Text.literal("בחרו פרס אחד"), cx, height / 2 - 43, 0xFFFFFF);
+        context.centeredText(font, Component.literal("בחרו פרס אחד"), cx, height / 2 - 43, 0xFFFFFF);
         int y = height / 2 - 30;
         for (ItemStack s : stacks) {
-            if (!s.isEmpty()) context.drawItem(s, cx - 90 - 22, y + 4); // icon left of its button
+            if (!s.isEmpty()) context.item(s, cx - 90 - 22, y + 4); // icon left of its button
             y += 30;
         }
     }

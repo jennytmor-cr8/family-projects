@@ -3,11 +3,11 @@ package com.family.mathmod.client;
 import com.family.mathmod.net.Payloads.*;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
+import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
-import net.minecraft.client.option.KeyBinding;
-import net.minecraft.client.util.InputUtil;
+import com.mojang.blaze3d.platform.InputConstants;
+import net.minecraft.client.KeyMapping;
 import org.lwjgl.glfw.GLFW;
 
 import java.util.ArrayList;
@@ -16,17 +16,19 @@ import java.util.ArrayList;
 public class MathModClient implements ClientModInitializer {
     private static boolean needSync = false;
     private static boolean needOpenTopics = false;
-    private static KeyBinding topicsKey;
+    private static final KeyMapping.Category KEY_CATEGORY = KeyMapping.Category.register(
+            net.minecraft.resources.Identifier.fromNamespaceAndPath("mathmod", "main"));
+    private static KeyMapping topicsKey;
 
     @Override
     public void onInitializeClient() {
-        topicsKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
-                "key.mathmod.topics", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_K, "category.mathmod"));
+        topicsKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
+                "key.mathmod.topics", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_K, KEY_CATEGORY));
 
         ClientPlayNetworking.registerGlobalReceiver(QuestionPayload.ID,
-                (payload, ctx) -> ctx.client().setScreen(new QuestionScreen(payload)));
+                (payload, ctx) -> ctx.client().gui.setScreen(new QuestionScreen(payload)));
         ClientPlayNetworking.registerGlobalReceiver(RewardPayload.ID,
-                (payload, ctx) -> ctx.client().setScreen(new RewardScreen(payload)));
+                (payload, ctx) -> ctx.client().gui.setScreen(new RewardScreen(payload)));
 
         ClientPlayConnectionEvents.JOIN.register((handler, sender, client) -> {
             ClientTopics.load();
@@ -44,12 +46,12 @@ public class MathModClient implements ClientModInitializer {
                 needSync = false;
                 sendTopics();
             }
-            if (needOpenTopics && client.currentScreen == null) {
+            if (needOpenTopics && client.gui.screen() == null) {
                 needOpenTopics = false;
-                client.setScreen(new TopicScreen());
+                client.gui.setScreen(new TopicScreen());
             }
-            while (topicsKey.wasPressed()) {
-                if (client.currentScreen == null) client.setScreen(new TopicScreen());
+            while (topicsKey.consumeClick()) {
+                if (client.gui.screen() == null) client.gui.setScreen(new TopicScreen());
             }
         });
     }

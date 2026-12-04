@@ -13,17 +13,17 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemStack;
-import net.minecraft.item.Items;
-import net.minecraft.registry.Registries;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.MinecraftServer;
-import net.minecraft.server.command.CommandManager;
-import net.minecraft.server.network.ServerPlayerEntity;
-import net.minecraft.sound.SoundCategory;
-import net.minecraft.sound.SoundEvents;
-import net.minecraft.text.Text;
-import net.minecraft.util.Identifier;
+import net.minecraft.commands.Commands;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -49,23 +49,23 @@ public class MathMod implements ModInitializer {
     public void onInitialize() {
         config = MathConfig.load();
 
-        PayloadTypeRegistry.playS2C().register(QuestionPayload.ID, QuestionPayload.CODEC);
-        PayloadTypeRegistry.playS2C().register(RewardPayload.ID, RewardPayload.CODEC);
-        PayloadTypeRegistry.playC2S().register(TopicsPayload.ID, TopicsPayload.CODEC);
-        PayloadTypeRegistry.playC2S().register(AnswerPayload.ID, AnswerPayload.CODEC);
-        PayloadTypeRegistry.playC2S().register(ChoosePayload.ID, ChoosePayload.CODEC);
+        PayloadTypeRegistry.clientboundPlay().register(QuestionPayload.ID, QuestionPayload.CODEC);
+        PayloadTypeRegistry.clientboundPlay().register(RewardPayload.ID, RewardPayload.CODEC);
+        PayloadTypeRegistry.serverboundPlay().register(TopicsPayload.ID, TopicsPayload.CODEC);
+        PayloadTypeRegistry.serverboundPlay().register(AnswerPayload.ID, AnswerPayload.CODEC);
+        PayloadTypeRegistry.serverboundPlay().register(ChoosePayload.ID, ChoosePayload.CODEC);
 
         ServerPlayNetworking.registerGlobalReceiver(TopicsPayload.ID, (p, ctx) -> onTopics(ctx.player(), p));
         ServerPlayNetworking.registerGlobalReceiver(AnswerPayload.ID, (p, ctx) -> onAnswer(ctx.player(), p));
         ServerPlayNetworking.registerGlobalReceiver(ChoosePayload.ID, (p, ctx) -> onChoose(ctx.player(), p));
 
         ServerTickEvents.END_SERVER_TICK.register(MathMod::tick);
-        ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> STATES.remove(handler.player.getUuid()));
+        ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> STATES.remove(handler.getPlayer().getUUID()));
 
         // No damage while a question / reward screen is open.
         ServerLivingEntityEvents.ALLOW_DAMAGE.register((entity, source, amount) -> {
-            if (config.invulnerableWhileOpen && entity instanceof ServerPlayerEntity player) {
-                PlayerState s = STATES.get(player.getUuid());
+            if (config.invulnerableWhileOpen && entity instanceof ServerPlayer player) {
+                PlayerState s = STATES.get(player.getUUID());
                 return s == null || !s.busy();
             }
             return true;
@@ -73,11 +73,11 @@ public class MathMod implements ModInitializer {
 
         // /mathmod ask  -> ask a question right now (needs cheats / op level 2), handy for testing.
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) ->
-                dispatcher.register(CommandManager.literal("mathmod")
-                        .requires(src -> src.hasPermissionLevel(2))
-                        .then(CommandManager.literal("ask").executes(ctx -> {
-                            ServerPlayerEntity player = ctx.getSource().getPlayerOrThrow();
-                            PlayerState s = STATES.get(player.getUuid());
+                dispatcher.register(Commands.literal("mathmod")
+                        .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                        .then(Commands.literal("ask").executes(ctx -> {
+                            ServerPlayer player = ctx.getSource().getPlayerOrException();
+                            PlayerState s = STATES.get(player.getUUID());
                             if (s == null || s.topics.isEmpty() || s.busy()) return 0;
                             ask(player, s);
                             return 1;
@@ -92,8 +92,8 @@ public class MathMod implements ModInitializer {
     }
 
     private static void tick(MinecraftServer server) {
-        for (ServerPlayerEntity player : server.getPlayerManager().getPlayerList()) {
-            PlayerState s = STATES.get(player.getUuid());
+        for (ServerPlayer player : server.getPlayerList().getPlayers()) {
+            PlayerState s = STATES.get(player.getUUID());
             if (s == null || s.topics.isEmpty()) continue;
             if (s.busy()) {
                 if (++s.pendingAge > PENDING_TIMEOUT_TICKS) {
@@ -107,7 +107,7 @@ public class MathMod implements ModInitializer {
         }
     }
 
-    private static void ask(ServerPlayerEntity player, PlayerState s) {
+    private static void ask(ServerPlayer player, PlayerState s) {
         List<Topic> topics = s.topicList();
         Topic topic = topics.get(RANDOM.nextInt(topics.size()));
         Question q = QuestionFactory.generate(topic, RANDOM, config.maxGrade);
@@ -120,8 +120,8 @@ public class MathMod implements ModInitializer {
 
     // ------------------------------------------------------------------ packets
 
-    private static void onTopics(ServerPlayerEntity player, TopicsPayload payload) {
-        PlayerState s = STATES.computeIfAbsent(player.getUuid(), k -> new PlayerState());
+    private static void onTopics(ServerPlayer player, TopicsPayload payload) {
+        PlayerState s = STATES.computeIfAbsent(player.getUUID(), k -> new PlayerState());
         s.topics.clear();
         for (String id : payload.topics()) {
             Topic t = Topic.byId(id);
@@ -130,8 +130,8 @@ public class MathMod implements ModInitializer {
         if (s.ticksLeft < 0 && !s.topics.isEmpty()) resetTimer(s);
     }
 
-    private static void onAnswer(ServerPlayerEntity player, AnswerPayload payload) {
-        PlayerState s = STATES.get(player.getUuid());
+    private static void onAnswer(ServerPlayer player, AnswerPayload payload) {
+        PlayerState s = STATES.get(player.getUUID());
         if (s == null || s.pendingQuestion == null || payload.qid() != s.qid) return;
         Question q = s.pendingQuestion;
         s.pendingQuestion = null;
@@ -148,13 +148,13 @@ public class MathMod implements ModInitializer {
         } else {
             s.streak = 0; // a wrong answer ends the streak; nothing else happens
             if (config.showCorrectAnswerOnMistake) {
-                player.sendMessage(Text.literal("התשובה הנכונה: " + q.answer()), true);
+                player.sendSystemMessage(Component.literal("התשובה הנכונה: " + q.answer()), true);
             }
         }
     }
 
-    private static void onChoose(ServerPlayerEntity player, ChoosePayload payload) {
-        PlayerState s = STATES.get(player.getUuid());
+    private static void onChoose(ServerPlayer player, ChoosePayload payload) {
+        PlayerState s = STATES.get(player.getUUID());
         if (s == null || s.pendingRewards == null) return;
         List<Reward> offer = s.pendingRewards;
         s.pendingRewards = null;
@@ -162,12 +162,12 @@ public class MathMod implements ModInitializer {
         if (i < 0 || i >= offer.size()) return;
 
         Reward reward = offer.get(i);
-        Item item = Registries.ITEM.get(Identifier.of(reward.itemId()));
+        Item item = BuiltInRegistries.ITEM.getValue(Identifier.parse(reward.itemId()));
         if (item == Items.AIR) return;
-        ItemStack stack = new ItemStack(item, Math.min(reward.count(), item.getMaxCount()));
-        player.getInventory().offerOrDrop(stack);
-        player.getServerWorld().playSound(null, player.getBlockPos(), SoundEvents.ENTITY_PLAYER_LEVELUP,
-                SoundCategory.PLAYERS, 0.8f, 1.2f);
-        player.sendMessage(Text.literal("קיבלת: ").append(stack.getName()), true);
+        ItemStack stack = new ItemStack(item, Math.min(reward.count(), item.getDefaultMaxStackSize()));
+        player.getInventory().placeItemBackInInventory(stack);
+        player.level().playSound(null, player.blockPosition(), SoundEvents.PLAYER_LEVELUP,
+                SoundSource.PLAYERS, 0.8f, 1.2f);
+        player.sendSystemMessage(Component.literal("קיבלת: ").append(stack.getHoverName()), true);
     }
 }
