@@ -57,9 +57,9 @@ class TopicScreen extends Screen {
     @Override
     public void extractRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
         super.extractRenderState(context, mouseX, mouseY, delta);
-        context.centeredText(font, title, width / 2, height / 2 - 85, 0xFFFFFF);
+        context.centeredText(font, title, width / 2, height / 2 - 85, 0xFFFFFFFF);
         context.centeredText(font, Component.literal("אפשר לבחור כמה נושאים שרוצים"),
-                width / 2, height / 2 - 72, 0xAAAAAA);
+                width / 2, height / 2 - 72, 0xFFAAAAAA);
     }
 
     @Override

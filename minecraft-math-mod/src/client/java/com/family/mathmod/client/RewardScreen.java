@@ -75,10 +75,10 @@ class RewardScreen extends Screen {
     public void extractRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
         super.extractRenderState(context, mouseX, mouseY, delta);
         int cx = width / 2;
-        context.centeredText(font, title, cx, height / 2 - 70, 0x55FF55);
+        context.centeredText(font, title, cx, height / 2 - 70, 0xFF55FF55);
         context.centeredText(font, Component.literal("רצף תשובות נכונות: " + payload.streak()),
-                cx, height / 2 - 56, 0xFFD27F);
-        context.centeredText(font, Component.literal("בחרו פרס אחד"), cx, height / 2 - 43, 0xFFFFFF);
+                cx, height / 2 - 56, 0xFFFFD27F);
+        context.centeredText(font, Component.literal("בחרו פרס אחד"), cx, height / 2 - 43, 0xFFFFFFFF);
         int y = height / 2 - 30;
         for (ItemStack s : stacks) {
             if (!s.isEmpty()) context.item(s, cx - 90 - 22, y + 4); // icon left of its button

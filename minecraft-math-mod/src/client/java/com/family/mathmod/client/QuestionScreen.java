@@ -95,10 +95,10 @@ class QuestionScreen extends Screen {
         int cx = width / 2;
         int y = height / 2 - 70;
         context.centeredText(font, Component.literal("רצף תשובות נכונות: " + q.streak()),
-                cx, y - 18, 0xFFD27F);
+                cx, y - 18, 0xFFFFD27F);
         // Hebrew prompt (wrapped, right-to-left handled by the game's Hebrew language)
         for (FormattedCharSequence line : font.split(Component.literal(q.prompt()), Math.min(width - 40, 300))) {
-            context.centeredText(font, line, cx, y, 0xFFFFFF);
+            context.centeredText(font, line, cx, y, 0xFFFFFFFF);
             y += 12;
         }
         // The math expression is always drawn left-to-right, twice as big
@@ -107,7 +107,7 @@ class QuestionScreen extends Screen {
             context.pose().pushMatrix();
             context.pose().translate(cx, y + 8);
             context.pose().scale(2f, 2f);
-            context.centeredText(font, expr, 0, 0, 0xFFFF55);
+            context.centeredText(font, expr, 0, 0, 0xFFFFFF55);
             context.pose().popMatrix();
         }
     }
