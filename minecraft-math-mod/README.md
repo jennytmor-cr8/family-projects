@@ -30,7 +30,7 @@
 | `invulnerableWhileOpen` | true | אין נזק כשמסך שאלה/פרס פתוח |
 | `showCorrectAnswerOnMistake` | false | אחרי טעות להציג את התשובה הנכונה בשורת הפעולה |
 
-לבדיקה: `/mathmod ask` מציג שאלה מיד (דורש הרשאת מפעיל / cheats).
+`/ask` (או `/mathmod ask`) מציג שאלה מיד, בלי לחכות ובלי cheats.
 הנושאים שנבחרו נשמרים אצל השחקן ב־`config/mathmod-topics.json`; הרצף נשמר בזיכרון השרת בלבד.
 
 ## מבנה

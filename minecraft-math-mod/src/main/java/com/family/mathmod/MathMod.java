@@ -71,17 +71,23 @@ public class MathMod implements ModInitializer {
             return true;
         });
 
-        // /mathmod ask  -> ask a question right now (needs cheats / op level 2), handy for testing.
-        CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) ->
-                dispatcher.register(Commands.literal("mathmod")
-                        .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
-                        .then(Commands.literal("ask").executes(ctx -> {
-                            ServerPlayer player = ctx.getSource().getPlayerOrException();
-                            PlayerState s = STATES.get(player.getUUID());
-                            if (s == null || s.topics.isEmpty() || s.busy()) return 0;
-                            ask(player, s);
-                            return 1;
-                        }))));
+        // /ask (and /mathmod ask) -> get a question right now, for everyone (no cheats needed).
+        CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> {
+            dispatcher.register(Commands.literal("ask").executes(ctx -> askNow(ctx.getSource().getPlayerOrException())));
+            dispatcher.register(Commands.literal("mathmod").then(Commands.literal("ask")
+                    .executes(ctx -> askNow(ctx.getSource().getPlayerOrException()))));
+        });
+    }
+
+    private static int askNow(ServerPlayer player) {
+        PlayerState s = STATES.get(player.getUUID());
+        if (s == null || s.topics.isEmpty()) {
+            player.sendSystemMessage(Component.literal("קודם בחרו נושאים (מקש K)"), true);
+            return 0;
+        }
+        if (s.busy()) return 0;
+        ask(player, s);
+        return 1;
     }
 
     // ------------------------------------------------------------------ timer
