@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "category": "food",
+  "experience": 0.1,
+  "ingredient": "fantasydimensions:ruined_bricks",
+  "result": {
+    "id": "fantasydimensions:cracked_ruined_bricks"
+  }
+}

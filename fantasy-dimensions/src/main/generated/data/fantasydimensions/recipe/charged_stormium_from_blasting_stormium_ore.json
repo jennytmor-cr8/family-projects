@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:blasting",
+  "experience": 1.0,
+  "group": "charged_stormium",
+  "ingredient": "fantasydimensions:stormium_ore",
+  "result": {
+    "id": "fantasydimensions:charged_stormium"
+  }
+}

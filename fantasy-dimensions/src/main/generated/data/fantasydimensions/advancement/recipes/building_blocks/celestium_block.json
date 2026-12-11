@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_celestium_ingot": {
+      "conditions": {
+        "items": [
+          {
+            "items": "fantasydimensions:celestium_ingot"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "fantasydimensions:celestium_block"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_celestium_ingot"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "fantasydimensions:celestium_block"
+    ]
+  }
+}

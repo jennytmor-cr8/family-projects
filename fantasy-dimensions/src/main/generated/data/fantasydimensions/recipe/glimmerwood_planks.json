@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "planks",
+  "ingredients": [
+    [
+      "fantasydimensions:glimmerwood_log",
+      "fantasydimensions:glimmerwood_wood"
+    ]
+  ],
+  "result": {
+    "count": 4,
+    "id": "fantasydimensions:glimmerwood_planks"
+  }
+}

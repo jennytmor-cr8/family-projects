@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "fantasydimensions:block/lime_hanging_crystal_tip"
+  }
+}

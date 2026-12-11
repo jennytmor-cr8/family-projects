@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "fantasydimensions:celestium_fragment",
+    "fantasydimensions:celestium_fragment",
+    "fantasydimensions:celestium_fragment",
+    "fantasydimensions:celestium_fragment",
+    "minecraft:gold_ingot"
+  ],
+  "result": {
+    "id": "fantasydimensions:celestium_ingot"
+  }
+}

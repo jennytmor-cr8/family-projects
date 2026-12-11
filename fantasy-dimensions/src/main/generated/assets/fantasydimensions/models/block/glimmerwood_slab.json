@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "fantasydimensions:block/glimmerwood_planks",
+    "side": "fantasydimensions:block/glimmerwood_planks",
+    "top": "fantasydimensions:block/glimmerwood_planks"
+  }
+}

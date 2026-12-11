@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "A": "minecraft:amethyst_shard",
+    "D": "minecraft:diamond",
+    "E": "minecraft:ender_pearl",
+    "O": "minecraft:obsidian"
+  },
+  "pattern": [
+    "OAO",
+    "AEA",
+    "ODO"
+  ],
+  "result": {
+    "id": "fantasydimensions:sky_gateway"
+  }
+}

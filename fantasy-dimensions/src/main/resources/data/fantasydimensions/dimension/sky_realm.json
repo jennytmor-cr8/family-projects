@@ -1,0 +1,23 @@
+{
+  "type": "fantasydimensions:sky_realm",
+  "generator": {
+    "type": "fantasydimensions:sky_realm",
+    "biome_source": {
+      "type": "fantasydimensions:sky_realm",
+      "regions": {
+        "heartland": "fantasydimensions:heartland",
+        "glimmerwood": "fantasydimensions:glimmerwood",
+        "crystal_isles": "fantasydimensions:crystal_isles",
+        "ruined_expanse": "fantasydimensions:ruined_expanse",
+        "cascade_isles": "fantasydimensions:cascade_isles",
+        "dragon_peaks": "fantasydimensions:dragon_peaks",
+        "shadow_wilds": "fantasydimensions:shadow_wilds",
+        "frost_isles": "fantasydimensions:frost_isles",
+        "ember_isles": "fantasydimensions:ember_isles",
+        "storm_spires": "fantasydimensions:storm_spires"
+      },
+      "crystal_caverns": "fantasydimensions:crystal_caverns",
+      "hidden_isles": "fantasydimensions:hidden_isles"
+    }
+  }
+}

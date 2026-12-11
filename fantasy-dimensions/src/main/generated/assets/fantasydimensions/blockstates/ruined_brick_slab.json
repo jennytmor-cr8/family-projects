@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "fantasydimensions:block/ruined_brick_slab"
+    },
+    "type=double": {
+      "model": "fantasydimensions:block/ruined_bricks"
+    },
+    "type=top": {
+      "model": "fantasydimensions:block/ruined_brick_slab_top"
+    }
+  }
+}

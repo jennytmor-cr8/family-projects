@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "G": "minecraft:glass",
+    "L": "minecraft:glowstone",
+    "S": "fantasydimensions:cyan_crystal_shard"
+  },
+  "pattern": [
+    "GSG",
+    "SLS",
+    "GSG"
+  ],
+  "result": {
+    "id": "fantasydimensions:arcane_lamp"
+  }
+}

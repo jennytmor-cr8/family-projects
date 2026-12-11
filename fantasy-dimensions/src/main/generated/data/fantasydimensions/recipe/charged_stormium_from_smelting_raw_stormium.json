@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "experience": 1.0,
+  "group": "charged_stormium",
+  "ingredient": "fantasydimensions:raw_stormium",
+  "result": {
+    "id": "fantasydimensions:charged_stormium"
+  }
+}

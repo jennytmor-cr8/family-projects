@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "fantasydimensions:ruined_bricks",
+  "result": {
+    "id": "fantasydimensions:ruined_brick_stairs"
+  }
+}

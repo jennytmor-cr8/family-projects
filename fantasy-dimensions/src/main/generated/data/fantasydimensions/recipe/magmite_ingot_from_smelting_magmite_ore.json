@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "experience": 1.0,
+  "group": "magmite_ingot",
+  "ingredient": "fantasydimensions:magmite_ore",
+  "result": {
+    "id": "fantasydimensions:magmite_ingot"
+  }
+}

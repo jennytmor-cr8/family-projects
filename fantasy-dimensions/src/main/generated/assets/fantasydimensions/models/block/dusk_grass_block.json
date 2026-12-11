@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "fantasydimensions:block/shadow_soil",
+    "side": "fantasydimensions:block/dusk_grass_block_side",
+    "top": "fantasydimensions:block/dusk_grass_block_top"
+  }
+}

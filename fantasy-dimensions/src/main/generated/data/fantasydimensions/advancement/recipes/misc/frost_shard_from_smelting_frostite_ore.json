@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_frostite_ore": {
+      "conditions": {
+        "items": [
+          {
+            "items": "fantasydimensions:frostite_ore"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "fantasydimensions:frost_shard_from_smelting_frostite_ore"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_frostite_ore"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "fantasydimensions:frost_shard_from_smelting_frostite_ore"
+    ]
+  }
+}

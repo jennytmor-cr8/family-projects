@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "fantasydimensions:ruined_bricks",
+    "minecraft:vine"
+  ],
+  "result": {
+    "id": "fantasydimensions:mossy_ruined_bricks"
+  }
+}

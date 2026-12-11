@@ -1,0 +1,41 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "fantasydimensions:block/lumi_lantern",
+    "lantern": "fantasydimensions:block/lumi_lantern",
+    "cap": "fantasydimensions:block/sunstone_pillar_top"
+  },
+  "elements": [
+    {
+      "from": [4, 4, 4], "to": [12, 13, 12],
+      "light_emission": 15,
+      "faces": {
+        "north": {"uv": [4, 3, 12, 12], "texture": "#lantern"},
+        "south": {"uv": [4, 3, 12, 12], "texture": "#lantern"},
+        "east":  {"uv": [4, 3, 12, 12], "texture": "#lantern"},
+        "west":  {"uv": [4, 3, 12, 12], "texture": "#lantern"},
+        "down":  {"uv": [4, 4, 12, 12], "texture": "#lantern"}
+      }
+    },
+    {
+      "from": [5, 13, 5], "to": [11, 14, 11],
+      "faces": {
+        "north": {"uv": [5, 0, 11, 1], "texture": "#cap"},
+        "south": {"uv": [5, 0, 11, 1], "texture": "#cap"},
+        "east":  {"uv": [5, 0, 11, 1], "texture": "#cap"},
+        "west":  {"uv": [5, 0, 11, 1], "texture": "#cap"},
+        "up":    {"uv": [5, 5, 11, 11], "texture": "#cap"},
+        "down":  {"uv": [5, 5, 11, 11], "texture": "#cap"}
+      }
+    },
+    {
+      "from": [7.5, 14, 7.5], "to": [8.5, 16, 8.5],
+      "faces": {
+        "north": {"uv": [0, 0, 1, 2], "texture": "#cap"},
+        "south": {"uv": [0, 0, 1, 2], "texture": "#cap"},
+        "east":  {"uv": [0, 0, 1, 2], "texture": "#cap"},
+        "west":  {"uv": [0, 0, 1, 2], "texture": "#cap"}
+      }
+    }
+  ]
+}

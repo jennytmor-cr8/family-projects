@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_lumiblossom_planks": {
+      "conditions": {
+        "items": [
+          {
+            "items": "fantasydimensions:lumiblossom_planks"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "fantasydimensions:lumiblossom_fence_gate"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_lumiblossom_planks"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "fantasydimensions:lumiblossom_fence_gate"
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "C": "fantasydimensions:cobbled_skystone",
+    "G": "minecraft:gravel"
+  },
+  "pattern": [
+    "CG",
+    "GC"
+  ],
+  "result": {
+    "count": 4,
+    "id": "fantasydimensions:ruined_bricks"
+  }
+}

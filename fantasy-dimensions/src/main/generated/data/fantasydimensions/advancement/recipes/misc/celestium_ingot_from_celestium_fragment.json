@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_celestium_fragment": {
+      "conditions": {
+        "items": [
+          {
+            "items": "fantasydimensions:celestium_fragment"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "fantasydimensions:celestium_ingot_from_celestium_fragment"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_celestium_fragment"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "fantasydimensions:celestium_ingot_from_celestium_fragment"
+    ]
+  }
+}

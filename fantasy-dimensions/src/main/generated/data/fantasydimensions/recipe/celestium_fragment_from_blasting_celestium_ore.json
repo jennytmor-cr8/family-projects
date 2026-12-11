@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:blasting",
+  "experience": 1.0,
+  "group": "celestium_fragment",
+  "ingredient": "fantasydimensions:celestium_ore",
+  "result": {
+    "id": "fantasydimensions:celestium_fragment"
+  }
+}

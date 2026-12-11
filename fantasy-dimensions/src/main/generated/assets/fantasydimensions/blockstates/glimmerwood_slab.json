@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "fantasydimensions:block/glimmerwood_slab"
+    },
+    "type=double": {
+      "model": "fantasydimensions:block/glimmerwood_planks"
+    },
+    "type=top": {
+      "model": "fantasydimensions:block/glimmerwood_slab_top"
+    }
+  }
+}

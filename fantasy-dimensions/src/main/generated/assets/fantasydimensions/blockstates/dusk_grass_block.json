@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "fantasydimensions:block/dusk_grass_block"
+      },
+      {
+        "model": "fantasydimensions:block/dusk_grass_block",
+        "y": 90
+      },
+      {
+        "model": "fantasydimensions:block/dusk_grass_block",
+        "y": 180
+      },
+      {
+        "model": "fantasydimensions:block/dusk_grass_block",
+        "y": 270
+      }
+    ]
+  }
+}

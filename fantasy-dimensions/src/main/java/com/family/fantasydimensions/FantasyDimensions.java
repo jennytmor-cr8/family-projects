@@ -1,6 +1,12 @@
 package com.family.fantasydimensions;
 
+import com.family.fantasydimensions.registry.ModAttachments;
+import com.family.fantasydimensions.registry.ModBlocks;
+import com.family.fantasydimensions.registry.ModCreativeTabs;
+import com.family.fantasydimensions.registry.ModItems;
+import com.family.fantasydimensions.world.ModWorldgen;
 import net.fabricmc.api.ModInitializer;
+import net.minecraft.resources.Identifier;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -8,8 +14,19 @@ public class FantasyDimensions implements ModInitializer {
 	public static final String MOD_ID = "fantasydimensions";
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
+	public static Identifier id(String path) {
+		return Identifier.fromNamespaceAndPath(MOD_ID, path);
+	}
+
 	@Override
 	public void onInitialize() {
-		LOGGER.info("Fantasy Dimensions loading");
+		ModBlocks.init();
+		ModItems.init();
+		ModCreativeTabs.init();
+		ModAttachments.init();
+		ModWorldgen.init();
+		net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback.EVENT.register(
+			(dispatcher, registryAccess, environment) -> com.family.fantasydimensions.command.RealmCommand.register(dispatcher));
+		LOGGER.info("Fantasy Dimensions loaded");
 	}
 }

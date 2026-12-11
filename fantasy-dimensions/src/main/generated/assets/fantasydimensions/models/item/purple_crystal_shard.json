@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "fantasydimensions:item/purple_crystal_shard"
+  }
+}

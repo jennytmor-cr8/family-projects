@@ -24,6 +24,14 @@ fabricApi {
 	configureDataGeneration {
 		client = true
 	}
+	configureTests {
+		createSourceSet = true
+		modId = "fantasydimensions-gametest"
+		enableGameTests = true
+		enableClientGameTests = true
+		eula = true
+		clearRunDirectory = true
+	}
 }
 
 dependencies {

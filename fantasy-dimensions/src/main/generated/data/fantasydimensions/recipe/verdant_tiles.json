@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "B": "fantasydimensions:skystone_bricks",
+    "D": "minecraft:green_dye"
+  },
+  "pattern": [
+    "BBB",
+    "BDB",
+    "BBB"
+  ],
+  "result": {
+    "count": 8,
+    "id": "fantasydimensions:verdant_tiles"
+  }
+}

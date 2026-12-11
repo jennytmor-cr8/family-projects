@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "C": "fantasydimensions:cobbled_skystone",
+    "S": "minecraft:sandstone"
+  },
+  "pattern": [
+    "SC",
+    "CS"
+  ],
+  "result": {
+    "count": 4,
+    "id": "fantasydimensions:sunstone"
+  }
+}

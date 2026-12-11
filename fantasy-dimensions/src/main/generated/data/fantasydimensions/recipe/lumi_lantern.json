@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "G": "minecraft:glowstone_dust",
+    "L": "fantasydimensions:lumiblossom_leaves",
+    "P": "fantasydimensions:pink_crystal_shard"
+  },
+  "pattern": [
+    " L ",
+    "PGP"
+  ],
+  "result": {
+    "count": 2,
+    "id": "fantasydimensions:lumi_lantern"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "experience": 0.7,
+  "group": "moonsilver_ingot",
+  "ingredient": "fantasydimensions:raw_moonsilver",
+  "result": {
+    "id": "fantasydimensions:moonsilver_ingot"
+  }
+}

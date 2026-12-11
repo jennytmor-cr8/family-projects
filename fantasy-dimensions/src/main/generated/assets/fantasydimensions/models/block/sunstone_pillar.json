@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "fantasydimensions:block/sunstone_pillar_top",
+    "side": "fantasydimensions:block/sunstone_pillar"
+  }
+}

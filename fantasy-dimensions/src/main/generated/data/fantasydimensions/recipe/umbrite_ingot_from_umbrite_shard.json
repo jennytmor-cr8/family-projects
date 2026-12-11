@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "fantasydimensions:umbrite_shard",
+    "fantasydimensions:umbrite_shard",
+    "fantasydimensions:umbrite_shard",
+    "fantasydimensions:umbrite_shard",
+    "fantasydimensions:moonsilver_ingot"
+  ],
+  "result": {
+    "id": "fantasydimensions:umbrite_ingot"
+  }
+}

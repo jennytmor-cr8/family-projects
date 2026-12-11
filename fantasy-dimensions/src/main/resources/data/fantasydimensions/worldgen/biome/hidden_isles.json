@@ -1,0 +1,60 @@
+{
+  "attributes": {
+    "minecraft:visual/sky_color": "#c8b8ff",
+    "minecraft:visual/fog_color": "#ffe8ff",
+    "minecraft:visual/water_fog_color": "#1e7fbf",
+    "minecraft:visual/ambient_particles": [
+      {
+        "particle": {
+          "type": "minecraft:end_rod"
+        },
+        "probability": 0.004
+      }
+    ],
+    "minecraft:audio/background_music": {
+      "default": {
+        "min_delay": 6000,
+        "max_delay": 18000,
+        "sound": "minecraft:music.overworld.cherry_grove"
+      }
+    }
+  },
+  "carvers": [],
+  "downfall": 0.5,
+  "effects": {
+    "grass_color": "#7ff0b8",
+    "foliage_color": "#6fe0a8",
+    "water_color": "#3fd6ff"
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "fantasydimensions:ore_celestium_hidden"
+    ],
+    [],
+    [],
+    [
+      "fantasydimensions:lumiblossom_tree_sparse",
+      "fantasydimensions:patch_glimmer_bloom"
+    ],
+    []
+  ],
+  "has_precipitation": true,
+  "spawn_costs": {},
+  "spawners": {
+    "ambient": [],
+    "axolotls": [],
+    "creature": [],
+    "misc": [],
+    "monster": [],
+    "underground_water_creature": [],
+    "water_ambient": [],
+    "water_creature": []
+  },
+  "temperature": 0.7
+}

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_aquamarine_shard": {
+      "conditions": {
+        "items": [
+          {
+            "items": "fantasydimensions:aquamarine_shard"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "fantasydimensions:polished_aquamarine_from_smelting_aquamarine_shard"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_aquamarine_shard"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "fantasydimensions:polished_aquamarine_from_smelting_aquamarine_shard"
+    ]
+  }
+}

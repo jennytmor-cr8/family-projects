@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "fantasydimensions:verdant_tiles",
+  "result": {
+    "id": "fantasydimensions:verdant_tile_stairs"
+  }
+}

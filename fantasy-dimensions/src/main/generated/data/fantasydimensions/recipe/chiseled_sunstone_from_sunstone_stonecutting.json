@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "fantasydimensions:sunstone",
+  "result": {
+    "id": "fantasydimensions:chiseled_sunstone"
+  }
+}

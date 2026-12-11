@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:blasting",
+  "experience": 0.8,
+  "group": "polished_aquamarine",
+  "ingredient": "fantasydimensions:aquamarine_ore",
+  "result": {
+    "id": "fantasydimensions:polished_aquamarine"
+  }
+}

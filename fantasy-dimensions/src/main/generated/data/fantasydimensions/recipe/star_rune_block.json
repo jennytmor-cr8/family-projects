@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "I": "fantasydimensions:moonsilver_ingot",
+    "P": "fantasydimensions:polished_skystone",
+    "S": "fantasydimensions:purple_crystal_shard"
+  },
+  "pattern": [
+    "PSP",
+    "SIS",
+    "PSP"
+  ],
+  "result": {
+    "count": 4,
+    "id": "fantasydimensions:star_rune_block"
+  }
+}

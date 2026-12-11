@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "fantasydimensions:block/lumiblossom_wood",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "fantasydimensions:block/lumiblossom_wood"
+    },
+    "axis=z": {
+      "model": "fantasydimensions:block/lumiblossom_wood",
+      "x": 90
+    }
+  }
+}

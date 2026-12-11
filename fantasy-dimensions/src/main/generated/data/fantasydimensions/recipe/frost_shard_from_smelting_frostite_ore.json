@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "experience": 0.5,
+  "group": "frost_shard",
+  "ingredient": "fantasydimensions:frostite_ore",
+  "result": {
+    "id": "fantasydimensions:frost_shard"
+  }
+}

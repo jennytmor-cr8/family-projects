@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "fantasydimensions:skystone_bricks",
+  "result": {
+    "count": 2,
+    "id": "fantasydimensions:skystone_brick_slab"
+  }
+}

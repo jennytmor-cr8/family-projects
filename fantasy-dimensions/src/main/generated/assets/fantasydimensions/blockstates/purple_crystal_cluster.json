@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "fantasydimensions:block/purple_crystal_cluster",
+      "x": 180
+    },
+    "facing=east": {
+      "model": "fantasydimensions:block/purple_crystal_cluster",
+      "x": 90,
+      "y": 90
+    },
+    "facing=north": {
+      "model": "fantasydimensions:block/purple_crystal_cluster",
+      "x": 90
+    },
+    "facing=south": {
+      "model": "fantasydimensions:block/purple_crystal_cluster",
+      "x": 90,
+      "y": 180
+    },
+    "facing=up": {
+      "model": "fantasydimensions:block/purple_crystal_cluster"
+    },
+    "facing=west": {
+      "model": "fantasydimensions:block/purple_crystal_cluster",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "type": "fantasydimensions:spire",
+  "config": {
+    "body": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "data": {
+            "Name": "fantasydimensions:red_crystal_block"
+          },
+          "weight": 1
+        },
+        {
+          "data": {
+            "Name": "fantasydimensions:orange_crystal_block"
+          },
+          "weight": 1
+        },
+        {
+          "data": {
+            "Name": "fantasydimensions:yellow_crystal_block"
+          },
+          "weight": 1
+        },
+        {
+          "data": {
+            "Name": "fantasydimensions:lime_crystal_block"
+          },
+          "weight": 1
+        },
+        {
+          "data": {
+            "Name": "fantasydimensions:cyan_crystal_block"
+          },
+          "weight": 1
+        },
+        {
+          "data": {
+            "Name": "fantasydimensions:blue_crystal_block"
+          },
+          "weight": 1
+        },
+        {
+          "data": {
+            "Name": "fantasydimensions:purple_crystal_block"
+          },
+          "weight": 1
+        },
+        {
+          "data": {
+            "Name": "fantasydimensions:pink_crystal_block"
+          },
+          "weight": 1
+        }
+      ]
+    },
+    "height": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 5,
+      "max_inclusive": 14
+    },
+    "radius": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 1,
+      "max_inclusive": 2
+    },
+    "tilt": 4.0
+  }
+}

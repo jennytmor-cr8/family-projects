@@ -1,0 +1,11 @@
+{
+	"schemaVersion": 1,
+	"id": "fantasydimensions-gametest",
+	"version": "1.0.0",
+	"name": "Fantasy Dimensions Game Tests",
+	"environment": "*",
+	"entrypoints": {
+		"fabric-client-gametest": ["com.family.fantasydimensions.gametest.VisualTourTest"]
+	},
+	"depends": {"fantasydimensions": "*"}
+}

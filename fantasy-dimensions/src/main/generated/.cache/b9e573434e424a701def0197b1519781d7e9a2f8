@@ -1,0 +1,24 @@
+// 26.2	-999999999-01-01T00:00:00	Fantasy Dimensions/Tags for minecraft:block
+e9b455469d7f1b7425e9c1b66ab5789f9b952253 data/minecraft/tags/block/beacon_base_blocks.json
+38b2728526f2f88551fa2b82297e2dca2975a892 data/minecraft/tags/block/dirt.json
+aedc0f348d2bd4917c2bac16d4a810da75566b79 data/minecraft/tags/block/fence_gates.json
+5696ed56f1c291de9fe484c152856d13b822f508 data/minecraft/tags/block/leaves.json
+9ebefec74f95623535739f98ef6217018754d44e data/minecraft/tags/block/logs.json
+9ebefec74f95623535739f98ef6217018754d44e data/minecraft/tags/block/logs_that_burn.json
+eef12d83386968581c9c2d9ecde93fbfca4d5ee2 data/minecraft/tags/block/mineable/axe.json
+03580b5621c21d36029265ee19602d6f7e4247e4 data/minecraft/tags/block/mineable/hoe.json
+09eb7f93393492a56a01f1900985c515b58ebeb0 data/minecraft/tags/block/mineable/pickaxe.json
+38b2728526f2f88551fa2b82297e2dca2975a892 data/minecraft/tags/block/mineable/shovel.json
+78c1a18f507f507c51a49eb24c1040fe548b0707 data/minecraft/tags/block/needs_diamond_tool.json
+d3b665221c9fa84c6856f4224af6aedb495381a5 data/minecraft/tags/block/needs_iron_tool.json
+f2538872afb642c424662fee9cd70820d4cbb4f3 data/minecraft/tags/block/needs_stone_tool.json
+284b3baa289667b121cdebe5528fdce77e565f0e data/minecraft/tags/block/planks.json
+c2d90598201c91880114307941da81ee93409892 data/minecraft/tags/block/saplings.json
+cd0c4dbb6935c88b13411efe41d51e15c4d75c30 data/minecraft/tags/block/slabs.json
+6e5eaea2d75b698f79af38c149874d5488f1d1e6 data/minecraft/tags/block/small_flowers.json
+dc7c6fece28442bd2670d69413c5f42acd211b5f data/minecraft/tags/block/stairs.json
+38b2728526f2f88551fa2b82297e2dca2975a892 data/minecraft/tags/block/supports_vegetation.json
+19b1c87f4957db9b87d61620f057647ea71c1940 data/minecraft/tags/block/walls.json
+291e94fb6cb1d2ee6b86ec23489f07f9434dd998 data/minecraft/tags/block/wooden_fences.json
+2f7f3da8872980fcfda2490ffce0fec6adc0d305 data/minecraft/tags/block/wooden_slabs.json
+a91330ea45460381a721e35eea8733ed95be1638 data/minecraft/tags/block/wooden_stairs.json

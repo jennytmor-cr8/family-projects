@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "B": "fantasydimensions:red_crystal_block",
+    "S": "fantasydimensions:red_crystal_shard"
+  },
+  "pattern": [
+    "B",
+    "S",
+    "S"
+  ],
+  "result": {
+    "count": 3,
+    "id": "fantasydimensions:red_hanging_crystal"
+  }
+}

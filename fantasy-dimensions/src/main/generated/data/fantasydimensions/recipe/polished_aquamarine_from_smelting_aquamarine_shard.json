@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "experience": 0.8,
+  "group": "polished_aquamarine",
+  "ingredient": "fantasydimensions:aquamarine_shard",
+  "result": {
+    "id": "fantasydimensions:polished_aquamarine"
+  }
+}

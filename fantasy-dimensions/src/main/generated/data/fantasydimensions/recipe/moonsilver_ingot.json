@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "fantasydimensions:moonsilver_block"
+  ],
+  "result": {
+    "count": 9,
+    "id": "fantasydimensions:moonsilver_ingot"
+  }
+}

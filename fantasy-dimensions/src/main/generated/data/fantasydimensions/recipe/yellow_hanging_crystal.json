@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "B": "fantasydimensions:yellow_crystal_block",
+    "S": "fantasydimensions:yellow_crystal_shard"
+  },
+  "pattern": [
+    "B",
+    "S",
+    "S"
+  ],
+  "result": {
+    "count": 3,
+    "id": "fantasydimensions:yellow_hanging_crystal"
+  }
+}

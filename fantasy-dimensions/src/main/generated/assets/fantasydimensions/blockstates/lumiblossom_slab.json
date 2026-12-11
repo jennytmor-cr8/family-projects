@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "fantasydimensions:block/lumiblossom_slab"
+    },
+    "type=double": {
+      "model": "fantasydimensions:block/lumiblossom_planks"
+    },
+    "type=top": {
+      "model": "fantasydimensions:block/lumiblossom_slab_top"
+    }
+  }
+}

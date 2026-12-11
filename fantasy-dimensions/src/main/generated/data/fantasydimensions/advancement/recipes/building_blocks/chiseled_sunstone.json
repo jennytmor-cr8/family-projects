@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_sunstone_brick_slab": {
+      "conditions": {
+        "items": [
+          {
+            "items": "fantasydimensions:sunstone_brick_slab"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "fantasydimensions:chiseled_sunstone"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_sunstone_brick_slab"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "fantasydimensions:chiseled_sunstone"
+    ]
+  }
+}

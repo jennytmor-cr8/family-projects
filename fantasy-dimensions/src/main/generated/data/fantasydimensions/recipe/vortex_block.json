@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "E": "minecraft:ender_pearl",
+    "R": "fantasydimensions:swirl_rune_block"
+  },
+  "pattern": [
+    " R ",
+    "RER",
+    " R "
+  ],
+  "result": {
+    "count": 4,
+    "id": "fantasydimensions:vortex_block"
+  }
+}

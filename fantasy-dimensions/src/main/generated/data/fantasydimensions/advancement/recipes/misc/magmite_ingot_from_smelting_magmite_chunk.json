@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_magmite_chunk": {
+      "conditions": {
+        "items": [
+          {
+            "items": "fantasydimensions:magmite_chunk"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "fantasydimensions:magmite_ingot_from_smelting_magmite_chunk"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_magmite_chunk"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "fantasydimensions:magmite_ingot_from_smelting_magmite_chunk"
+    ]
+  }
+}

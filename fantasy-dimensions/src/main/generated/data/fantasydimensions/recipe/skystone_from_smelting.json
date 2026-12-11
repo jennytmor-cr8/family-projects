@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "category": "food",
+  "experience": 0.1,
+  "ingredient": "fantasydimensions:cobbled_skystone",
+  "result": {
+    "id": "fantasydimensions:skystone"
+  }
+}

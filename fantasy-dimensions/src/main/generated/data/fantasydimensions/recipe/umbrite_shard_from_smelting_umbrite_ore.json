@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "experience": 0.5,
+  "group": "umbrite_shard",
+  "ingredient": "fantasydimensions:umbrite_ore",
+  "result": {
+    "id": "fantasydimensions:umbrite_shard"
+  }
+}

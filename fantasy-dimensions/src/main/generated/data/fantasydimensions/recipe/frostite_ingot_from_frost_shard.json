@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "fantasydimensions:frost_shard",
+    "fantasydimensions:frost_shard",
+    "fantasydimensions:frost_shard",
+    "fantasydimensions:frost_shard",
+    "fantasydimensions:moonsilver_ingot"
+  ],
+  "result": {
+    "id": "fantasydimensions:frostite_ingot"
+  }
+}

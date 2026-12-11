@@ -4,13 +4,22 @@
 	"version": "${version}",
 	"name": "Fantasy Dimensions",
 	"description": "A floating-island fantasy dimension with dragons, magic weapons, staffs, armor, crystals and bosses.",
-	"authors": ["Family Projects"],
+	"authors": [
+		"Family Projects"
+	],
 	"license": "All-Rights-Reserved",
 	"icon": "assets/fantasydimensions/icon.png",
 	"environment": "*",
 	"entrypoints": {
-		"main": ["com.family.fantasydimensions.FantasyDimensions"],
-		"client": ["com.family.fantasydimensions.client.FantasyDimensionsClient"]
+		"main": [
+			"com.family.fantasydimensions.FantasyDimensions"
+		],
+		"client": [
+			"com.family.fantasydimensions.client.FantasyDimensionsClient"
+		],
+		"fabric-datagen": [
+			"com.family.fantasydimensions.client.datagen.FantasyDimensionsDataGenerator"
+		]
 	},
 	"depends": {
 		"fabricloader": ">=0.20.1",

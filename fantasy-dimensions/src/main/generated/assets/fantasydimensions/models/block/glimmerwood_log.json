@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "fantasydimensions:block/glimmerwood_log_top",
+    "side": "fantasydimensions:block/glimmerwood_log"
+  }
+}

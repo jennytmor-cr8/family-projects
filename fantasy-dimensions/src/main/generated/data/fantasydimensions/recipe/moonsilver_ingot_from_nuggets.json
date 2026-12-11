@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "moonsilver_ingot",
+  "key": {
+    "#": "fantasydimensions:moonsilver_nugget"
+  },
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "result": {
+    "id": "fantasydimensions:moonsilver_ingot"
+  }
+}

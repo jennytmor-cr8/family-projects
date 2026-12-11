@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "fantasydimensions:block/dragon_bone_block_top",
+    "side": "fantasydimensions:block/dragon_bone_block"
+  }
+}

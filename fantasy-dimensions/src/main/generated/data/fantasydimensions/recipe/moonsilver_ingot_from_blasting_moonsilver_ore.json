@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:blasting",
+  "experience": 0.7,
+  "group": "moonsilver_ingot",
+  "ingredient": "fantasydimensions:moonsilver_ore",
+  "result": {
+    "id": "fantasydimensions:moonsilver_ingot"
+  }
+}

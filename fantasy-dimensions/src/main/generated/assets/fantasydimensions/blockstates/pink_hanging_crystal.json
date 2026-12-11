@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "tip=false": {
+      "model": "fantasydimensions:block/pink_hanging_crystal_body"
+    },
+    "tip=true": {
+      "model": "fantasydimensions:block/pink_hanging_crystal_tip"
+    }
+  }
+}
