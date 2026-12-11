@@ -18,6 +18,8 @@ import net.minecraft.client.data.models.MultiVariant;
 import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
+import com.family.fantasydimensions.combat.ModCombat;
+import net.minecraft.client.data.models.model.ModelTemplate;
 import net.minecraft.world.level.block.Block;
 
 import java.util.ArrayList;
@@ -143,5 +145,28 @@ public class ModModelProvider extends FabricModelProvider {
 		for (Item item : ModItems.HANDHELD) {
 			gen.generateFlatItem(item, ModelTemplates.FLAT_HANDHELD_ITEM);
 		}
+		for (Item item : ModCombat.HANDHELD) {
+			gen.generateFlatItem(item, ModelTemplates.FLAT_HANDHELD_ITEM);
+		}
+		for (Item item : ModCombat.LARGE) {
+			gen.generateFlatItem(item, LARGE_HANDHELD);
+		}
+		for (Item item : ModCombat.STAFFS) {
+			gen.generateFlatItem(item, STAFF);
+		}
+		for (Item item : ModCombat.BOWS) {
+			gen.generateBow(item);
+		}
+		for (Item item : ModCombat.SPEARS) {
+			gen.generateSpear(item);
+		}
+		for (Item item : ModCombat.ARMOR) {
+			gen.generateFlatItem(item, ModelTemplates.FLAT_ITEM);
+		}
 	}
+
+	private static final ModelTemplate LARGE_HANDHELD = new ModelTemplate(
+		java.util.Optional.of(Identifier.fromNamespaceAndPath("fantasydimensions", "item/large_handheld")), java.util.Optional.empty(), TextureSlot.LAYER0);
+	private static final ModelTemplate STAFF = new ModelTemplate(
+		java.util.Optional.of(Identifier.fromNamespaceAndPath("fantasydimensions", "item/staff")), java.util.Optional.empty(), TextureSlot.LAYER0);
 }

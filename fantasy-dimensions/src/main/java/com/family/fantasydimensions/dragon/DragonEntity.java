@@ -347,6 +347,10 @@ public class DragonEntity extends TamableAnimal {
 			if (isTame() && stage() != DragonStage.ADULT && tickCount % 20 == 0) {
 				setGrowth(growth() + 20);
 			}
+			// grown dragons shed a scale now and then (about once every 15 minutes)
+			if (isTame() && stage().canBeRidden() && random.nextInt(18000) == 0) {
+				spawnAtLocation(server, new net.minecraft.world.item.ItemStack(com.family.fantasydimensions.combat.ModCombat.DRAGON_SCALE));
+			}
 			DragonStage now = stage();
 			if (now != lastStage) {
 				lastStage = now;

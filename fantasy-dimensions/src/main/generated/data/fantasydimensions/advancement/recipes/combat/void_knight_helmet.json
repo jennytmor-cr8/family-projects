@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "fantasydimensions:void_knight_helmet"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_umbrite_ingot": {
+      "conditions": {
+        "items": [
+          {
+            "items": "fantasydimensions:umbrite_ingot"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_umbrite_ingot"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "fantasydimensions:void_knight_helmet"
+    ]
+  }
+}

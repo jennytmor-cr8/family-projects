@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "C": "minecraft:lantern",
+    "G": "fantasydimensions:blue_crystal_shard",
+    "S": "minecraft:stick"
+  },
+  "pattern": [
+    "  C",
+    " G ",
+    "S  "
+  ],
+  "result": {
+    "id": "fantasydimensions:blue_lantern_staff"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "C": "fantasydimensions:frost_shard",
+    "G": "fantasydimensions:cyan_crystal_shard",
+    "S": "minecraft:stick"
+  },
+  "pattern": [
+    "  C",
+    " G ",
+    "S  "
+  ],
+  "result": {
+    "id": "fantasydimensions:cyan_snowflake_staff"
+  }
+}

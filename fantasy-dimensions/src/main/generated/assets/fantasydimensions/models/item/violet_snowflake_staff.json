@@ -1,0 +1,6 @@
+{
+  "parent": "fantasydimensions:item/staff",
+  "textures": {
+    "layer0": "fantasydimensions:item/violet_snowflake_staff"
+  }
+}

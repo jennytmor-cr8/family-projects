@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "C": "fantasydimensions:cyan_crystal_shard",
+    "P": "fantasydimensions:glimmerwood_planks",
+    "S": "minecraft:string"
+  },
+  "pattern": [
+    " PS",
+    "PCS",
+    " PS"
+  ],
+  "result": {
+    "id": "fantasydimensions:glimmerwood_longbow"
+  }
+}

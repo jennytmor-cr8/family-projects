@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "B": "minecraft:bone",
+    "D": "fantasydimensions:dragon_scale",
+    "S": "minecraft:string"
+  },
+  "pattern": [
+    " BS",
+    "BDS",
+    " BS"
+  ],
+  "result": {
+    "id": "fantasydimensions:dragonbone_bow"
+  }
+}

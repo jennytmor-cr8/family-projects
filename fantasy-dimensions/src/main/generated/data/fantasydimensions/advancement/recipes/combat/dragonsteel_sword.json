@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_dragonsteel_ingot": {
+      "conditions": {
+        "items": [
+          {
+            "items": "fantasydimensions:dragonsteel_ingot"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "fantasydimensions:dragonsteel_sword"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_dragonsteel_ingot"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "fantasydimensions:dragonsteel_sword"
+    ]
+  }
+}

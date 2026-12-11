@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "S": "minecraft:stick",
+    "X": "fantasydimensions:moonsilver_ingot",
+    "Y": "fantasydimensions:lime_crystal_shard"
+  },
+  "pattern": [
+    "  X",
+    " XY",
+    "S  "
+  ],
+  "result": {
+    "id": "fantasydimensions:galewind_katana"
+  }
+}

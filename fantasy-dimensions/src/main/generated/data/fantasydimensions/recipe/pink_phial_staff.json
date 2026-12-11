@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "C": "minecraft:glass_bottle",
+    "G": "fantasydimensions:pink_crystal_shard",
+    "S": "minecraft:stick"
+  },
+  "pattern": [
+    "  C",
+    " G ",
+    "S  "
+  ],
+  "result": {
+    "id": "fantasydimensions:pink_phial_staff"
+  }
+}

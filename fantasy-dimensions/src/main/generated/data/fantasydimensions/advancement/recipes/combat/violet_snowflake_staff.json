@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_purple_crystal_shard": {
+      "conditions": {
+        "items": [
+          {
+            "items": "fantasydimensions:purple_crystal_shard"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "fantasydimensions:violet_snowflake_staff"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_purple_crystal_shard"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "fantasydimensions:violet_snowflake_staff"
+    ]
+  }
+}

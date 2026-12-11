@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "G": "fantasydimensions:blue_crystal_shard",
+    "S": "minecraft:stick"
+  },
+  "pattern": [
+    "  G",
+    " S ",
+    "S  "
+  ],
+  "result": {
+    "id": "fantasydimensions:blue_gemwood_staff"
+  }
+}

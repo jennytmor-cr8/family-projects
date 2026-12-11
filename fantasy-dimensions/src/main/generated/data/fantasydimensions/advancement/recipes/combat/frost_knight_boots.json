@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_frostite_ingot": {
+      "conditions": {
+        "items": [
+          {
+            "items": "fantasydimensions:frostite_ingot"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "fantasydimensions:frost_knight_boots"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_frostite_ingot"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "fantasydimensions:frost_knight_boots"
+    ]
+  }
+}

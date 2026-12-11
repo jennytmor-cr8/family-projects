@@ -1,0 +1,6 @@
+{
+  "parent": "fantasydimensions:item/large_handheld",
+  "textures": {
+    "layer0": "fantasydimensions:item/tidecutter_greatsword"
+  }
+}

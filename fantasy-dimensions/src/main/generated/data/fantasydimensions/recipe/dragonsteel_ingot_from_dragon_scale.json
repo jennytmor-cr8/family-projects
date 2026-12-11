@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "fantasydimensions:dragon_scale",
+    "fantasydimensions:dragon_scale",
+    "fantasydimensions:dragon_scale",
+    "fantasydimensions:dragon_scale",
+    "fantasydimensions:magmite_ingot"
+  ],
+  "result": {
+    "id": "fantasydimensions:dragonsteel_ingot"
+  }
+}

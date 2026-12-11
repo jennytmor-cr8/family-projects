@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "S": "minecraft:stick",
+    "X": "fantasydimensions:polished_aquamarine",
+    "Y": "minecraft:gold_ingot"
+  },
+  "pattern": [
+    " X ",
+    "XXX",
+    "YSY"
+  ],
+  "result": {
+    "id": "fantasydimensions:tidecutter_greatsword"
+  }
+}

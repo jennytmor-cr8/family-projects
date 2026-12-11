@@ -11,6 +11,7 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.item.Item;
 
 import java.util.concurrent.CompletableFuture;
 
@@ -57,6 +58,7 @@ public final class ModTagProviders {
 		@Override
 		protected void addTags(HolderLookup.Provider registries) {
 			copy(BlockItemTags.LOGS.block(), BlockItemTags.LOGS.item());
+			combatTags();
 			copy(BlockItemTags.LOGS_THAT_BURN.block(), BlockItemTags.LOGS_THAT_BURN.item());
 			copy(BlockItemTags.PLANKS.block(), BlockItemTags.PLANKS.item());
 			copy(BlockItemTags.WOODEN_STAIRS.block(), BlockItemTags.WOODEN_STAIRS.item());
@@ -70,5 +72,60 @@ public final class ModTagProviders {
 			copy(BlockItemTags.WALLS.block(), BlockItemTags.WALLS.item());
 			copy(BlockItemTags.SMALL_FLOWERS.block(), BlockItemTags.SMALL_FLOWERS.item());
 		}
-	}
+	
+		private void combatTags() {
+			for (var e : com.family.fantasydimensions.combat.ModCombat.REPAIR_ITEMS.entrySet()) {
+				builder(com.family.fantasydimensions.combat.ModCombat.repairTag(e.getKey()))
+					.add(net.minecraft.resources.ResourceKey.create(Registries.ITEM, Identifier.parse(e.getValue())));
+			}
+			for (Item item : com.family.fantasydimensions.combat.ModCombat.HANDHELD) {
+				weaponTag(item);
+			}
+			for (Item item : com.family.fantasydimensions.combat.ModCombat.LARGE) {
+				weaponTag(item);
+			}
+			for (Item item : com.family.fantasydimensions.combat.ModCombat.SPEARS) {
+				builder(ItemTags.SPEARS).add(ik(item));
+			}
+			for (Item item : com.family.fantasydimensions.combat.ModCombat.BOWS) {
+				builder(ItemTags.BOW_ENCHANTABLE).add(ik(item));
+				builder(ItemTags.DURABILITY_ENCHANTABLE).add(ik(item));
+				builder(ItemTags.VANISHING_ENCHANTABLE).add(ik(item));
+			}
+			for (Item item : com.family.fantasydimensions.combat.ModCombat.STAFFS) {
+				builder(ItemTags.DURABILITY_ENCHANTABLE).add(ik(item));
+				builder(ItemTags.VANISHING_ENCHANTABLE).add(ik(item));
+			}
+			for (com.family.fantasydimensions.combat.ArmorSet set : com.family.fantasydimensions.combat.ArmorSet.values()) {
+				set.pieces.forEach((type, item) -> {
+					builder(switch (type) {
+						case HELMET -> ItemTags.HEAD_ARMOR;
+						case CHESTPLATE -> ItemTags.CHEST_ARMOR;
+						case LEGGINGS -> ItemTags.LEG_ARMOR;
+						default -> ItemTags.FOOT_ARMOR;
+					}).add(ik(item));
+					builder(ItemTags.TRIMMABLE_ARMOR).add(ik(item));
+				});
+			}
+		}
+
+		private void weaponTag(Item item) {
+			String id = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(item).getPath();
+			if (id.endsWith("_axe") || id.endsWith("battleaxe")) {
+				builder(ItemTags.AXES).add(ik(item));
+			} else if (id.endsWith("pickaxe")) {
+				builder(ItemTags.PICKAXES).add(ik(item));
+			} else if (id.endsWith("hammer")) {
+				builder(ItemTags.PICKAXES).add(ik(item));
+				builder(ItemTags.SHARP_WEAPON_ENCHANTABLE).add(ik(item));
+				builder(ItemTags.FIRE_ASPECT_ENCHANTABLE).add(ik(item));
+			} else {
+				builder(ItemTags.SWORDS).add(ik(item));
+			}
+		}
+
+		private static net.minecraft.resources.ResourceKey<Item> ik(Item item) {
+			return item.builtInRegistryHolder().key();
+		}
+}
 }

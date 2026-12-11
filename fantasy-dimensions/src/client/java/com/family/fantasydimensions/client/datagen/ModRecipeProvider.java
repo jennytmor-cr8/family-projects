@@ -11,6 +11,10 @@ import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.world.item.Item;
+import com.family.fantasydimensions.combat.ModCombat;
+import com.family.fantasydimensions.combat.ArmorSet;
+import com.family.fantasydimensions.combat.StaffFamily;
+import net.minecraft.world.item.equipment.ArmorType;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.CookingBookCategory;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -63,6 +67,7 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 			runes();
 			misc();
 			dragons();
+			combat();
 		}
 
 		private void families() {
@@ -243,6 +248,122 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 			armor(com.family.fantasydimensions.dragon.ModDragons.MOONSILVER_DRAGON_ARMOR, ModItems.MOONSILVER_INGOT);
 			armor(com.family.fantasydimensions.dragon.ModDragons.DRAGONSTEEL_DRAGON_ARMOR, ModItems.DRAGONSTEEL_INGOT);
 			armor(com.family.fantasydimensions.dragon.ModDragons.CELESTIUM_DRAGON_ARMOR, ModItems.CELESTIUM_INGOT);
+		}
+
+		// ---------------------------------------------------------------- weapons, staffs, armor
+		private void combat() {
+			Item scale = ModCombat.DRAGON_SCALE;
+			alloy(ModItems.DRAGONSTEEL_INGOT, scale, ModItems.MAGMITE_INGOT);
+
+			tool(ModCombat.MOONSILVER_SWORD, ModItems.MOONSILVER_INGOT, " X ", " X ", " S ");
+			tool(ModCombat.MOONSILVER_AXE, ModItems.MOONSILVER_INGOT, "XX ", "XS ", " S ");
+			tool(ModCombat.MOONSILVER_PICKAXE, ModItems.MOONSILVER_INGOT, "XXX", " S ", " S ");
+			tool(ModCombat.MOONSILVER_SPEAR, ModItems.MOONSILVER_INGOT, "  X", " S ", "S  ");
+			tool(ModCombat.DRAGONSTEEL_SWORD, ModItems.DRAGONSTEEL_INGOT, " X ", " X ", " S ");
+			tool(ModCombat.DRAGONSTEEL_PICKAXE, ModItems.DRAGONSTEEL_INGOT, "XXX", " S ", " S ");
+
+			weapon(ModCombat.FROSTBITE_BLADE, ModItems.FROSTITE_INGOT, shard(CrystalColor.CYAN), " X ", "YXY", " S ");
+			weapon(ModCombat.MAGMA_CLEAVER, ModItems.MAGMITE_INGOT, shard(CrystalColor.ORANGE), " XX", "YX ", "S  ");
+			weapon(ModCombat.GALEWIND_KATANA, ModItems.MOONSILVER_INGOT, shard(CrystalColor.LIME), "  X", " XY", "S  ");
+			weapon(ModCombat.TIDECUTTER_GREATSWORD, ModItems.POLISHED_AQUAMARINE, Items.GOLD_INGOT, " X ", "XXX", "YSY");
+			weapon(ModCombat.SKYSHATTER, ModItems.CELESTIUM_INGOT, shard(CrystalColor.RED), " X ", "XXX", "YSY");
+			weapon(ModCombat.STORMRUNE_GREATSWORD, ModItems.CHARGED_STORMIUM, shard(CrystalColor.CYAN), " X ", "XXX", "YSY");
+			weapon(ModCombat.NIGHTSPIRE_HALBERD, ModItems.UMBRITE_INGOT, shard(CrystalColor.RED), " XY", " SX", "S  ");
+			weapon(ModCombat.MOONSILVER_BATTLEAXE, ModItems.MOONSILVER_INGOT, shard(CrystalColor.LIME), "XYX", "XSX", " S ");
+			weapon(ModCombat.STARFALL_HAMMER, ModItems.DRAGONSTEEL_INGOT, ModItems.CELESTIUM_INGOT, "XYX", "XSX", " S ");
+			p.shaped(RecipeCategory.COMBAT, ModCombat.BONECALLER_SCEPTER).pattern(" B ").pattern("UGU").pattern(" G ")
+				.define('B', Items.BONE_BLOCK).define('U', ModItems.UMBRITE_INGOT).define('G', Items.GOLD_INGOT)
+				.unlockedBy(RecipeProvider.getHasName(ModItems.UMBRITE_INGOT), p.has(ModItems.UMBRITE_INGOT)).save(out);
+
+			p.shaped(RecipeCategory.COMBAT, ModCombat.GLIMMERWOOD_LONGBOW).pattern(" PS").pattern("PCS").pattern(" PS")
+				.define('P', ModBlocks.GLIMMERWOOD_PLANKS).define('S', Items.STRING).define('C', shard(CrystalColor.CYAN))
+				.unlockedBy(RecipeProvider.getHasName(ModBlocks.GLIMMERWOOD_PLANKS), p.has(ModBlocks.GLIMMERWOOD_PLANKS)).save(out);
+			p.shaped(RecipeCategory.COMBAT, ModCombat.DRAGONBONE_BOW).pattern(" BS").pattern("BDS").pattern(" BS")
+				.define('B', Items.BONE).define('S', Items.STRING).define('D', scale)
+				.unlockedBy(RecipeProvider.getHasName(scale), p.has(scale)).save(out);
+
+			for (var e : ModCombat.STAFF_ITEMS.entrySet()) {
+				ModCombat.StaffDef d = e.getKey();
+				ItemLike core = switch (d.family()) {
+					case GEMWOOD -> Items.STICK;
+					case LANTERN -> Items.LANTERN;
+					case PHIAL -> Items.GLASS_BOTTLE;
+					case TIDEHOOK -> ModItems.POLISHED_AQUAMARINE;
+					case SNOWFLAKE -> ModItems.FROST_SHARD;
+					case ORBIT -> ModItems.UMBRITE_SHARD;
+					case WINGSTONE -> switch (d.variant()) {
+						case "bronze" -> Items.COPPER_INGOT;
+						case "silver" -> ModItems.MOONSILVER_INGOT;
+						default -> Items.GOLD_INGOT;
+					};
+					case RUNEFRAME -> ModItems.CELESTIUM_INGOT;
+				};
+				ItemLike gem = switch (d.variant()) {
+					case "green", "lime" -> shard(CrystalColor.LIME);
+					case "blue" -> shard(CrystalColor.BLUE);
+					case "purple", "violet" -> shard(CrystalColor.PURPLE);
+					case "pink" -> shard(CrystalColor.PINK);
+					case "red" -> shard(CrystalColor.RED);
+					case "cyan" -> shard(CrystalColor.CYAN);
+					case "yellow" -> shard(CrystalColor.YELLOW);
+					case "white" -> Items.QUARTZ;
+					case "bronze" -> shard(CrystalColor.CYAN);
+					case "silver" -> shard(CrystalColor.PURPLE);
+					case "gold" -> shard(CrystalColor.PINK);
+					default -> throw new IllegalStateException(d.variant());
+				};
+				var r = p.shaped(RecipeCategory.COMBAT, e.getValue());
+				if (d.family() == StaffFamily.GEMWOOD) {
+					r.pattern("  G").pattern(" S ").pattern("S  ");
+				} else {
+					r.pattern("  C").pattern(" G ").pattern("S  ").define('C', core);
+				}
+				r.define('G', gem).define('S', Items.STICK)
+					.unlockedBy(RecipeProvider.getHasName(gem), p.has(gem)).save(out);
+			}
+
+			for (ArmorSet set : ArmorSet.values()) {
+				Item m = switch (set) {
+					case MOONSILVER -> ModItems.MOONSILVER_INGOT;
+					case INFERNAL -> ModItems.MAGMITE_INGOT;
+					case FROST -> ModItems.FROSTITE_INGOT;
+					case VOID -> ModItems.UMBRITE_INGOT;
+					case DRAGONSCALE -> scale;
+				};
+				armorPiece(set.pieces.get(ArmorType.HELMET), m, "XXX", "X X");
+				armorPiece(set.pieces.get(ArmorType.CHESTPLATE), m, "X X", "XXX", "XXX");
+				armorPiece(set.pieces.get(ArmorType.LEGGINGS), m, "XXX", "X X", "X X");
+				armorPiece(set.pieces.get(ArmorType.BOOTS), m, "X X", "X X");
+			}
+		}
+
+		private Item shard(CrystalColor c) {
+			return ModItems.CRYSTAL_SHARDS.get(c);
+		}
+
+		private void tool(Item result, Item metal, String... rows) {
+			var r = p.shaped(RecipeCategory.COMBAT, result);
+			for (String row : rows) {
+				r.pattern(row);
+			}
+			r.define('X', metal).define('S', Items.STICK).unlockedBy(RecipeProvider.getHasName(metal), p.has(metal)).save(out);
+		}
+
+		private void weapon(Item result, ItemLike metal, ItemLike accent, String... rows) {
+			var r = p.shaped(RecipeCategory.COMBAT, result);
+			for (String row : rows) {
+				r.pattern(row);
+			}
+			r.define('X', metal).define('Y', accent).define('S', Items.STICK)
+				.unlockedBy(RecipeProvider.getHasName(metal), p.has(metal)).save(out);
+		}
+
+		private void armorPiece(Item result, Item material, String... rows) {
+			var r = p.shaped(RecipeCategory.COMBAT, result);
+			for (String row : rows) {
+				r.pattern(row);
+			}
+			r.define('X', material).unlockedBy(RecipeProvider.getHasName(material), p.has(material)).save(out);
 		}
 
 		private void armor(Item result, Item metal) {

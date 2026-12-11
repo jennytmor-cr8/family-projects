@@ -75,5 +75,24 @@ public final class ExtraLang {
 		out.accept("key.category.fantasydimensions.dragons", "Fantasy Dimensions: Dragons");
 		out.accept("key.fantasydimensions.dragon_breath", "Dragon breath (hold while riding)");
 		out.accept("key.fantasydimensions.dragon_ability", "Dragon special ability");
+
+		// ---------------------------------------------------------------- weapons & magic
+		out.accept("entity.fantasydimensions.spell_bolt", "Spell");
+		out.accept("entity.fantasydimensions.spirit_minion", "Summoned Spirit");
+		out.accept("tooltip.fantasydimensions.right_click_ability", "Right-click to use its power");
+		out.accept("tooltip.fantasydimensions.set_bonus", "Full set bonus:");
+		for (com.family.fantasydimensions.combat.WeaponAbility a : com.family.fantasydimensions.combat.WeaponAbility.values()) {
+			out.accept("ability.fantasydimensions." + a.name().toLowerCase(), a.description());
+		}
+		for (com.family.fantasydimensions.combat.StaffFamily f : com.family.fantasydimensions.combat.StaffFamily.values()) {
+			out.accept("staff.fantasydimensions." + f.id(), f.description());
+		}
+		for (com.family.fantasydimensions.combat.SpellElement e : com.family.fantasydimensions.combat.SpellElement.values()) {
+			String n = e.name().charAt(0) + e.name().substring(1).toLowerCase();
+			out.accept("element.fantasydimensions." + e.name().toLowerCase(), n + " magic");
+		}
+		for (com.family.fantasydimensions.combat.ArmorSet set : com.family.fantasydimensions.combat.ArmorSet.values()) {
+			out.accept("set_bonus.fantasydimensions." + set.id(), set.bonus());
+		}
 	}
 }

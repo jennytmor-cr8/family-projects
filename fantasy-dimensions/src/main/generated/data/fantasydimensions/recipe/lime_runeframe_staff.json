@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "C": "fantasydimensions:celestium_ingot",
+    "G": "fantasydimensions:lime_crystal_shard",
+    "S": "minecraft:stick"
+  },
+  "pattern": [
+    "  C",
+    " G ",
+    "S  "
+  ],
+  "result": {
+    "id": "fantasydimensions:lime_runeframe_staff"
+  }
+}

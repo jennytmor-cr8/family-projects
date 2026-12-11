@@ -1,0 +1,6 @@
+{
+  "parent": "fantasydimensions:item/staff",
+  "textures": {
+    "layer0": "fantasydimensions:item/purple_orbit_staff"
+  }
+}

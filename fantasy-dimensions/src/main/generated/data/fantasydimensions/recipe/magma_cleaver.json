@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "S": "minecraft:stick",
+    "X": "fantasydimensions:magmite_ingot",
+    "Y": "fantasydimensions:orange_crystal_shard"
+  },
+  "pattern": [
+    " XX",
+    "YX ",
+    "S  "
+  ],
+  "result": {
+    "id": "fantasydimensions:magma_cleaver"
+  }
+}

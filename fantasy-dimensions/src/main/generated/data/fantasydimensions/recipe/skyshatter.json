@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "S": "minecraft:stick",
+    "X": "fantasydimensions:celestium_ingot",
+    "Y": "fantasydimensions:red_crystal_shard"
+  },
+  "pattern": [
+    " X ",
+    "XXX",
+    "YSY"
+  ],
+  "result": {
+    "id": "fantasydimensions:skyshatter"
+  }
+}

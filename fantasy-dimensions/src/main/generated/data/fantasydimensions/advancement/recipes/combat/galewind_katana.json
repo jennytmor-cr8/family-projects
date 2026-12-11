@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_moonsilver_ingot": {
+      "conditions": {
+        "items": [
+          {
+            "items": "fantasydimensions:moonsilver_ingot"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "fantasydimensions:galewind_katana"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_moonsilver_ingot"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "fantasydimensions:galewind_katana"
+    ]
+  }
+}

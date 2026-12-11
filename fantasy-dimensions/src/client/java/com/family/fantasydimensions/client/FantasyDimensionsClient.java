@@ -30,6 +30,11 @@ public class FantasyDimensionsClient implements ClientModInitializer {
 			EntityRendererRegistry.register(ModDragons.typeFor(e), ctx -> new DragonRenderer(ctx, e.id()));
 		}
 		MenuScreens.register(ModDragons.DRAGON_MENU, DragonScreen::new);
+		com.family.fantasydimensions.client.combat.SpiritRenderer.registerLayer();
+		EntityRendererRegistry.register(com.family.fantasydimensions.combat.ModCombat.SPIRIT_MINION,
+			com.family.fantasydimensions.client.combat.SpiritRenderer::new);
+		EntityRendererRegistry.register(com.family.fantasydimensions.combat.ModCombat.SPELL_BOLT,
+			com.family.fantasydimensions.client.combat.SpellBoltRenderer::new);
 
 		breathKey = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.fantasydimensions.dragon_breath",
 			InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_R, CATEGORY));

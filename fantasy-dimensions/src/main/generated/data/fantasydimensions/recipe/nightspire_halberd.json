@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "S": "minecraft:stick",
+    "X": "fantasydimensions:umbrite_ingot",
+    "Y": "fantasydimensions:red_crystal_shard"
+  },
+  "pattern": [
+    " XY",
+    " SX",
+    "S  "
+  ],
+  "result": {
+    "id": "fantasydimensions:nightspire_halberd"
+  }
+}

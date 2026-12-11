@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "fantasydimensions:moonsilver"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "fantasydimensions:moonsilver"
+      }
+    ]
+  }
+}

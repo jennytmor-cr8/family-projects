@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "S": "minecraft:stick",
+    "X": "fantasydimensions:dragonsteel_ingot",
+    "Y": "fantasydimensions:celestium_ingot"
+  },
+  "pattern": [
+    "XYX",
+    "XSX",
+    " S "
+  ],
+  "result": {
+    "id": "fantasydimensions:starfall_hammer"
+  }
+}

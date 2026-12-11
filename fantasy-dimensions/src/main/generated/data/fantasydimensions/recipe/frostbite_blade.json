@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "S": "minecraft:stick",
+    "X": "fantasydimensions:frostite_ingot",
+    "Y": "fantasydimensions:cyan_crystal_shard"
+  },
+  "pattern": [
+    " X ",
+    "YXY",
+    " S "
+  ],
+  "result": {
+    "id": "fantasydimensions:frostbite_blade"
+  }
+}

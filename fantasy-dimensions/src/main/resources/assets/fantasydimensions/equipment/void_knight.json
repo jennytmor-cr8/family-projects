@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "fantasydimensions:void_knight"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "fantasydimensions:void_knight"
+      }
+    ]
+  }
+}
