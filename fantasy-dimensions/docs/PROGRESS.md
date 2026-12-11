@@ -92,6 +92,10 @@ Operators can fly to the nearest one with `/fdrealm structure <kind>`.
 | Celestium fragment + amethyst shard | Celestium ingot |
 | Dragon treat + gold ingot | 2 dragon scales |
 
+Interactive blocks: click a rune block (or power it with redstone) and it wakes up: it glows brightly, chimes, sparkles,
+and the glow ripples through every rune block touching it, then fades after a few seconds (powered runes stay awake).
+The Arcane Lamp turns on and off with a click. Animated blocks: Arcane Infuser front, Sky Gateway, Swirl Rune, Vortex.
+
 Paintings (Moonlit Stag, The Starweaver, Glimmerwood Ranger, Wings over the Isles, The Floating Isles, Crystal Grotto)
 are in the vanilla `placeable` tag, so a plain painting item hung in survival can pick them.
 

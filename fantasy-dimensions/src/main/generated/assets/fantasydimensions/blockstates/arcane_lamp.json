@@ -1,6 +1,9 @@
 {
   "variants": {
-    "": {
+    "lit=false": {
+      "model": "fantasydimensions:block/arcane_lamp_off"
+    },
+    "lit=true": {
       "model": "fantasydimensions:block/arcane_lamp"
     }
   }

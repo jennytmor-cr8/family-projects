@@ -619,6 +619,26 @@ def arcane_lamp():
     return img
 
 
+def arcane_lamp_off():
+    """The lamp switched off: a dim, cool glass with the rune lines still visible."""
+    pal = ramp("#2a4a78", 6, spread=0.45)
+    r, a = polar(S, S)
+    f = 1 - np.clip(r / 9, 0, 1)
+    img = from_field(f * 0.4 + value_noise(S, S, 4, 77, 2) * 0.3, pal[0:4], 0.4)
+    frame = ramp("#2a3a7a", 4, spread=0.4)
+    for i in range(S):
+        for j in (0, S - 1):
+            px(img, i, j, frame[1])
+            px(img, j, i, frame[1])
+    for i in (0, 15):
+        for j in (0, 15):
+            px(img, i, j, frame[3])
+    line(img, 1, 1, 14, 14, (*frame[2], 255))
+    line(img, 14, 1, 1, 14, (*frame[2], 255))
+    disc(img, 7.5, 7.5, 2.2, (90, 120, 160))
+    return img
+
+
 def rune_glass(name, frame_col, glass_col):
     img = new(S, S)
     fr = ramp(frame_col, 4, spread=0.4)
@@ -943,6 +963,7 @@ def main():
     out("arcane_pillar", arcane_pillar_side())
     out("arcane_pillar_top", arcane_pillar_top())
     out("arcane_lamp", arcane_lamp())
+    out("arcane_lamp_off", arcane_lamp_off())
     out("rune_glass", rune_glass("rune_glass", "#2a3a7a", "#5ab8ff"))
     out("rune_glass_pane_top", pane_top("#2a3a7a"))
     out("shadow_rune_glass", rune_glass("shadow_rune_glass", "#2a1a3a", "#b45bff"))

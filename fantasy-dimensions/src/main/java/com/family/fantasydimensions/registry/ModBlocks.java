@@ -187,9 +187,9 @@ public final class ModBlocks {
 	public static final Block VORTEX_BLOCK = rune("vortex_block", "Vortex Block", MapColor.COLOR_LIGHT_BLUE, 12);
 	public static final Block ARCANE_PILLAR = register("arcane_pillar", "Arcane Pillar", RotatedPillarBlock::new,
 		stoneProps(MapColor.COLOR_BLUE, 2.0f).lightLevel(s -> 6)).model(Model.LOG).block;
-	public static final Block ARCANE_LAMP = register("arcane_lamp", "Arcane Lamp", Block::new,
+	public static final Block ARCANE_LAMP = register("arcane_lamp", "Arcane Lamp", com.family.fantasydimensions.block.ArcaneLampBlock::new,
 		BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_BLUE).strength(0.8f).sound(SoundType.GLASS)
-			.lightLevel(s -> 15)).tool(Tool.PICKAXE).block;
+			.lightLevel(s -> s.getValue(com.family.fantasydimensions.block.ArcaneLampBlock.LIT) ? 15 : 0)).tool(Tool.PICKAXE).model(Model.LAMP).block;
 	public static final Block RUNE_GLASS = glass("rune_glass", "Rune Glass", MapColor.COLOR_BLUE);
 	public static final Block RUNE_GLASS_PANE = pane("rune_glass_pane", "Rune Glass Pane", RUNE_GLASS);
 	public static final Block SHADOW_RUNE_GLASS = glass("shadow_rune_glass", "Shadow Rune Glass", MapColor.COLOR_PURPLE);
@@ -298,7 +298,8 @@ public final class ModBlocks {
 	}
 
 	private static Block rune(String id, String name, MapColor color, int light) {
-		return register(id, name, Block::new, stoneProps(color, 2.0f).lightLevel(s -> light)).block;
+		return register(id, name, com.family.fantasydimensions.block.RuneBlock::new,
+			stoneProps(color, 2.0f).lightLevel(s -> s.getValue(com.family.fantasydimensions.block.RuneBlock.LIT) ? 15 : light)).block;
 	}
 
 	private static Block glass(String id, String name, MapColor color) {

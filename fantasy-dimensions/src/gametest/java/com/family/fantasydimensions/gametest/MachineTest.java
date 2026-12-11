@@ -108,6 +108,46 @@ public class MachineTest implements FabricClientGameTest {
 				"the Runic Coffer holds 54 stacks");
 			check(server.computeOnServer(s -> s.overworld().getBlockState(coffer)
 				.getAnalogOutputSignal(s.overworld(), coffer, Direction.NORTH)) > 0, "the coffer drives a comparator");
+			// interactive blocks: lamp toggles, runes ripple and fall asleep, redstone keeps a rune awake
+			BlockPos lamp = base.offset(0, 1, 6);
+			BlockPos runes = base.offset(-4, 0, 7);
+			BlockPos powered = base.offset(5, 0, 7);
+			server.runOnServer(s -> {
+				ServerLevel level = s.overworld();
+				level.setBlockAndUpdate(lamp, com.family.fantasydimensions.registry.ModBlocks.ARCANE_LAMP.defaultBlockState());
+				for (int i = 0; i < 5; i++) {
+					level.setBlockAndUpdate(runes.offset(i, 0, 0), com.family.fantasydimensions.registry.ModBlocks.STAR_RUNE_BLOCK.defaultBlockState());
+				}
+				level.setBlockAndUpdate(powered, com.family.fantasydimensions.registry.ModBlocks.SUN_RUNE_BLOCK.defaultBlockState());
+				ServerPlayer p = s.getPlayerList().getPlayers().get(0);
+				use(level, p, lamp);
+				use(level, p, runes);
+				level.setBlockAndUpdate(powered.above(), Blocks.REDSTONE_BLOCK.defaultBlockState());
+			});
+			check(server.computeOnServer(s -> !s.overworld().getBlockState(lamp).getValue(com.family.fantasydimensions.block.ArcaneLampBlock.LIT)
+				&& s.overworld().getBlockState(lamp).getLightEmission() == 0), "clicking the Arcane Lamp turns it off");
+			context.waitTicks(20);
+			check(server.computeOnServer(s -> {
+				for (int i = 0; i < 5; i++) {
+					if (!s.overworld().getBlockState(runes.offset(i, 0, 0)).getValue(com.family.fantasydimensions.block.RuneBlock.LIT)) {
+						return false;
+					}
+				}
+				return true;
+			}), "touching one rune wakes the whole row in a ripple");
+			check(server.computeOnServer(s -> s.overworld().getBlockState(powered).getValue(com.family.fantasydimensions.block.RuneBlock.LIT)),
+				"redstone wakes a rune");
+			context.waitTicks(120);
+			check(server.computeOnServer(s -> !s.overworld().getBlockState(runes).getValue(com.family.fantasydimensions.block.RuneBlock.LIT)),
+				"runes fall asleep again");
+			check(server.computeOnServer(s -> s.overworld().getBlockState(powered).getValue(com.family.fantasydimensions.block.RuneBlock.LIT)),
+				"a powered rune stays awake");
+			server.runOnServer(s -> {
+				use(s.overworld(), s.getPlayerList().getPlayers().get(0), lamp);
+				use(s.overworld(), s.getPlayerList().getPlayers().get(0), runes);
+			});
+			check(server.computeOnServer(s -> s.overworld().getBlockState(lamp).getValue(com.family.fantasydimensions.block.ArcaneLampBlock.LIT)),
+				"clicking it again turns it back on");
 			server.runCommand("tp @a " + base.getX() + ".5 " + base.getY() + " " + (base.getZ() - 1) + ".5 0 8");
 			context.waitTicks(20);
 			Tests.waitForWorld(context);
@@ -131,6 +171,11 @@ public class MachineTest implements FabricClientGameTest {
 			check(server.computeOnServer(s -> ((ArcaneInfuserBlockEntity) s.overworld().getBlockEntity(infuser))
 				.getItem(ArcaneInfuserBlockEntity.RESULT).is(Items.ENCHANTED_BOOK)), "a book infused with a crystal becomes an enchanted book");
 		}
+	}
+
+	private static void use(ServerLevel level, ServerPlayer player, BlockPos pos) {
+		var hit = new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(pos), Direction.NORTH, pos, false);
+		level.getBlockState(pos).useWithoutItem(level, player, hit);
 	}
 
 	private static void check(boolean ok, String what) {

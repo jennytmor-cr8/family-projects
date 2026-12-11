@@ -114,6 +114,13 @@ public class ModModelProvider extends FabricModelProvider {
 				case ORIENTABLE -> gen.blockStateOutput.accept(
 					MultiVariantGenerator.dispatch(block, plainVariant(ModelLocationUtils.getModelLocation(block)))
 						.with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING));
+				case LAMP -> {
+					MultiVariant on = plainVariant(ModelTemplates.CUBE_ALL.create(block, TextureMapping.cube(block), gen.modelOutput));
+					MultiVariant off = plainVariant(ModelTemplates.CUBE_ALL.createWithSuffix(block, "_off",
+						TextureMapping.cube(TextureMapping.getBlockTexture(block, "_off")), gen.modelOutput));
+					gen.blockStateOutput.accept(MultiVariantGenerator.dispatch(block).with(
+						PropertyDispatch.initial(net.minecraft.world.level.block.state.properties.BlockStateProperties.LIT).select(true, on).select(false, off)));
+				}
 				default -> throw new IllegalStateException("No model generator for " + info.id + " (" + info.model + ")");
 			}
 		}
