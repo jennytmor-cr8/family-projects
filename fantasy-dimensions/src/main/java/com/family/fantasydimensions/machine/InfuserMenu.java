@@ -32,6 +32,14 @@ public class InfuserMenu extends AbstractContainerMenu {
 			public boolean mayPlace(ItemStack stack) {
 				return false;
 			}
+
+			@Override
+			public void onTake(Player player, ItemStack stack) {
+				super.onTake(player, stack);
+				if (player instanceof net.minecraft.server.level.ServerPlayer sp) {
+					com.family.fantasydimensions.registry.ModAdvancements.award(sp, "infuser");
+				}
+			}
 		});
 		addStandardInventorySlots(inventory, 8, 84);
 		addDataSlots(data);

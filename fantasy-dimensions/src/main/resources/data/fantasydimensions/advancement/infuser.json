@@ -1,0 +1,25 @@
+{
+  "criteria": {
+    "code": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "fantasydimensions:arcane_infuser"
+    },
+    "title": {
+      "translate": "advancements.fantasydimensions.infuser.title"
+    },
+    "description": {
+      "translate": "advancements.fantasydimensions.infuser.description"
+    },
+    "frame": "task"
+  },
+  "requirements": [
+    [
+      "code"
+    ]
+  ],
+  "parent": "fantasydimensions:crystal"
+}

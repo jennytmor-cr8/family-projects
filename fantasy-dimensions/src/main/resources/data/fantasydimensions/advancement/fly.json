@@ -1,0 +1,25 @@
+{
+  "criteria": {
+    "code": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "fantasydimensions:dragon_whistle"
+    },
+    "title": {
+      "translate": "advancements.fantasydimensions.fly.title"
+    },
+    "description": {
+      "translate": "advancements.fantasydimensions.fly.description"
+    },
+    "frame": "goal"
+  },
+  "requirements": [
+    [
+      "code"
+    ]
+  ],
+  "parent": "fantasydimensions:ride"
+}

@@ -1,0 +1,121 @@
+{
+  "criteria": {
+    "moonsilver": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "fantasydimensions:moonsilver_helmet"
+          },
+          {
+            "items": "fantasydimensions:moonsilver_chestplate"
+          },
+          {
+            "items": "fantasydimensions:moonsilver_leggings"
+          },
+          {
+            "items": "fantasydimensions:moonsilver_boots"
+          }
+        ]
+      }
+    },
+    "infernal_knight": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "fantasydimensions:infernal_knight_helmet"
+          },
+          {
+            "items": "fantasydimensions:infernal_knight_chestplate"
+          },
+          {
+            "items": "fantasydimensions:infernal_knight_leggings"
+          },
+          {
+            "items": "fantasydimensions:infernal_knight_boots"
+          }
+        ]
+      }
+    },
+    "frost_knight": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "fantasydimensions:frost_knight_helmet"
+          },
+          {
+            "items": "fantasydimensions:frost_knight_chestplate"
+          },
+          {
+            "items": "fantasydimensions:frost_knight_leggings"
+          },
+          {
+            "items": "fantasydimensions:frost_knight_boots"
+          }
+        ]
+      }
+    },
+    "void_knight": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "fantasydimensions:void_knight_helmet"
+          },
+          {
+            "items": "fantasydimensions:void_knight_chestplate"
+          },
+          {
+            "items": "fantasydimensions:void_knight_leggings"
+          },
+          {
+            "items": "fantasydimensions:void_knight_boots"
+          }
+        ]
+      }
+    },
+    "dragonscale": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "fantasydimensions:dragonscale_helmet"
+          },
+          {
+            "items": "fantasydimensions:dragonscale_chestplate"
+          },
+          {
+            "items": "fantasydimensions:dragonscale_leggings"
+          },
+          {
+            "items": "fantasydimensions:dragonscale_boots"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "fantasydimensions:moonsilver_chestplate"
+    },
+    "title": {
+      "translate": "advancements.fantasydimensions.armor_set.title"
+    },
+    "description": {
+      "translate": "advancements.fantasydimensions.armor_set.description"
+    },
+    "frame": "task"
+  },
+  "requirements": [
+    [
+      "moonsilver",
+      "infernal_knight",
+      "frost_knight",
+      "void_knight",
+      "dragonscale"
+    ]
+  ],
+  "parent": "fantasydimensions:moonsilver"
+}

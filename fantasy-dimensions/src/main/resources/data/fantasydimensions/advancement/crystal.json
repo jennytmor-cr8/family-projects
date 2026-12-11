@@ -1,0 +1,109 @@
+{
+  "criteria": {
+    "pink": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "fantasydimensions:pink_crystal_shard"
+          }
+        ]
+      }
+    },
+    "purple": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "fantasydimensions:purple_crystal_shard"
+          }
+        ]
+      }
+    },
+    "blue": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "fantasydimensions:blue_crystal_shard"
+          }
+        ]
+      }
+    },
+    "cyan": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "fantasydimensions:cyan_crystal_shard"
+          }
+        ]
+      }
+    },
+    "lime": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "fantasydimensions:lime_crystal_shard"
+          }
+        ]
+      }
+    },
+    "yellow": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "fantasydimensions:yellow_crystal_shard"
+          }
+        ]
+      }
+    },
+    "orange": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "fantasydimensions:orange_crystal_shard"
+          }
+        ]
+      }
+    },
+    "red": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "fantasydimensions:red_crystal_shard"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "fantasydimensions:pink_crystal_shard"
+    },
+    "title": {
+      "translate": "advancements.fantasydimensions.crystal.title"
+    },
+    "description": {
+      "translate": "advancements.fantasydimensions.crystal.description"
+    },
+    "frame": "task"
+  },
+  "requirements": [
+    [
+      "pink",
+      "purple",
+      "blue",
+      "cyan",
+      "lime",
+      "yellow",
+      "orange",
+      "red"
+    ]
+  ],
+  "parent": "fantasydimensions:enter_realm"
+}

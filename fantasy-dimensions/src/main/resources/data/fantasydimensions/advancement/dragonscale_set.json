@@ -1,0 +1,41 @@
+{
+  "criteria": {
+    "set": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "fantasydimensions:dragonscale_helmet"
+          },
+          {
+            "items": "fantasydimensions:dragonscale_chestplate"
+          },
+          {
+            "items": "fantasydimensions:dragonscale_leggings"
+          },
+          {
+            "items": "fantasydimensions:dragonscale_boots"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "fantasydimensions:dragonscale_chestplate"
+    },
+    "title": {
+      "translate": "advancements.fantasydimensions.dragonscale_set.title"
+    },
+    "description": {
+      "translate": "advancements.fantasydimensions.dragonscale_set.description"
+    },
+    "frame": "challenge"
+  },
+  "requirements": [
+    [
+      "set"
+    ]
+  ],
+  "parent": "fantasydimensions:armor_set"
+}

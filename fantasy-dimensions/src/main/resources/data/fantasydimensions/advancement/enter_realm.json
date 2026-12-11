@@ -1,0 +1,28 @@
+{
+  "criteria": {
+    "entered": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "fantasydimensions:sky_realm"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "fantasydimensions:sky_gateway"
+    },
+    "title": {
+      "translate": "advancements.fantasydimensions.enter_realm.title"
+    },
+    "description": {
+      "translate": "advancements.fantasydimensions.enter_realm.description"
+    },
+    "frame": "task"
+  },
+  "requirements": [
+    [
+      "entered"
+    ]
+  ],
+  "parent": "fantasydimensions:root"
+}

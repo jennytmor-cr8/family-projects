@@ -1,0 +1,36 @@
+{
+  "criteria": {
+    "kill": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "minecraft:entity_type": "fantasydimensions:archmage_veyl"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "fantasydimensions:shadow_sigil"
+    },
+    "title": {
+      "translate": "advancements.fantasydimensions.archmage_veyl.title"
+    },
+    "description": {
+      "translate": "advancements.fantasydimensions.archmage_veyl.description"
+    },
+    "frame": "goal"
+  },
+  "requirements": [
+    [
+      "kill"
+    ]
+  ],
+  "parent": "fantasydimensions:altar"
+}

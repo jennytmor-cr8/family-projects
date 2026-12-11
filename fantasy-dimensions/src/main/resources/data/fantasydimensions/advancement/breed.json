@@ -1,0 +1,81 @@
+{
+  "criteria": {
+    "fire": {
+      "trigger": "minecraft:bred_animals",
+      "conditions": {
+        "parent": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "minecraft:entity_type": "fantasydimensions:fire_dragon"
+            }
+          }
+        ]
+      }
+    },
+    "ice": {
+      "trigger": "minecraft:bred_animals",
+      "conditions": {
+        "parent": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "minecraft:entity_type": "fantasydimensions:ice_dragon"
+            }
+          }
+        ]
+      }
+    },
+    "lightning": {
+      "trigger": "minecraft:bred_animals",
+      "conditions": {
+        "parent": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "minecraft:entity_type": "fantasydimensions:lightning_dragon"
+            }
+          }
+        ]
+      }
+    },
+    "water": {
+      "trigger": "minecraft:bred_animals",
+      "conditions": {
+        "parent": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "minecraft:entity_type": "fantasydimensions:water_dragon"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "fantasydimensions:dragon_treat"
+    },
+    "title": {
+      "translate": "advancements.fantasydimensions.breed.title"
+    },
+    "description": {
+      "translate": "advancements.fantasydimensions.breed.description"
+    },
+    "frame": "goal"
+  },
+  "requirements": [
+    [
+      "fire",
+      "ice",
+      "lightning",
+      "water"
+    ]
+  ],
+  "parent": "fantasydimensions:adult"
+}

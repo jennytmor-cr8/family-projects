@@ -1,0 +1,81 @@
+{
+  "criteria": {
+    "ancient_inferno": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "minecraft:entity_type": "fantasydimensions:ancient_inferno"
+            }
+          }
+        ]
+      }
+    },
+    "ancient_glacier": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "minecraft:entity_type": "fantasydimensions:ancient_glacier"
+            }
+          }
+        ]
+      }
+    },
+    "ancient_tempest": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "minecraft:entity_type": "fantasydimensions:ancient_tempest"
+            }
+          }
+        ]
+      }
+    },
+    "ancient_abyss": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "minecraft:entity_type": "fantasydimensions:ancient_abyss"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "fantasydimensions:inferno_sigil"
+    },
+    "title": {
+      "translate": "advancements.fantasydimensions.ancient_dragon.title"
+    },
+    "description": {
+      "translate": "advancements.fantasydimensions.ancient_dragon.description"
+    },
+    "frame": "goal"
+  },
+  "requirements": [
+    [
+      "ancient_inferno",
+      "ancient_glacier",
+      "ancient_tempest",
+      "ancient_abyss"
+    ]
+  ],
+  "parent": "fantasydimensions:altar"
+}

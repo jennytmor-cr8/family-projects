@@ -1,0 +1,32 @@
+{
+  "criteria": {
+    "ingot": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "fantasydimensions:moonsilver_ingot"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "fantasydimensions:moonsilver_ingot"
+    },
+    "title": {
+      "translate": "advancements.fantasydimensions.moonsilver.title"
+    },
+    "description": {
+      "translate": "advancements.fantasydimensions.moonsilver.description"
+    },
+    "frame": "task"
+  },
+  "requirements": [
+    [
+      "ingot"
+    ]
+  ],
+  "parent": "fantasydimensions:crystal"
+}

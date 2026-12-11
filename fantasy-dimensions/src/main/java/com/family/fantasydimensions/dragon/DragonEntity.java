@@ -351,6 +351,14 @@ public class DragonEntity extends TamableAnimal {
 			if (isTame() && stage().canBeRidden() && random.nextInt(18000) == 0) {
 				spawnAtLocation(server, new net.minecraft.world.item.ItemStack(com.family.fantasydimensions.combat.ModCombat.DRAGON_SCALE));
 			}
+			if (isTame() && tickCount % 40 == 0) {
+				if (stage() == DragonStage.ADULT && getOwner() instanceof ServerPlayer owner) {
+					com.family.fantasydimensions.registry.ModAdvancements.award(owner, "adult");
+				}
+				if (isFlying() && getControllingPassenger() instanceof ServerPlayer rider) {
+					com.family.fantasydimensions.registry.ModAdvancements.award(rider, "fly");
+				}
+			}
 			DragonStage now = stage();
 			if (now != lastStage) {
 				lastStage = now;

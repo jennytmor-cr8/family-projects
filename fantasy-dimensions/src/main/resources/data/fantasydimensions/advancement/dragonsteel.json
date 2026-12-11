@@ -1,0 +1,32 @@
+{
+  "criteria": {
+    "ingot": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "fantasydimensions:dragonsteel_ingot"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "fantasydimensions:dragonsteel_ingot"
+    },
+    "title": {
+      "translate": "advancements.fantasydimensions.dragonsteel.title"
+    },
+    "description": {
+      "translate": "advancements.fantasydimensions.dragonsteel.description"
+    },
+    "frame": "goal"
+  },
+  "requirements": [
+    [
+      "ingot"
+    ]
+  ],
+  "parent": "fantasydimensions:celestium"
+}

@@ -1,0 +1,25 @@
+{
+  "criteria": {
+    "code": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "fantasydimensions:dragon_incubator"
+    },
+    "title": {
+      "translate": "advancements.fantasydimensions.hatch.title"
+    },
+    "description": {
+      "translate": "advancements.fantasydimensions.hatch.description"
+    },
+    "frame": "goal"
+  },
+  "requirements": [
+    [
+      "code"
+    ]
+  ],
+  "parent": "fantasydimensions:egg"
+}

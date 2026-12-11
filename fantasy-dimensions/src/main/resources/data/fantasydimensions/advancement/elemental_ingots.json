@@ -1,0 +1,45 @@
+{
+  "criteria": {
+    "magmite": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "fantasydimensions:magmite_ingot"
+          }
+        ]
+      }
+    },
+    "frostite": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "fantasydimensions:frostite_ingot"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "fantasydimensions:magmite_ingot"
+    },
+    "title": {
+      "translate": "advancements.fantasydimensions.elemental_ingots.title"
+    },
+    "description": {
+      "translate": "advancements.fantasydimensions.elemental_ingots.description"
+    },
+    "frame": "task"
+  },
+  "requirements": [
+    [
+      "magmite"
+    ],
+    [
+      "frostite"
+    ]
+  ],
+  "parent": "fantasydimensions:moonsilver"
+}

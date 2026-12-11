@@ -1,0 +1,131 @@
+{
+  "criteria": {
+    "starfall_hammer": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "fantasydimensions:starfall_hammer"
+          }
+        ]
+      }
+    },
+    "frostbite_blade": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "fantasydimensions:frostbite_blade"
+          }
+        ]
+      }
+    },
+    "magma_cleaver": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "fantasydimensions:magma_cleaver"
+          }
+        ]
+      }
+    },
+    "stormrune_greatsword": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "fantasydimensions:stormrune_greatsword"
+          }
+        ]
+      }
+    },
+    "tidecutter_greatsword": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "fantasydimensions:tidecutter_greatsword"
+          }
+        ]
+      }
+    },
+    "galewind_katana": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "fantasydimensions:galewind_katana"
+          }
+        ]
+      }
+    },
+    "nightspire_halberd": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "fantasydimensions:nightspire_halberd"
+          }
+        ]
+      }
+    },
+    "skyshatter": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "fantasydimensions:skyshatter"
+          }
+        ]
+      }
+    },
+    "bonecaller_scepter": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "fantasydimensions:bonecaller_scepter"
+          }
+        ]
+      }
+    },
+    "dragonsteel_sword": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "fantasydimensions:dragonsteel_sword"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "fantasydimensions:starfall_hammer"
+    },
+    "title": {
+      "translate": "advancements.fantasydimensions.legendary.title"
+    },
+    "description": {
+      "translate": "advancements.fantasydimensions.legendary.description"
+    },
+    "frame": "goal"
+  },
+  "requirements": [
+    [
+      "starfall_hammer",
+      "frostbite_blade",
+      "magma_cleaver",
+      "stormrune_greatsword",
+      "tidecutter_greatsword",
+      "galewind_katana",
+      "nightspire_halberd",
+      "skyshatter",
+      "bonecaller_scepter",
+      "dragonsteel_sword"
+    ]
+  ],
+  "parent": "fantasydimensions:moonsilver"
+}

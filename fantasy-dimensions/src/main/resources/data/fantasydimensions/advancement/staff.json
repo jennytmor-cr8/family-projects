@@ -1,0 +1,285 @@
+{
+  "criteria": {
+    "blue_orbit_staff": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "fantasydimensions:blue_orbit_staff"
+          }
+        ]
+      }
+    },
+    "purple_orbit_staff": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "fantasydimensions:purple_orbit_staff"
+          }
+        ]
+      }
+    },
+    "red_orbit_staff": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "fantasydimensions:red_orbit_staff"
+          }
+        ]
+      }
+    },
+    "pink_phial_staff": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "fantasydimensions:pink_phial_staff"
+          }
+        ]
+      }
+    },
+    "lime_phial_staff": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "fantasydimensions:lime_phial_staff"
+          }
+        ]
+      }
+    },
+    "blue_phial_staff": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "fantasydimensions:blue_phial_staff"
+          }
+        ]
+      }
+    },
+    "cyan_snowflake_staff": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "fantasydimensions:cyan_snowflake_staff"
+          }
+        ]
+      }
+    },
+    "white_snowflake_staff": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "fantasydimensions:white_snowflake_staff"
+          }
+        ]
+      }
+    },
+    "violet_snowflake_staff": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "fantasydimensions:violet_snowflake_staff"
+          }
+        ]
+      }
+    },
+    "green_gemwood_staff": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "fantasydimensions:green_gemwood_staff"
+          }
+        ]
+      }
+    },
+    "blue_gemwood_staff": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "fantasydimensions:blue_gemwood_staff"
+          }
+        ]
+      }
+    },
+    "yellow_gemwood_staff": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "fantasydimensions:yellow_gemwood_staff"
+          }
+        ]
+      }
+    },
+    "blue_lantern_staff": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "fantasydimensions:blue_lantern_staff"
+          }
+        ]
+      }
+    },
+    "green_lantern_staff": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "fantasydimensions:green_lantern_staff"
+          }
+        ]
+      }
+    },
+    "purple_lantern_staff": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "fantasydimensions:purple_lantern_staff"
+          }
+        ]
+      }
+    },
+    "red_tidehook_staff": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "fantasydimensions:red_tidehook_staff"
+          }
+        ]
+      }
+    },
+    "blue_tidehook_staff": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "fantasydimensions:blue_tidehook_staff"
+          }
+        ]
+      }
+    },
+    "green_tidehook_staff": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "fantasydimensions:green_tidehook_staff"
+          }
+        ]
+      }
+    },
+    "white_runeframe_staff": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "fantasydimensions:white_runeframe_staff"
+          }
+        ]
+      }
+    },
+    "lime_runeframe_staff": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "fantasydimensions:lime_runeframe_staff"
+          }
+        ]
+      }
+    },
+    "yellow_runeframe_staff": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "fantasydimensions:yellow_runeframe_staff"
+          }
+        ]
+      }
+    },
+    "gold_wingstone_staff": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "fantasydimensions:gold_wingstone_staff"
+          }
+        ]
+      }
+    },
+    "silver_wingstone_staff": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "fantasydimensions:silver_wingstone_staff"
+          }
+        ]
+      }
+    },
+    "bronze_wingstone_staff": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "fantasydimensions:bronze_wingstone_staff"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "fantasydimensions:purple_orbit_staff"
+    },
+    "title": {
+      "translate": "advancements.fantasydimensions.staff.title"
+    },
+    "description": {
+      "translate": "advancements.fantasydimensions.staff.description"
+    },
+    "frame": "task"
+  },
+  "requirements": [
+    [
+      "blue_orbit_staff",
+      "purple_orbit_staff",
+      "red_orbit_staff",
+      "pink_phial_staff",
+      "lime_phial_staff",
+      "blue_phial_staff",
+      "cyan_snowflake_staff",
+      "white_snowflake_staff",
+      "violet_snowflake_staff",
+      "green_gemwood_staff",
+      "blue_gemwood_staff",
+      "yellow_gemwood_staff",
+      "blue_lantern_staff",
+      "green_lantern_staff",
+      "purple_lantern_staff",
+      "red_tidehook_staff",
+      "blue_tidehook_staff",
+      "green_tidehook_staff",
+      "white_runeframe_staff",
+      "lime_runeframe_staff",
+      "yellow_runeframe_staff",
+      "gold_wingstone_staff",
+      "silver_wingstone_staff",
+      "bronze_wingstone_staff"
+    ]
+  ],
+  "parent": "fantasydimensions:crystal"
+}

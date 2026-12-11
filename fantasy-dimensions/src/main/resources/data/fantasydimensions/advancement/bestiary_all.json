@@ -1,0 +1,25 @@
+{
+  "criteria": {
+    "code": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "fantasydimensions:realm_bestiary"
+    },
+    "title": {
+      "translate": "advancements.fantasydimensions.bestiary_all.title"
+    },
+    "description": {
+      "translate": "advancements.fantasydimensions.bestiary_all.description"
+    },
+    "frame": "challenge"
+  },
+  "requirements": [
+    [
+      "code"
+    ]
+  ],
+  "parent": "fantasydimensions:bestiary_half"
+}

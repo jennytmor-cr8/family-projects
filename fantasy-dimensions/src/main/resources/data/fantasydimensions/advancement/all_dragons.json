@@ -1,0 +1,87 @@
+{
+  "criteria": {
+    "fire": {
+      "trigger": "minecraft:tame_animal",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "minecraft:entity_type": "fantasydimensions:fire_dragon"
+            }
+          }
+        ]
+      }
+    },
+    "ice": {
+      "trigger": "minecraft:tame_animal",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "minecraft:entity_type": "fantasydimensions:ice_dragon"
+            }
+          }
+        ]
+      }
+    },
+    "lightning": {
+      "trigger": "minecraft:tame_animal",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "minecraft:entity_type": "fantasydimensions:lightning_dragon"
+            }
+          }
+        ]
+      }
+    },
+    "water": {
+      "trigger": "minecraft:tame_animal",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "minecraft:entity_type": "fantasydimensions:water_dragon"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "fantasydimensions:dragonscale_helmet"
+    },
+    "title": {
+      "translate": "advancements.fantasydimensions.all_dragons.title"
+    },
+    "description": {
+      "translate": "advancements.fantasydimensions.all_dragons.description"
+    },
+    "frame": "challenge"
+  },
+  "requirements": [
+    [
+      "fire"
+    ],
+    [
+      "ice"
+    ],
+    [
+      "lightning"
+    ],
+    [
+      "water"
+    ]
+  ],
+  "parent": "fantasydimensions:hatch"
+}

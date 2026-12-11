@@ -1,0 +1,25 @@
+{
+  "criteria": {
+    "code": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "fantasydimensions:dragon_scale"
+    },
+    "title": {
+      "translate": "advancements.fantasydimensions.adult.title"
+    },
+    "description": {
+      "translate": "advancements.fantasydimensions.adult.description"
+    },
+    "frame": "goal"
+  },
+  "requirements": [
+    [
+      "code"
+    ]
+  ],
+  "parent": "fantasydimensions:hatch"
+}

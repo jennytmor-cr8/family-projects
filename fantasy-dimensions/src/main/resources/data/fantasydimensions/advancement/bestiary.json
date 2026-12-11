@@ -1,0 +1,32 @@
+{
+  "criteria": {
+    "book": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "fantasydimensions:realm_bestiary"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "fantasydimensions:realm_bestiary"
+    },
+    "title": {
+      "translate": "advancements.fantasydimensions.bestiary.title"
+    },
+    "description": {
+      "translate": "advancements.fantasydimensions.bestiary.description"
+    },
+    "frame": "task"
+  },
+  "requirements": [
+    [
+      "book"
+    ]
+  ],
+  "parent": "fantasydimensions:enter_realm"
+}

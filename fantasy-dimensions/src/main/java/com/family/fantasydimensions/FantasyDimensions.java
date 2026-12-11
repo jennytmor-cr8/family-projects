@@ -26,6 +26,8 @@ public class FantasyDimensions implements ModInitializer {
 		com.family.fantasydimensions.creature.ModCreatures.init();
 		com.family.fantasydimensions.boss.ModBosses.init();
 		com.family.fantasydimensions.machine.ModMachines.init();
+		com.family.fantasydimensions.bestiary.Bestiary.init();
+		com.family.fantasydimensions.registry.ModAdvancements.init();
 		ModItems.init();
 		ModCreativeTabs.init();
 		ModAttachments.init();

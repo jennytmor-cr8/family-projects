@@ -1,0 +1,36 @@
+{
+  "criteria": {
+    "kill": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "minecraft:entity_type": "fantasydimensions:crystal_colossus"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "fantasydimensions:crystal_sigil"
+    },
+    "title": {
+      "translate": "advancements.fantasydimensions.crystal_colossus.title"
+    },
+    "description": {
+      "translate": "advancements.fantasydimensions.crystal_colossus.description"
+    },
+    "frame": "goal"
+  },
+  "requirements": [
+    [
+      "kill"
+    ]
+  ],
+  "parent": "fantasydimensions:altar"
+}

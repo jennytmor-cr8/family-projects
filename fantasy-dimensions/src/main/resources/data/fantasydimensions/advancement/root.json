@@ -1,0 +1,27 @@
+{
+  "criteria": {
+    "tick": {
+      "trigger": "minecraft:tick"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "fantasydimensions:sky_gateway"
+    },
+    "title": {
+      "translate": "advancements.fantasydimensions.root.title"
+    },
+    "description": {
+      "translate": "advancements.fantasydimensions.root.description"
+    },
+    "frame": "task",
+    "background": "fantasydimensions:gui/advancements/backgrounds/sky_realm",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "requirements": [
+    [
+      "tick"
+    ]
+  ]
+}

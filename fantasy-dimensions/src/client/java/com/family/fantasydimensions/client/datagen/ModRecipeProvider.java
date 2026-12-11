@@ -287,6 +287,8 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 			p.shaped(RecipeCategory.DECORATIONS, com.family.fantasydimensions.machine.ModMachines.RUNIC_COFFER).pattern("PRP").pattern("CSC").pattern("PPP")
 				.define('P', ModBlocks.POLISHED_SKYSTONE).define('R', ModBlocks.STAR_RUNE_BLOCK).define('C', Items.CHEST).define('S', purple)
 				.unlockedBy(RecipeProvider.getHasName(Items.CHEST), p.has(Items.CHEST)).save(out);
+			p.shapeless(RecipeCategory.MISC, com.family.fantasydimensions.bestiary.Bestiary.BOOK).requires(Items.BOOK).requires(purple)
+				.requires(Items.FEATHER).unlockedBy(RecipeProvider.getHasName(Items.BOOK), p.has(Items.BOOK)).save(out);
 		}
 
 		private void combat() {

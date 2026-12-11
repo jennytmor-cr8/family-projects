@@ -107,6 +107,9 @@ public class DragonEggBlockEntity extends BlockEntity {
 			dragon.setOrder(DragonOrder.SIT);
 		}
 		level.addFreshEntity(dragon);
+		if (player instanceof net.minecraft.server.level.ServerPlayer sp) {
+			com.family.fantasydimensions.registry.ModAdvancements.award(sp, "hatch");
+		}
 	}
 
 	@Override

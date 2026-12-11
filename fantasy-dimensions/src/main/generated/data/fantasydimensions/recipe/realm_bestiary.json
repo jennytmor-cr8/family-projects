@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:book",
+    "fantasydimensions:purple_crystal_shard",
+    "minecraft:feather"
+  ],
+  "result": {
+    "id": "fantasydimensions:realm_bestiary"
+  }
+}

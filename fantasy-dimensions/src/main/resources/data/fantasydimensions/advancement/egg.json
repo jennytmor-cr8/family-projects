@@ -1,0 +1,65 @@
+{
+  "criteria": {
+    "fire": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "fantasydimensions:fire_dragon_egg"
+          }
+        ]
+      }
+    },
+    "ice": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "fantasydimensions:ice_dragon_egg"
+          }
+        ]
+      }
+    },
+    "lightning": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "fantasydimensions:lightning_dragon_egg"
+          }
+        ]
+      }
+    },
+    "water": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "fantasydimensions:water_dragon_egg"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "fantasydimensions:fire_dragon_egg"
+    },
+    "title": {
+      "translate": "advancements.fantasydimensions.egg.title"
+    },
+    "description": {
+      "translate": "advancements.fantasydimensions.egg.description"
+    },
+    "frame": "task"
+  },
+  "requirements": [
+    [
+      "fire",
+      "ice",
+      "lightning",
+      "water"
+    ]
+  ],
+  "parent": "fantasydimensions:enter_realm"
+}

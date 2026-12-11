@@ -1,0 +1,32 @@
+{
+  "criteria": {
+    "altar": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "fantasydimensions:ancient_altar"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "fantasydimensions:ancient_altar"
+    },
+    "title": {
+      "translate": "advancements.fantasydimensions.altar.title"
+    },
+    "description": {
+      "translate": "advancements.fantasydimensions.altar.description"
+    },
+    "frame": "task"
+  },
+  "requirements": [
+    [
+      "altar"
+    ]
+  ],
+  "parent": "fantasydimensions:enter_realm"
+}
