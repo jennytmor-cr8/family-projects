@@ -98,6 +98,14 @@ public class ModModelProvider extends FabricModelProvider {
 					gen.registerSimpleFlatItemModel(block);
 				}
 				case HANGING_CRYSTAL -> hangingCrystal(gen, block);
+				case EGG -> {
+					Identifier base = ModelLocationUtils.getModelLocation(block);
+					gen.blockStateOutput.accept(MultiVariantGenerator.dispatch(block)
+						.with(PropertyDispatch.initial(com.family.fantasydimensions.dragon.DragonEggBlock.CRACKS)
+							.select(0, plainVariant(base))
+							.select(1, plainVariant(base.withSuffix("_cracked1")))
+							.select(2, plainVariant(base.withSuffix("_cracked2")))));
+				}
 				case GRASS -> grass(gen, block);
 				case CUSTOM, LANTERN, ORIENTABLE -> gen.blockStateOutput.accept(
 					MultiVariantGenerator.dispatch(block, plainVariant(ModelLocationUtils.getModelLocation(block))));

@@ -214,7 +214,7 @@ public final class ModBlocks {
 
 	// ================================================================= helpers
 
-	static BlockInfo register(String id, String name, Function<BlockBehaviour.Properties, Block> factory, BlockBehaviour.Properties props) {
+	public static BlockInfo register(String id, String name, Function<BlockBehaviour.Properties, Block> factory, BlockBehaviour.Properties props) {
 		ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, FantasyDimensions.id(id));
 		Block block = Registry.register(BuiltInRegistries.BLOCK, key, factory.apply(props.setId(key)));
 		return new BlockInfo(block, id, name);

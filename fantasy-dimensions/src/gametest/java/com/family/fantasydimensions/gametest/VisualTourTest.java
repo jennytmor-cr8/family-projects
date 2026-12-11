@@ -16,8 +16,11 @@ public class VisualTourTest implements FabricClientGameTest {
 
 	@Override
 	public void runTest(ClientGameTestContext context) {
-		String only = System.getProperty("fd.tour");
-		context.runOnClient(client -> client.options.renderDistance().set(16));
+		if (!Tests.enabled("tour")) {
+			return;
+		}
+		String only = System.getenv("FD_TOUR");
+		context.runOnClient(client -> client.options.renderDistance().set(10));
 		try (TestSingleplayerContext sp = context.worldBuilder().create()) {
 			sp.getServer().runCommand("gamemode spectator @a");
 			sp.getServer().runCommand("time set 6000");

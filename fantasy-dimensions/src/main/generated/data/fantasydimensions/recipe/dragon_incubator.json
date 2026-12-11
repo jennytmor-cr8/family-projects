@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "C": "minecraft:copper_ingot",
+    "G": "minecraft:magma_block",
+    "M": "fantasydimensions:magmite_ingot",
+    "N": "fantasydimensions:dragon_nest",
+    "P": "fantasydimensions:polished_skystone"
+  },
+  "pattern": [
+    "CNC",
+    "MGM",
+    "PPP"
+  ],
+  "result": {
+    "id": "fantasydimensions:dragon_incubator"
+  }
+}

@@ -18,7 +18,7 @@ public final class BlockInfo {
 	/** How the block's model and blockstate are generated. */
 	public enum Model {
 		CUBE, COLUMN, LOG, WOOD, STAIRS, SLAB, WALL, FENCE, FENCE_GATE, PANE, CROSS, LEAVES,
-		CLUSTER, HANGING_CRYSTAL, GRASS, ORIENTABLE, CUSTOM, TRANSLUCENT_CUBE, LANTERN
+		CLUSTER, HANGING_CRYSTAL, GRASS, ORIENTABLE, CUSTOM, TRANSLUCENT_CUBE, LANTERN, EGG
 	}
 
 	/** What the block drops. */

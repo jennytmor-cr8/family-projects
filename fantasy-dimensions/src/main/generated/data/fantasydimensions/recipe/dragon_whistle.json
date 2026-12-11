@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "B": "minecraft:bone",
+    "M": "fantasydimensions:moonsilver_ingot",
+    "S": "minecraft:string"
+  },
+  "pattern": [
+    "  M",
+    " B ",
+    "S  "
+  ],
+  "result": {
+    "id": "fantasydimensions:dragon_whistle"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "function": "minecraft:copy_components",
+              "include": [
+                "fantasydimensions:dragon_genes"
+              ],
+              "source": "block_entity"
+            }
+          ],
+          "name": "fantasydimensions:lightning_dragon_egg"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ]
+}

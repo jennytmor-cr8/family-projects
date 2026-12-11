@@ -1,0 +1,6 @@
+{
+  "parent": "fantasydimensions:block/dragon_egg_template",
+  "textures": {
+    "egg": "fantasydimensions:block/ice_dragon_egg_cracked1"
+  }
+}

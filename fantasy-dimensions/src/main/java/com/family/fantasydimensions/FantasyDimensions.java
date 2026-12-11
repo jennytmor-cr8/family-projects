@@ -21,6 +21,7 @@ public class FantasyDimensions implements ModInitializer {
 	@Override
 	public void onInitialize() {
 		ModBlocks.init();
+		com.family.fantasydimensions.dragon.ModDragons.init();
 		ModItems.init();
 		ModCreativeTabs.init();
 		ModAttachments.init();

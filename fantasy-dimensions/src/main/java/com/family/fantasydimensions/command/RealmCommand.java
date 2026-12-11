@@ -32,7 +32,11 @@ public final class RealmCommand {
 				.then(Commands.argument("name", StringArgumentType.word())
 					.suggests((c, b) -> SharedSuggestionProvider.suggest(Arrays.stream(SkyRegion.values()).map(r -> r.id), b))
 					.executes(RealmCommand::goToRegion)))
-			.then(Commands.literal("info").executes(RealmCommand::info)));
+			.then(Commands.literal("info").executes(RealmCommand::info))
+			.then(Commands.literal("dragon")
+				.then(Commands.literal("tame").executes(ctx -> dragon(ctx, "tame")))
+				.then(Commands.literal("grow").executes(ctx -> dragon(ctx, "grow")))
+				.then(Commands.literal("level").executes(ctx -> dragon(ctx, "level")))));
 	}
 
 	private static SkyRealmLayout layout(ServerLevel realm) {
@@ -96,6 +100,32 @@ public final class RealmCommand {
 		}
 		player.teleport(new TeleportTransition(realm, new Vec3(x, y, z), Vec3.ZERO, yaw, 18f, TeleportTransition.DO_NOTHING));
 		ctx.getSource().sendSuccess(() -> Component.literal("Flying to " + name), false);
+		return 1;
+	}
+
+	/** Test helpers: tame / fully grow / level up the nearest dragon for the executing player. */
+	private static int dragon(com.mojang.brigadier.context.CommandContext<CommandSourceStack> ctx, String action)
+		throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+		net.minecraft.server.level.ServerPlayer player = ctx.getSource().getPlayerOrException();
+		var list = player.level().getEntitiesOfClass(com.family.fantasydimensions.dragon.DragonEntity.class,
+			player.getBoundingBox().inflate(16), d -> true);
+		if (list.isEmpty()) {
+			ctx.getSource().sendFailure(Component.literal("No dragon within 16 blocks."));
+			return 0;
+		}
+		list.sort(java.util.Comparator.comparingDouble(player::distanceToSqr));
+		var dragon = list.get(0);
+		switch (action) {
+			case "tame" -> {
+				dragon.tame(player);
+				dragon.setOrder(com.family.fantasydimensions.dragon.DragonOrder.FOLLOW);
+			}
+			case "grow" -> dragon.setGrowth(com.family.fantasydimensions.dragon.DragonStage.ADULT.growthNeeded());
+			case "level" -> dragon.addExperience(100000);
+			default -> {
+			}
+		}
+		ctx.getSource().sendSuccess(() -> Component.literal("Dragon " + action + ": " + dragon.getDisplayName().getString()), true);
 		return 1;
 	}
 }

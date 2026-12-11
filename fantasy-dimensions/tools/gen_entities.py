@@ -55,7 +55,7 @@ def dragon_model(kind):
         m.cube("body", (-7, -6, -1), (14, 3, 8), "plate")
 
     # ---------------------------------------------------------------- neck + head
-    m.part("neck", "body", (0, -2, -11), (-0.55, 0, 0))
+    m.part("neck", "body", (0, -2, -11), (-0.75, 0, 0))
     m.cube("neck", (-3.5, -3.5, -9), (7, 7, 10), "scales", faces=belly)
     m.cube("neck", (-0.5, -6, -8), (1, 3, 3), "spike")
     m.cube("neck", (-0.5, -6, -3), (1, 3, 3), "spike")
@@ -63,7 +63,7 @@ def dragon_model(kind):
     m.cube("neck2", (-2.5, -2.5, -8), (5, 5, 9), "scales", faces=belly)
     m.cube("neck2", (-0.5, -5, -6), (1, 3, 3), "spike")
 
-    m.part("head", "neck2", (0, 0, -7), (0.3, 0, 0))
+    m.part("head", "neck2", (0, 0, -7), (0.5, 0, 0))
     m.cube("head", (-4, -4, -7), (8, 7, 8), "head", faces=belly)
     m.cube("head", (-3, -2, -15), (6, 4, 8), "scales", faces={"down": "belly", "up": "scales"})
     m.cube("head", (-2, -3, -14), (1, 1, 2), "horn")  # nostril ridges
@@ -175,14 +175,106 @@ def egg_model():
     return m.pack()
 
 
+# ============================================================================ saddle & armour overlays
+
+from texlib import hexrgb as _hex, shade as _shade, ramp
+
+
+def saddle_materials():
+    leather = ramp("#7a4422", 5, spread=0.45)
+    gold = _hex("#e8c050")
+
+    def body(i, j, w, h, face, c):
+        if face == "up":
+            # saddle seat across the front half of the back
+            if 3 <= i <= w - 4 and 4 <= j <= 11:
+                if i in (3, w - 4) or j in (4, 11):
+                    return leather[1]
+                return leather[3] if (i + j) % 4 else leather[2]
+            if j in (7, 8):
+                return leather[2]  # girth strap over the back
+            return (0, 0, 0, 0)
+        if face in ("east", "west"):
+            if face == "east":
+                fi = w - 1 - i
+            else:
+                fi = i
+            if 7 <= fi <= 8:
+                return gold if j == h // 2 else leather[2]
+            return (0, 0, 0, 0)
+        if face == "down":
+            fi = j
+            return leather[1] if 7 <= fi <= 8 else (0, 0, 0, 0)
+        return (0, 0, 0, 0)
+    body.no_rim = True
+
+    def neck_strap(i, j, w, h, face, c):
+        if face in ("north", "south", "up", "down"):
+            return (0, 0, 0, 0)
+        fi = w - 1 - i if face == "east" else i
+        return leather[2] if fi in (1, 2) else (0, 0, 0, 0)
+    neck_strap.no_rim = True
+    return {"saddle_body": body, "saddle_neck": neck_strap}
+
+
+def saddle_only(part, k, c):
+    return (part == "body" and k == 0) or (part == "neck" and k == 0)
+
+
+def armor_materials(metal, trim):
+    pal = ramp(metal, 6, spread=0.6)
+    tc = _hex(trim)
+
+    def plate(i, j, w, h, face, c):
+        if face == "down" and h > 2:
+            return (0, 0, 0, 0)
+        if (i + 2 * j) % 11 == 0:
+            return tc  # rivets / inlays
+        if j == 0 or i == 0:
+            return pal[5]
+        band = (j // 3) % 2
+        return pal[3 + band] if (i % 4) else pal[2]
+    plate.no_rim = False
+    return {"armor": plate}
+
+
+def armor_only(part, k, c):
+    if part == "body":
+        return k == 0
+    if part in ("neck", "neck2", "head"):
+        return k == 0
+    if part in ("tail0", "tail1"):
+        return k == 0
+    if part.startswith(("front_", "back_")) and not part.endswith("shin"):
+        return True
+    return False
+
+
+ARMORS = {"moonsilver": ("#c8d4e8", "#6ad8ff"), "dragonsteel": ("#5a2a2a", "#ffb040"), "celestium": ("#f2e6ff", "#ff7af0")}
+
+
 # ============================================================================ main
 
 def main():
     for kind in DRAGON_STYLES:
         m = dragon_model(kind)
         m.write()
-        m.paint(dragon_materials(kind), "dragon/" + kind)
+        m.paint(dragon_materials(kind), "dragon/" + kind, glow_path="dragon/" + kind + "_glow")
         print("dragon", kind, m.tex_w, "x", m.tex_h, sum(len(p.cubes) for p in m.parts.values()), "cubes")
+        if kind.startswith("ancient_"):
+            continue
+        sm = saddle_materials()
+        for part in m.parts.values():
+            for k, c in enumerate(part.cubes):
+                c._orig_mat = c.mat
+                c.mat = "saddle_body" if part.name == "body" else "saddle_neck"
+                c._orig_faces, c.faces = c.faces, {}
+        m.paint(sm, "dragon/saddle_" + kind, only=saddle_only)
+        for metal, (base, trim) in ARMORS.items():
+            for part in m.parts.values():
+                for c in part.cubes:
+                    c.mat = "armor"
+            m.paint(armor_materials(base, trim), f"dragon/armor_{metal}_{kind}", only=armor_only)
 
 
 if __name__ == "__main__":

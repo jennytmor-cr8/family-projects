@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "cracks=0": {
+      "model": "fantasydimensions:block/ice_dragon_egg"
+    },
+    "cracks=1": {
+      "model": "fantasydimensions:block/ice_dragon_egg_cracked1"
+    },
+    "cracks=2": {
+      "model": "fantasydimensions:block/ice_dragon_egg_cracked2"
+    }
+  }
+}

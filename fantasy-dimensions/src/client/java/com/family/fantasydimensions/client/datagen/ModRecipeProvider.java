@@ -62,6 +62,7 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 			crystals();
 			runes();
 			misc();
+			dragons();
 		}
 
 		private void families() {
@@ -225,6 +226,29 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 				.unlockedBy(RecipeProvider.getHasName(purple), p.has(purple)).save(out);
 			p.stainedGlassPaneFromStainedGlass(ModBlocks.RUNE_GLASS_PANE, ModBlocks.RUNE_GLASS);
 			p.stainedGlassPaneFromStainedGlass(ModBlocks.SHADOW_RUNE_GLASS_PANE, ModBlocks.SHADOW_RUNE_GLASS);
+		}
+
+		private void dragons() {
+			Item pink = ModItems.CRYSTAL_SHARDS.get(CrystalColor.PINK);
+			p.shapeless(RecipeCategory.FOOD, com.family.fantasydimensions.dragon.ModDragons.DRAGON_TREAT, 2)
+				.requires(Items.COOKED_BEEF).requires(Items.SWEET_BERRIES).requires(pink)
+				.unlockedBy(RecipeProvider.getHasName(pink), p.has(pink)).save(out);
+			p.shaped(RecipeCategory.TOOLS, com.family.fantasydimensions.dragon.ModDragons.DRAGON_WHISTLE).pattern("  M").pattern(" B ").pattern("S  ")
+				.define('M', ModItems.MOONSILVER_INGOT).define('B', Items.BONE).define('S', Items.STRING)
+				.unlockedBy(RecipeProvider.getHasName(ModItems.MOONSILVER_INGOT), p.has(ModItems.MOONSILVER_INGOT)).save(out);
+			p.shaped(RecipeCategory.DECORATIONS, com.family.fantasydimensions.dragon.ModDragons.DRAGON_INCUBATOR).pattern("CNC").pattern("MGM").pattern("PPP")
+				.define('C', Items.COPPER_INGOT).define('N', ModBlocks.DRAGON_NEST).define('M', ModItems.MAGMITE_INGOT)
+				.define('G', Items.MAGMA_BLOCK).define('P', ModBlocks.POLISHED_SKYSTONE)
+				.unlockedBy(RecipeProvider.getHasName(ModItems.MAGMITE_INGOT), p.has(ModItems.MAGMITE_INGOT)).save(out);
+			armor(com.family.fantasydimensions.dragon.ModDragons.MOONSILVER_DRAGON_ARMOR, ModItems.MOONSILVER_INGOT);
+			armor(com.family.fantasydimensions.dragon.ModDragons.DRAGONSTEEL_DRAGON_ARMOR, ModItems.DRAGONSTEEL_INGOT);
+			armor(com.family.fantasydimensions.dragon.ModDragons.CELESTIUM_DRAGON_ARMOR, ModItems.CELESTIUM_INGOT);
+		}
+
+		private void armor(Item result, Item metal) {
+			p.shaped(RecipeCategory.COMBAT, result).pattern("X X").pattern("XLX").pattern("XXX")
+				.define('X', metal).define('L', Items.LEATHER)
+				.unlockedBy(RecipeProvider.getHasName(metal), p.has(metal)).save(out);
 		}
 
 		private void misc() {

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "L": "minecraft:leather",
+    "X": "fantasydimensions:celestium_ingot"
+  },
+  "pattern": [
+    "X X",
+    "XLX",
+    "XXX"
+  ],
+  "result": {
+    "id": "fantasydimensions:celestium_dragon_armor"
+  }
+}

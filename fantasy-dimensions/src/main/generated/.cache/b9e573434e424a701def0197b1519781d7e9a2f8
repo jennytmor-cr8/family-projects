@@ -7,7 +7,7 @@ aedc0f348d2bd4917c2bac16d4a810da75566b79 data/minecraft/tags/block/fence_gates.j
 9ebefec74f95623535739f98ef6217018754d44e data/minecraft/tags/block/logs_that_burn.json
 eef12d83386968581c9c2d9ecde93fbfca4d5ee2 data/minecraft/tags/block/mineable/axe.json
 03580b5621c21d36029265ee19602d6f7e4247e4 data/minecraft/tags/block/mineable/hoe.json
-09eb7f93393492a56a01f1900985c515b58ebeb0 data/minecraft/tags/block/mineable/pickaxe.json
+6daadc5d02512eaa250f561b5d53a8ffbeb11fca data/minecraft/tags/block/mineable/pickaxe.json
 38b2728526f2f88551fa2b82297e2dca2975a892 data/minecraft/tags/block/mineable/shovel.json
 78c1a18f507f507c51a49eb24c1040fe548b0707 data/minecraft/tags/block/needs_diamond_tool.json
 d3b665221c9fa84c6856f4224af6aedb495381a5 data/minecraft/tags/block/needs_iron_tool.json

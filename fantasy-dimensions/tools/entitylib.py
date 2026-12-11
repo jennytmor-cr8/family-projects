@@ -110,13 +110,18 @@ class Model:
             json.dump(self.to_json(), f, indent=1)
 
     # ------------------------------------------------------------------ painting
-    def paint(self, materials, path):
+    def paint(self, materials, path, only=None, glow_path=None):
+        """Paints every cube face. `only(part_name, cube_index, cube)` limits painting to some cubes
+        (used for overlays like saddles and armour). Emissive material pixels also go to `glow_path`."""
         img = new(self.tex_w, self.tex_h)
+        glow = new(self.tex_w, self.tex_h) if glow_path else None
         for n in self.order:
-            for c in self.parts[n].cubes:
-                paint_cube(img, c, materials)
-        full = os.path.join(ASSETS, "textures", "entity", path + ".png")
-        save(img, full)
+            for k, c in enumerate(self.parts[n].cubes):
+                if only is None or only(n, k, c):
+                    paint_cube(img, c, materials, glow)
+        save(img, os.path.join(ASSETS, "textures", "entity", path + ".png"))
+        if glow_path:
+            save(glow, os.path.join(ASSETS, "textures", "entity", glow_path + ".png"))
         return img
 
 
@@ -137,7 +142,7 @@ def face_rects(c):
 FACE_LIGHT = {"up": 0.16, "down": -0.22, "north": 0.04, "south": -0.04, "east": -0.06, "west": -0.06}
 
 
-def paint_cube(img, c, materials):
+def paint_cube(img, c, materials, glow=None):
     rects = face_rects(c)
     for face, (x, y, w, h) in rects.items():
         if w <= 0 or h <= 0:
@@ -160,6 +165,9 @@ def paint_cube(img, c, materials):
                     rgb = shade(rgb, -0.12)
                 a = col[3] if len(col) == 4 else 255
                 img[y + j, x + i] = (*rgb, a)
+                em = getattr(mat, "emissive", None)
+                if glow is not None and em and (em is True or em(i, j, w, h, face)):
+                    glow[y + j, x + i] = (*col[:3], 255)
 
 
 # ============================================================================ materials
@@ -262,6 +270,13 @@ def mat_eye_head(base, eye, pupil="#100808", seed=0):
             if fi in (0, 4) and j == 0:
                 return shade(sc(i, j, w, h, face, c), -0.4)
         return sc(i, j, w, h, face, c)
+
+    def is_eye(i, j, w, h, face):
+        if face not in ("east", "west"):
+            return False
+        fi = w - 1 - i if face == "east" else i
+        return 1 <= fi <= 3 and 1 <= j <= 2
+    f.emissive = is_eye
     return f
 
 
@@ -280,6 +295,7 @@ def mat_glow(base):
 
     def f(i, j, w, h, face, c):
         return pal[4] if (i + j) % 3 else pal[3]
+    f.emissive = True
     return f
 
 

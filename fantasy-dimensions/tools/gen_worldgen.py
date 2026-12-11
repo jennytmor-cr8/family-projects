@@ -229,8 +229,19 @@ def features(**by_step):
     return out
 
 
+SPAWNS = {
+    "dragon_peaks": {"creature": [("fire_dragon", 3, 1, 1), ("ice_dragon", 3, 1, 1), ("lightning_dragon", 3, 1, 1),
+                                  ("water_dragon", 3, 1, 1)]},
+    "ember_isles": {"creature": [("fire_dragon", 2, 1, 1)]},
+    "frost_isles": {"creature": [("ice_dragon", 2, 1, 1)]},
+    "storm_spires": {"creature": [("lightning_dragon", 2, 1, 1)]},
+    "cascade_isles": {"creature": [("water_dragon", 2, 1, 1)]},
+}
+
+
 def biome(name, sky, fog, grass, foliage, water="#3fd6ff", temp=0.7, downfall=0.5, precip=True,
           particles=None, music=None, light=None, **feats):
+    spawns = SPAWNS.get(name)
     attrs = {
         "minecraft:visual/sky_color": sky,
         "minecraft:visual/fog_color": fog,
@@ -250,8 +261,10 @@ def biome(name, sky, fog, grass, foliage, water="#3fd6ff", temp=0.7, downfall=0.
         "features": features(**feats),
         "has_precipitation": precip,
         "spawn_costs": {},
-        "spawners": {k: [] for k in ["ambient", "axolotls", "creature", "misc", "monster",
-                                     "underground_water_creature", "water_ambient", "water_creature"]},
+        "spawners": dict({k: [] for k in ["ambient", "axolotls", "creature", "misc", "monster",
+                                          "underground_water_creature", "water_ambient", "water_creature"]},
+                         **{cat: [{"type": ns(t), "weight": w, "minCount": a, "maxCount": b} for (t, w, a, b) in lst]
+                            for cat, lst in (spawns or {}).items()}),
         "temperature": temp,
     })
 

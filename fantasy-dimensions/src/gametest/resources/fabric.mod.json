@@ -5,7 +5,7 @@
 	"name": "Fantasy Dimensions Game Tests",
 	"environment": "*",
 	"entrypoints": {
-		"fabric-client-gametest": ["com.family.fantasydimensions.gametest.VisualTourTest"]
+		"fabric-client-gametest": ["com.family.fantasydimensions.gametest.VisualTourTest", "com.family.fantasydimensions.gametest.DragonShowcaseTest", "com.family.fantasydimensions.gametest.DragonGameplayTest"]
 	},
 	"depends": {"fantasydimensions": "*"}
 }

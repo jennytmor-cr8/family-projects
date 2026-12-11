@@ -11,6 +11,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.functions.ApplyBonusCount;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
@@ -49,6 +50,13 @@ public class ModBlockLootProvider extends FabricBlockLootSubProvider {
 				case CUSTOM -> {
 					if (ores.containsKey(b)) {
 						add(b, createOreDrop(b, ores.get(b)));
+					} else if (b instanceof com.family.fantasydimensions.dragon.DragonEggBlock) {
+						// eggs keep their genes when picked back up
+						add(b, LootTable.lootTable().withPool(applyExplosionCondition(b, net.minecraft.world.level.storage.loot.LootPool.lootPool()
+							.setRolls(net.minecraft.world.level.storage.loot.providers.number.ConstantValue.exactly(1))
+							.add(LootItem.lootTableItem(b).apply(net.minecraft.world.level.storage.loot.functions.CopyComponentsFunction
+								.copyComponentsFromBlockEntity(net.minecraft.world.level.storage.loot.parameters.LootContextParams.BLOCK_ENTITY)
+								.include(com.family.fantasydimensions.dragon.ModDragons.GENES))))));
 					}
 				}
 			}
