@@ -68,6 +68,7 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 			misc();
 			dragons();
 			combat();
+			bosses();
 		}
 
 		private void families() {
@@ -251,6 +252,31 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 		}
 
 		// ---------------------------------------------------------------- weapons, staffs, armor
+		private void bosses() {
+			Item scale = ModCombat.DRAGON_SCALE;
+			p.shaped(RecipeCategory.DECORATIONS, com.family.fantasydimensions.boss.ModBosses.ANCIENT_ALTAR).pattern("CRC").pattern("PEP").pattern("PPP")
+				.define('C', ModItems.CELESTIUM_FRAGMENT).define('R', ModBlocks.STAR_RUNE_BLOCK).define('E', Items.ENDER_EYE)
+				.define('P', ModBlocks.POLISHED_SKYSTONE)
+				.unlockedBy(RecipeProvider.getHasName(ModItems.CELESTIUM_FRAGMENT), p.has(ModItems.CELESTIUM_FRAGMENT)).save(out);
+			Item purple = ModItems.CRYSTAL_SHARDS.get(CrystalColor.PURPLE);
+			Object[][] sigils = {
+				{"inferno_sigil", scale, ModItems.MAGMITE_INGOT},
+				{"glacier_sigil", scale, ModItems.FROSTITE_INGOT},
+				{"tempest_sigil", scale, ModItems.CHARGED_STORMIUM},
+				{"abyss_sigil", scale, ModItems.POLISHED_AQUAMARINE},
+				{"crystal_sigil", purple, ModItems.CELESTIUM_FRAGMENT},
+				{"shadow_sigil", ModItems.UMBRITE_SHARD, Items.ENDER_EYE},
+			};
+			for (Object[] sg : sigils) {
+				Item result = com.family.fantasydimensions.boss.ModBosses.SIGILS.get((String) sg[0]);
+				Item ring = (Item) sg[1];
+				Item core = (Item) sg[2];
+				p.shaped(RecipeCategory.MISC, result).pattern("GXG").pattern("XCX").pattern("GXG")
+					.define('G', Items.GOLD_INGOT).define('X', ring).define('C', core)
+					.unlockedBy(RecipeProvider.getHasName(core), p.has(core)).save(out);
+			}
+		}
+
 		private void combat() {
 			Item scale = ModCombat.DRAGON_SCALE;
 			alloy(ModItems.DRAGONSTEEL_INGOT, scale, ModItems.MAGMITE_INGOT);

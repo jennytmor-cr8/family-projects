@@ -50,6 +50,18 @@
         "weight": 2,
         "minCount": 1,
         "maxCount": 1
+      },
+      {
+        "type": "fantasydimensions:sky_ray",
+        "weight": 6,
+        "minCount": 1,
+        "maxCount": 3
+      },
+      {
+        "type": "fantasydimensions:lumifawn",
+        "weight": 4,
+        "minCount": 2,
+        "maxCount": 3
       }
     ],
     "misc": [],

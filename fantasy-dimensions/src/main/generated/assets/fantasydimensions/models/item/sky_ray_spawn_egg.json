@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "fantasydimensions:item/sky_ray_spawn_egg"
+  }
+}

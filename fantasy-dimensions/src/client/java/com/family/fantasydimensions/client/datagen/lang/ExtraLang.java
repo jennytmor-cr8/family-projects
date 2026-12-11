@@ -94,5 +94,12 @@ public final class ExtraLang {
 		for (com.family.fantasydimensions.combat.ArmorSet set : com.family.fantasydimensions.combat.ArmorSet.values()) {
 			out.accept("set_bonus.fantasydimensions." + set.id(), set.bonus());
 		}
+
+		// ---------------------------------------------------------------- bosses
+		out.accept("boss.fantasydimensions.phase2", "%s grows furious! (Phase 2)");
+		out.accept("boss.fantasydimensions.phase3", "%s unleashes its full power! (Final phase)");
+		out.accept("message.fantasydimensions.altar_busy", "A guardian is already awake nearby.");
+		out.accept("tooltip.fantasydimensions.sigil", "Summons: %s");
+		out.accept("tooltip.fantasydimensions.sigil_help", "Use on an Ancient Altar");
 	}
 }

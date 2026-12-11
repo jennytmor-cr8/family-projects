@@ -230,12 +230,19 @@ def features(**by_step):
 
 
 SPAWNS = {
+    "heartland": {"creature": [("lumifawn", 8, 2, 4), ("sky_ray", 3, 1, 2)], "ambient": [("glimmer_moth", 6, 2, 4)]},
+    "glimmerwood": {"creature": [("lumifawn", 10, 2, 4)], "ambient": [("glimmer_moth", 10, 3, 5)]},
+    "crystal_isles": {"creature": [("crystal_golem", 4, 1, 1), ("sky_ray", 3, 1, 2)], "ambient": [("glimmer_moth", 4, 1, 3)]},
+    "crystal_caverns": {"creature": [("crystal_golem", 6, 1, 2)], "monster": [("shade_wraith", 4, 1, 2)]},
+    "ruined_expanse": {"monster": [("ruin_sentinel", 6, 1, 1), ("shade_wraith", 4, 1, 2)]},
+    "cascade_isles": {"creature": [("water_dragon", 2, 1, 1), ("sky_ray", 6, 1, 3), ("lumifawn", 4, 2, 3)]},
     "dragon_peaks": {"creature": [("fire_dragon", 3, 1, 1), ("ice_dragon", 3, 1, 1), ("lightning_dragon", 3, 1, 1),
                                   ("water_dragon", 3, 1, 1)]},
-    "ember_isles": {"creature": [("fire_dragon", 2, 1, 1)]},
-    "frost_isles": {"creature": [("ice_dragon", 2, 1, 1)]},
-    "storm_spires": {"creature": [("lightning_dragon", 2, 1, 1)]},
-    "cascade_isles": {"creature": [("water_dragon", 2, 1, 1)]},
+    "shadow_wilds": {"monster": [("shade_wraith", 10, 1, 3), ("ember_imp", 2, 1, 2)]},
+    "frost_isles": {"creature": [("ice_dragon", 2, 1, 1)], "monster": [("frost_wolf", 10, 2, 4)]},
+    "ember_isles": {"creature": [("fire_dragon", 2, 1, 1)], "monster": [("ember_imp", 10, 2, 4)]},
+    "storm_spires": {"creature": [("lightning_dragon", 2, 1, 1), ("sky_ray", 4, 1, 2)], "monster": [("ruin_sentinel", 3, 1, 1)]},
+    "hidden_isles": {"creature": [("lumifawn", 6, 2, 3), ("crystal_golem", 2, 1, 1)], "ambient": [("glimmer_moth", 8, 2, 4)]},
 }
 
 

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "C": "fantasydimensions:celestium_fragment",
+    "G": "minecraft:gold_ingot",
+    "X": "fantasydimensions:purple_crystal_shard"
+  },
+  "pattern": [
+    "GXG",
+    "XCX",
+    "GXG"
+  ],
+  "result": {
+    "id": "fantasydimensions:crystal_sigil"
+  }
+}

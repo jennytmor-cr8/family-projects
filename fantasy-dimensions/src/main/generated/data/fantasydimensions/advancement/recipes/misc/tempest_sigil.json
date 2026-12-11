@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_charged_stormium": {
+      "conditions": {
+        "items": [
+          {
+            "items": "fantasydimensions:charged_stormium"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "fantasydimensions:tempest_sigil"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_charged_stormium"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "fantasydimensions:tempest_sigil"
+    ]
+  }
+}

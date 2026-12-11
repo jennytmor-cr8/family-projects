@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "C": "fantasydimensions:polished_aquamarine",
+    "G": "minecraft:gold_ingot",
+    "X": "fantasydimensions:dragon_scale"
+  },
+  "pattern": [
+    "GXG",
+    "XCX",
+    "GXG"
+  ],
+  "result": {
+    "id": "fantasydimensions:abyss_sigil"
+  }
+}

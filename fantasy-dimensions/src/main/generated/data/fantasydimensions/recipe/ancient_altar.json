@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "C": "fantasydimensions:celestium_fragment",
+    "E": "minecraft:ender_eye",
+    "P": "fantasydimensions:polished_skystone",
+    "R": "fantasydimensions:star_rune_block"
+  },
+  "pattern": [
+    "CRC",
+    "PEP",
+    "PPP"
+  ],
+  "result": {
+    "id": "fantasydimensions:ancient_altar"
+  }
+}

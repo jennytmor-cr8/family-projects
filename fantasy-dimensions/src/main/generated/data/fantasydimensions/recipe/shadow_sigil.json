@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "C": "minecraft:ender_eye",
+    "G": "minecraft:gold_ingot",
+    "X": "fantasydimensions:umbrite_shard"
+  },
+  "pattern": [
+    "GXG",
+    "XCX",
+    "GXG"
+  ],
+  "result": {
+    "id": "fantasydimensions:shadow_sigil"
+  }
+}

@@ -163,6 +163,9 @@ public class ModModelProvider extends FabricModelProvider {
 		for (Item item : ModCombat.ARMOR) {
 			gen.generateFlatItem(item, ModelTemplates.FLAT_ITEM);
 		}
+		for (Item item : com.family.fantasydimensions.creature.ModCreatures.SPAWN_EGGS.values()) {
+			gen.generateFlatItem(item, ModelTemplates.FLAT_ITEM);
+		}
 	}
 
 	private static final ModelTemplate LARGE_HANDHELD = new ModelTemplate(

@@ -20,6 +20,7 @@ public class ModLanguageProvider extends FabricLanguageProvider {
 			builder.add(info.block, info.name);
 		}
 		ModItems.NAMES.forEach(builder::add);
+		com.family.fantasydimensions.creature.ModCreatures.NAMES.forEach((type, name) -> builder.add(type.getDescriptionId(), name));
 		ExtraLang.add(builder::add);
 	}
 }

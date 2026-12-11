@@ -28,6 +28,25 @@ public final class JsonModels {
 		return load(name, 0.0F);
 	}
 
+	/** Maps every part name in a model file to its parent's name (null for top-level parts). */
+	public static Map<String, String> parents(String name) {
+		String path = "/assets/fantasydimensions/entity_models/" + name + ".json";
+		try (InputStream in = JsonModels.class.getResourceAsStream(path)) {
+			if (in == null) {
+				throw new IllegalStateException("Missing entity model " + path);
+			}
+			JsonObject root = JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonObject();
+			Map<String, String> out = new HashMap<>();
+			for (JsonElement e : root.getAsJsonArray("parts")) {
+				JsonObject part = e.getAsJsonObject();
+				out.put(part.get("name").getAsString(), part.get("parent").isJsonNull() ? null : part.get("parent").getAsString());
+			}
+			return out;
+		} catch (java.io.IOException ex) {
+			throw new IllegalStateException("Could not read entity model " + path, ex);
+		}
+	}
+
 	/** @param inflate extra size added to every cube (used for armour overlays). */
 	public static LayerDefinition load(String name, float inflate) {
 		String path = "/assets/fantasydimensions/entity_models/" + name + ".json";

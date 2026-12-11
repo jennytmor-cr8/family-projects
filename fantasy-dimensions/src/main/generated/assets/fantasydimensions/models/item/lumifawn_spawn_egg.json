@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "fantasydimensions:item/lumifawn_spawn_egg"
+  }
+}

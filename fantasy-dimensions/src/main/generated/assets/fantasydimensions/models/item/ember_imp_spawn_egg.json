@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "fantasydimensions:item/ember_imp_spawn_egg"
+  }
+}

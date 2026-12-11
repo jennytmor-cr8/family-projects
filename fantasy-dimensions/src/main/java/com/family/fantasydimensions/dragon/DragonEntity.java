@@ -268,7 +268,7 @@ public class DragonEntity extends TamableAnimal {
 
 	// ------------------------------------------------------------------ stats
 
-	private void refreshStats(boolean heal) {
+	protected void refreshStats(boolean heal) {
 		DragonStage s = stage();
 		DragonGenes g = genes();
 		float levelMult = 1F + 0.04F * (dragonLevel() - 1);

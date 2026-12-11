@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "C": "fantasydimensions:frostite_ingot",
+    "G": "minecraft:gold_ingot",
+    "X": "fantasydimensions:dragon_scale"
+  },
+  "pattern": [
+    "GXG",
+    "XCX",
+    "GXG"
+  ],
+  "result": {
+    "id": "fantasydimensions:glacier_sigil"
+  }
+}

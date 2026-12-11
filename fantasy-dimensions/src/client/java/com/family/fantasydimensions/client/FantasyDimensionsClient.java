@@ -1,6 +1,8 @@
 package com.family.fantasydimensions.client;
 
 import com.family.fantasydimensions.FantasyDimensions;
+import com.family.fantasydimensions.client.creature.CreatureProfile;
+import com.family.fantasydimensions.client.creature.CreatureRenderer;
 import com.family.fantasydimensions.client.dragon.DragonRenderer;
 import com.family.fantasydimensions.client.dragon.DragonScreen;
 import com.family.fantasydimensions.dragon.DragonElement;
@@ -36,11 +38,42 @@ public class FantasyDimensionsClient implements ClientModInitializer {
 		EntityRendererRegistry.register(com.family.fantasydimensions.combat.ModCombat.SPELL_BOLT,
 			com.family.fantasydimensions.client.combat.SpellBoltRenderer::new);
 
+		registerCreatures();
+
 		breathKey = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.fantasydimensions.dragon_breath",
 			InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_R, CATEGORY));
 		abilityKey = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.fantasydimensions.dragon_ability",
 			InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_G, CATEGORY));
 		ClientTickEvents.END_CLIENT_TICK.register(FantasyDimensionsClient::tick);
+	}
+
+	private static void registerCreatures() {
+		creature(com.family.fantasydimensions.creature.ModCreatures.LUMIFAWN, "lumifawn", CreatureProfile.LUMIFAWN, 0.5F);
+		creature(com.family.fantasydimensions.creature.ModCreatures.SKY_RAY, "sky_ray", CreatureProfile.SKY_RAY, 0.8F);
+		creature(com.family.fantasydimensions.creature.ModCreatures.GLIMMER_MOTH, "glimmer_moth", CreatureProfile.GLIMMER_MOTH, 0.2F);
+		creature(com.family.fantasydimensions.creature.ModCreatures.CRYSTAL_GOLEM, "crystal_golem", CreatureProfile.GOLEM, 0.7F);
+		creature(com.family.fantasydimensions.creature.ModCreatures.EMBER_IMP, "ember_imp", CreatureProfile.EMBER_IMP, 0.35F);
+		creature(com.family.fantasydimensions.creature.ModCreatures.SHADE_WRAITH, "shade_wraith", CreatureProfile.SHADE_WRAITH, 0.4F);
+		creature(com.family.fantasydimensions.creature.ModCreatures.FROST_WOLF, "frost_wolf", CreatureProfile.FROST_WOLF, 0.5F);
+		creature(com.family.fantasydimensions.creature.ModCreatures.RUIN_SENTINEL, "ruin_sentinel", CreatureProfile.SENTINEL, 0.7F);
+		creature(com.family.fantasydimensions.boss.ModBosses.CRYSTAL_COLOSSUS, "crystal_colossus", CreatureProfile.COLOSSUS, 1.0F);
+		creature(com.family.fantasydimensions.boss.ModBosses.ARCHMAGE_VEYL, "archmage_veyl", CreatureProfile.ARCHMAGE, 0.5F);
+		com.family.fantasydimensions.boss.ModBosses.ANCIENT_DRAGONS.forEach((element, type) -> {
+			String kind = "ancient_" + switch (element) {
+				case FIRE -> "inferno";
+				case ICE -> "glacier";
+				case LIGHTNING -> "tempest";
+				case WATER -> "abyss";
+			};
+			DragonRenderer.registerLayers(kind);
+			EntityRendererRegistry.register(type, ctx -> new DragonRenderer(ctx, kind));
+		});
+	}
+
+	private static <T extends net.minecraft.world.entity.Mob> void creature(net.minecraft.world.entity.EntityType<T> type, String name,
+		CreatureProfile profile, float shadow) {
+		CreatureRenderer.registerLayer(name);
+		EntityRendererRegistry.register(type, ctx -> new CreatureRenderer<>(ctx, name, profile, shadow));
 	}
 
 	private static void tick(Minecraft client) {

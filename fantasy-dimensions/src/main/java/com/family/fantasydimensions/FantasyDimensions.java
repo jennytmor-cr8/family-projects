@@ -23,6 +23,8 @@ public class FantasyDimensions implements ModInitializer {
 		ModBlocks.init();
 		com.family.fantasydimensions.dragon.ModDragons.init();
 		com.family.fantasydimensions.combat.ModCombat.init();
+		com.family.fantasydimensions.creature.ModCreatures.init();
+		com.family.fantasydimensions.boss.ModBosses.init();
 		ModItems.init();
 		ModCreativeTabs.init();
 		ModAttachments.init();
