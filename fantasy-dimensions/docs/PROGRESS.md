@@ -45,9 +45,9 @@ FD_TESTS=combat,gameplay xvfb-run -a ./gradlew runClientGameTest
 | Glimmer Moth | Glimmerwood, Heartland, Crystal/Hidden Isles | Ambient | Glowstone dust, yellow crystal |
 | Crystal Golem | Crystal Isles/Caverns | Neutral: fights back when hit | Purple crystal, celestium fragment |
 | Ember Imp | Ember Isles, Shadow Wilds | Hostile, throws fire bolts | Magmite chunk, blaze powder |
-| Shade Wraith | Shadow Wilds, Ruins, Caverns | Hostile in the dark, causes blindness | Umbrite shard, ender pearl |
+| Shade Wraith | Shadow Wilds, Ruins, Caverns | Hostile in the dark; its touch withers | Umbrite shard, ender pearl |
 | Frost Wolf | Frost Isles | Hostile in packs, slows | Frost shard, leather, bone |
-| Ruin Sentinel | Ruined Expanse, Storm Spires | Hostile, heavy hitter | Moonsilver nuggets, iron, raw stormium |
+| Ruin Sentinel | Ruined Expanse, Storm Spires | Hostile; ground-slam knockback | Moonsilver nuggets, iron, raw stormium |
 
 | Boss | Sigil recipe (gold ingots in the corners) | Rewards |
 | --- | --- | --- |
