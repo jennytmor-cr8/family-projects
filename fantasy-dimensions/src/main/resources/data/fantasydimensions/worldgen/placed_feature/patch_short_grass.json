@@ -16,6 +16,9 @@
       "type": "minecraft:biome"
     },
     {
+      "type": "fantasydimensions:not_near_structure"
+    },
+    {
       "type": "minecraft:count",
       "count": 24
     },
@@ -40,6 +43,9 @@
         "type": "minecraft:matching_blocks",
         "blocks": "minecraft:air"
       }
+    },
+    {
+      "type": "fantasydimensions:not_near_structure"
     },
     {
       "type": "minecraft:block_predicate_filter",

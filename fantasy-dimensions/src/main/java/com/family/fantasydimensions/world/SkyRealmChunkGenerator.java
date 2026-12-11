@@ -156,6 +156,17 @@ public class SkyRealmChunkGenerator extends ChunkGenerator {
 	}
 
 	@Override
+	public void applyBiomeDecoration(net.minecraft.world.level.WorldGenLevel level, ChunkAccess chunk, StructureManager structureManager) {
+		super.applyBiomeDecoration(level, chunk, structureManager);
+		try {
+			com.family.fantasydimensions.world.structure.SkyStructures.decorate(level, chunk, layout);
+		} catch (RuntimeException e) {
+			// A broken structure must never stop the chunk (and the world) from loading.
+			com.family.fantasydimensions.FantasyDimensions.LOGGER.error("Sky Realm structure failed in chunk {}", chunk.getPos(), e);
+		}
+	}
+
+	@Override
 	public void buildSurface(WorldGenRegion level, StructureManager structureManager, RandomState randomState, ChunkAccess chunk) {
 		// Surfaces are placed directly in fillFromNoise.
 	}

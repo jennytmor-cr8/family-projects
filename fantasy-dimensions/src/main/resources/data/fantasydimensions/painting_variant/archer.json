@@ -1,0 +1,13 @@
+{
+  "asset_id": "fantasydimensions:archer",
+  "width": 1,
+  "height": 2,
+  "title": {
+    "translate": "painting.fantasydimensions.archer.title",
+    "color": "green"
+  },
+  "author": {
+    "translate": "painting.fantasydimensions.archer.author",
+    "color": "gray"
+  }
+}

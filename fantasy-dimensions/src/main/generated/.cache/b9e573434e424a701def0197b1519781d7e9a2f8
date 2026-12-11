@@ -5,12 +5,12 @@ aedc0f348d2bd4917c2bac16d4a810da75566b79 data/minecraft/tags/block/fence_gates.j
 5696ed56f1c291de9fe484c152856d13b822f508 data/minecraft/tags/block/leaves.json
 9ebefec74f95623535739f98ef6217018754d44e data/minecraft/tags/block/logs.json
 9ebefec74f95623535739f98ef6217018754d44e data/minecraft/tags/block/logs_that_burn.json
-eef12d83386968581c9c2d9ecde93fbfca4d5ee2 data/minecraft/tags/block/mineable/axe.json
+ede7252b950fe3b6e74bdc8bf50415c7f7a2083b data/minecraft/tags/block/mineable/axe.json
 03580b5621c21d36029265ee19602d6f7e4247e4 data/minecraft/tags/block/mineable/hoe.json
-6e74ddfc302fa34f4f3df1fec0be0d94ba99d301 data/minecraft/tags/block/mineable/pickaxe.json
+2fd6a50a12e881e0cdd7ea968eccf0b0fcbf04b2 data/minecraft/tags/block/mineable/pickaxe.json
 38b2728526f2f88551fa2b82297e2dca2975a892 data/minecraft/tags/block/mineable/shovel.json
 d5ef434d2e8c60abb7f2c5938fb4c095fab49f83 data/minecraft/tags/block/needs_diamond_tool.json
-d3b665221c9fa84c6856f4224af6aedb495381a5 data/minecraft/tags/block/needs_iron_tool.json
+5fa5a2f115c278579887d09b912ada4151c08cda data/minecraft/tags/block/needs_iron_tool.json
 f2538872afb642c424662fee9cd70820d4cbb4f3 data/minecraft/tags/block/needs_stone_tool.json
 284b3baa289667b121cdebe5528fdce77e565f0e data/minecraft/tags/block/planks.json
 c2d90598201c91880114307941da81ee93409892 data/minecraft/tags/block/saplings.json

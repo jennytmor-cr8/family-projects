@@ -1,0 +1,13 @@
+{
+  "asset_id": "fantasydimensions:moonlit_stag",
+  "width": 2,
+  "height": 2,
+  "title": {
+    "translate": "painting.fantasydimensions.moonlit_stag.title",
+    "color": "light_purple"
+  },
+  "author": {
+    "translate": "painting.fantasydimensions.moonlit_stag.author",
+    "color": "gray"
+  }
+}

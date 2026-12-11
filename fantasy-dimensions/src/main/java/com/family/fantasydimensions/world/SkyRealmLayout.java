@@ -122,7 +122,7 @@ public final class SkyRealmLayout {
 	public record Island(int x, int z, int radius, int top, double thickness, int hills, int peak,
 			SkyRegion region, boolean lake, boolean caves, double spillAngle, boolean arena) {}
 
-	private @Nullable Island islandInCell(int cellX, int cellZ) {
+	public @Nullable Island islandInCell(int cellX, int cellZ) {
 		double presence = unit(cellX, cellZ, 21);
 		int margin = 6;
 		int ix = cellX * ISLAND_CELL + margin + (int) (unit(cellX, cellZ, 22) * (ISLAND_CELL - 2 * margin));
@@ -156,7 +156,7 @@ public final class SkyRealmLayout {
 	private static final Island CENTRAL = new Island(0, 0, CENTRAL_RADIUS, CENTRAL_TOP, CENTRAL_RADIUS * 0.55, 9, 0,
 		SkyRegion.HEARTLAND, false, true, 0, false);
 
-	private Island arenaIsland(RegionCell cell) {
+	public Island arenaIsland(RegionCell cell) {
 		return new Island(cell.centerX(), cell.centerZ(), ARENA_RADIUS, cell.region().baseTop + 8, 46, 0, 0,
 			cell.region(), false, false, 0, true);
 	}
@@ -169,7 +169,7 @@ public final class SkyRealmLayout {
 		return arenaIsland(nearestRegionCell(x, z));
 	}
 
-	private @Nullable Island hiddenIsland(int cellX, int cellZ) {
+	public @Nullable Island hiddenIsland(int cellX, int cellZ) {
 		if (unit(cellX, cellZ, 41) > 0.42) {
 			return null;
 		}
@@ -178,6 +178,55 @@ public final class SkyRealmLayout {
 		int radius = 7 + (int) (unit(cellX, cellZ, 44) * 6);
 		int top = 208 + (int) (unit(cellX, cellZ, 45) * 26);
 		return new Island(ix, iz, radius, top, radius * 1.3, 2, 0, SkyRegion.HEARTLAND, false, false, 0, false);
+	}
+
+	/** Where a structure can go: an island, a boss arena or a hidden island, by its center. */
+	public enum SiteKind { ISLAND, ARENA, HIDDEN, CENTRAL }
+
+	public record Site(Island island, SiteKind kind) {}
+
+	/**
+	 * Every island whose center lies inside the 16x16 chunk starting at (minX, minZ). Each island is
+	 * decorated exactly once, by the chunk that holds its center.
+	 */
+	public java.util.List<Site> sitesCenteredIn(int minX, int minZ) {
+		java.util.List<Site> out = new java.util.ArrayList<>();
+		int maxX = minX + 15, maxZ = minZ + 15;
+		for (int gx = Mth.floor((double) minX / ISLAND_CELL); gx <= Mth.floor((double) maxX / ISLAND_CELL); gx++) {
+			for (int gz = Mth.floor((double) minZ / ISLAND_CELL); gz <= Mth.floor((double) maxZ / ISLAND_CELL); gz++) {
+				Island is = islandInCell(gx, gz);
+				if (is != null && inside(is, minX, minZ)) {
+					out.add(new Site(is, SiteKind.ISLAND));
+				}
+			}
+		}
+		for (int gx = Mth.floor((double) minX / HIDDEN_CELL); gx <= Mth.floor((double) maxX / HIDDEN_CELL); gx++) {
+			for (int gz = Mth.floor((double) minZ / HIDDEN_CELL); gz <= Mth.floor((double) maxZ / HIDDEN_CELL); gz++) {
+				Island is = hiddenIsland(gx, gz);
+				if (is != null && inside(is, minX, minZ)) {
+					out.add(new Site(is, SiteKind.HIDDEN));
+				}
+			}
+		}
+		for (int gx = Mth.floor((double) minX / REGION_CELL); gx <= Mth.floor((double) maxX / REGION_CELL); gx++) {
+			for (int gz = Mth.floor((double) minZ / REGION_CELL); gz <= Mth.floor((double) maxZ / REGION_CELL); gz++) {
+				RegionCell cell = regionCell(gx, gz);
+				if (cell.centerX() >= minX && cell.centerX() <= maxX && cell.centerZ() >= minZ && cell.centerZ() <= maxZ
+					&& !inHeartlandZone(cell.centerX(), cell.centerZ()) && nearestRegionCell(cell.centerX(), cell.centerZ()).equals(cell)) {
+					out.add(new Site(arenaIsland(cell), SiteKind.ARENA));
+				}
+			}
+		}
+		return out;
+	}
+
+	private static boolean inside(Island is, int minX, int minZ) {
+		return is.x() >= minX && is.x() < minX + 16 && is.z() >= minZ && is.z() < minZ + 16;
+	}
+
+	/** Deterministic per-position random number in [0, 1). */
+	public double siteRandom(int x, int z, long salt) {
+		return unit(x, z, salt);
 	}
 
 	// ------------------------------------------------------------------ columns

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "fantasydimensions:block/runic_coffer",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "fantasydimensions:block/runic_coffer"
+    },
+    "facing=south": {
+      "model": "fantasydimensions:block/runic_coffer",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "fantasydimensions:block/runic_coffer",
+      "y": 270
+    }
+  }
+}

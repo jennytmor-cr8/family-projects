@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "fantasydimensions:block/arcane_infuser",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "fantasydimensions:block/arcane_infuser"
+    },
+    "facing=south": {
+      "model": "fantasydimensions:block/arcane_infuser",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "fantasydimensions:block/arcane_infuser",
+      "y": 270
+    }
+  }
+}

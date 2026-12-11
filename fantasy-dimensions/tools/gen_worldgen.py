@@ -50,9 +50,14 @@ def pf(name, feature, placement):
     placed[name] = {"feature": ns(feature), "placement": placement}
 
 
+# keeps trees, plants and spires off structure footprints (see NotNearStructureFilter)
+NOT_NEAR_STRUCTURE = {"type": f"{NS}:not_near_structure"}
+
+
 def surface(count, extra=None):
     p = [{"type": "minecraft:count", "count": count}, {"type": "minecraft:in_square"},
-         {"type": "minecraft:heightmap", "heightmap": "MOTION_BLOCKING_NO_LEAVES"}, {"type": "minecraft:biome"}]
+         {"type": "minecraft:heightmap", "heightmap": "MOTION_BLOCKING_NO_LEAVES"}, {"type": "minecraft:biome"},
+         NOT_NEAR_STRUCTURE]
     return p + (extra or [])
 
 
@@ -77,7 +82,8 @@ def patch(count, spread=6, y_spread=2):
              "xz_spread": {"type": "minecraft:trapezoid", "min": -spread, "max": spread, "plateau": 0},
              "y_spread": {"type": "minecraft:trapezoid", "min": -y_spread, "max": y_spread, "plateau": 0}},
             {"type": "minecraft:block_predicate_filter",
-             "predicate": {"type": "minecraft:matching_blocks", "blocks": "minecraft:air"}}]
+             "predicate": {"type": "minecraft:matching_blocks", "blocks": "minecraft:air"}},
+            NOT_NEAR_STRUCTURE]
 
 
 # ----------------------------------------------------------------------------- trees

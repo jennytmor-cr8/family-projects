@@ -53,6 +53,12 @@ public record DragonGenes(DragonElement element, float vitality, float strength,
 		return Mth.clamp(avg + mutation, MIN, MAX);
 	}
 
+	/** Genes after an Arcane Infuser empowers the egg: every trait a little stronger. */
+	public DragonGenes empowered() {
+		return new DragonGenes(element, Mth.clamp(vitality + 0.06F, MIN, MAX), Mth.clamp(strength + 0.06F, MIN, MAX),
+			Mth.clamp(agility + 0.06F, MIN, MAX), Mth.clamp(power + 0.06F, MIN, MAX));
+	}
+
 	/** 1-5 stars summarising the genes, shown on eggs and in the dragon screen. */
 	public int stars() {
 		float total = (vitality + strength + agility + power) / 4F;

@@ -1,0 +1,291 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": {
+        "type": "minecraft:uniform",
+        "min": 4,
+        "max": 7
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:bone",
+          "weight": 8,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 6
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:rotten_flesh",
+          "weight": 6,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 5
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fantasydimensions:umbrite_shard",
+          "weight": 6,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fantasydimensions:frost_shard",
+          "weight": 5,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fantasydimensions:magmite_chunk",
+          "weight": 5,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fantasydimensions:raw_stormium",
+          "weight": 5,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:iron_ingot",
+          "weight": 6,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 4
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gold_ingot",
+          "weight": 4,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:diamond",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fantasydimensions:celestium_fragment",
+          "weight": 2
+        }
+      ]
+    },
+    {
+      "rolls": {
+        "type": "minecraft:uniform",
+        "min": 0,
+        "max": 1
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "fantasydimensions:frostbite_blade",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fantasydimensions:tidecutter_greatsword",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fantasydimensions:magma_cleaver",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fantasydimensions:skyshatter",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fantasydimensions:nightspire_halberd",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fantasydimensions:galewind_katana",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fantasydimensions:stormrune_greatsword",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fantasydimensions:bonecaller_scepter",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fantasydimensions:moonsilver_battleaxe",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fantasydimensions:starfall_hammer",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 22
+        }
+      ]
+    },
+    {
+      "rolls": {
+        "type": "minecraft:uniform",
+        "min": 0,
+        "max": 1
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "fantasydimensions:blue_lantern_staff",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fantasydimensions:green_lantern_staff",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fantasydimensions:purple_lantern_staff",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fantasydimensions:lime_phial_staff",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fantasydimensions:pink_phial_staff",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fantasydimensions:blue_phial_staff",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fantasydimensions:red_tidehook_staff",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fantasydimensions:green_tidehook_staff",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fantasydimensions:blue_tidehook_staff",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fantasydimensions:cyan_snowflake_staff",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fantasydimensions:violet_snowflake_staff",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fantasydimensions:white_snowflake_staff",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 10
+        }
+      ]
+    }
+  ],
+  "random_sequence": "fantasydimensions:chests/dungeon"
+}

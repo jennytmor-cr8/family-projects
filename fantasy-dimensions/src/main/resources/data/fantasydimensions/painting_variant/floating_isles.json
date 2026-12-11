@@ -1,0 +1,13 @@
+{
+  "asset_id": "fantasydimensions:floating_isles",
+  "width": 2,
+  "height": 1,
+  "title": {
+    "translate": "painting.fantasydimensions.floating_isles.title",
+    "color": "aqua"
+  },
+  "author": {
+    "translate": "painting.fantasydimensions.floating_isles.author",
+    "color": "gray"
+  }
+}

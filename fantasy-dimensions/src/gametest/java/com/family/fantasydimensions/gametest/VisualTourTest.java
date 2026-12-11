@@ -31,7 +31,7 @@ public class VisualTourTest implements FabricClientGameTest {
 				if (only != null && !only.isEmpty() && !only.contains(region)) continue;
 				sp.getServer().runCommand("execute as @a run fdrealm region " + region);
 				context.waitTicks(5);
-				sp.getConnection().waitForChunksRender();
+				Tests.waitForWorld(context);
 				context.waitTicks(40);
 				context.takeScreenshot("tour_" + region);
 			}

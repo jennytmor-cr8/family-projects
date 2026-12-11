@@ -1,0 +1,13 @@
+{
+  "asset_id": "fantasydimensions:crystal_grotto",
+  "width": 2,
+  "height": 2,
+  "title": {
+    "translate": "painting.fantasydimensions.crystal_grotto.title",
+    "color": "light_purple"
+  },
+  "author": {
+    "translate": "painting.fantasydimensions.crystal_grotto.author",
+    "color": "gray"
+  }
+}

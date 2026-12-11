@@ -69,6 +69,7 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 			dragons();
 			combat();
 			bosses();
+			machines();
 		}
 
 		private void families() {
@@ -275,6 +276,17 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 					.define('G', Items.GOLD_INGOT).define('X', ring).define('C', core)
 					.unlockedBy(RecipeProvider.getHasName(core), p.has(core)).save(out);
 			}
+		}
+
+		private void machines() {
+			Item purple = ModItems.CRYSTAL_SHARDS.get(CrystalColor.PURPLE);
+			p.shaped(RecipeCategory.DECORATIONS, com.family.fantasydimensions.machine.ModMachines.ARCANE_INFUSER).pattern(" S ").pattern("RTR").pattern("PPP")
+				.define('S', purple).define('R', ModBlocks.STAR_RUNE_BLOCK).define('T', Items.ENCHANTING_TABLE)
+				.define('P', ModBlocks.POLISHED_SKYSTONE)
+				.unlockedBy(RecipeProvider.getHasName(purple), p.has(purple)).save(out);
+			p.shaped(RecipeCategory.DECORATIONS, com.family.fantasydimensions.machine.ModMachines.RUNIC_COFFER).pattern("PRP").pattern("CSC").pattern("PPP")
+				.define('P', ModBlocks.POLISHED_SKYSTONE).define('R', ModBlocks.STAR_RUNE_BLOCK).define('C', Items.CHEST).define('S', purple)
+				.unlockedBy(RecipeProvider.getHasName(Items.CHEST), p.has(Items.CHEST)).save(out);
 		}
 
 		private void combat() {

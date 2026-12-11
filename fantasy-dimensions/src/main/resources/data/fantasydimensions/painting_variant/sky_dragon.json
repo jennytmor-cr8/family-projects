@@ -1,0 +1,13 @@
+{
+  "asset_id": "fantasydimensions:sky_dragon",
+  "width": 4,
+  "height": 2,
+  "title": {
+    "translate": "painting.fantasydimensions.sky_dragon.title",
+    "color": "red"
+  },
+  "author": {
+    "translate": "painting.fantasydimensions.sky_dragon.author",
+    "color": "gray"
+  }
+}

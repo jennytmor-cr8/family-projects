@@ -32,6 +32,7 @@ public class FantasyDimensionsClient implements ClientModInitializer {
 			EntityRendererRegistry.register(ModDragons.typeFor(e), ctx -> new DragonRenderer(ctx, e.id()));
 		}
 		MenuScreens.register(ModDragons.DRAGON_MENU, DragonScreen::new);
+		MenuScreens.register(com.family.fantasydimensions.machine.ModMachines.INFUSER_MENU, com.family.fantasydimensions.client.machine.InfuserScreen::new);
 		com.family.fantasydimensions.client.combat.SpiritRenderer.registerLayer();
 		EntityRendererRegistry.register(com.family.fantasydimensions.combat.ModCombat.SPIRIT_MINION,
 			com.family.fantasydimensions.client.combat.SpiritRenderer::new);

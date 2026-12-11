@@ -33,6 +33,11 @@ public final class RealmCommand {
 					.suggests((c, b) -> SharedSuggestionProvider.suggest(Arrays.stream(SkyRegion.values()).map(r -> r.id), b))
 					.executes(RealmCommand::goToRegion)))
 			.then(Commands.literal("info").executes(RealmCommand::info))
+			.then(Commands.literal("structure")
+				.then(Commands.argument("kind", StringArgumentType.word())
+					.suggests((c, b) -> SharedSuggestionProvider.suggest(new String[] {"temple", "tower", "dungeon", "village", "nest",
+						"treasure", "arena", "grand_temple"}, b))
+					.executes(RealmCommand::goToStructure)))
 			.then(Commands.literal("dragon")
 				.then(Commands.literal("tame").executes(ctx -> dragon(ctx, "tame")))
 				.then(Commands.literal("grow").executes(ctx -> dragon(ctx, "grow")))
@@ -100,6 +105,97 @@ public final class RealmCommand {
 		}
 		player.teleport(new TeleportTransition(realm, new Vec3(x, y, z), Vec3.ZERO, yaw, 18f, TeleportTransition.DO_NOTHING));
 		ctx.getSource().sendSuccess(() -> Component.literal("Flying to " + name), false);
+		return 1;
+	}
+
+	/** Floor position of the last structure found by {@code /fdrealm structure} (used by tests). */
+	public static volatile net.minecraft.core.BlockPos lastStructure;
+
+	private static int goToStructure(CommandContext<CommandSourceStack> ctx) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+		ServerPlayer player = ctx.getSource().getPlayerOrException();
+		ServerLevel realm = ctx.getSource().getServer().getLevel(ModDimensions.SKY_REALM);
+		SkyRealmLayout layout = realm == null ? null : layout(realm);
+		if (layout == null) {
+			ctx.getSource().sendFailure(Component.literal("The Sky Realm is not loaded"));
+			return 0;
+		}
+		String kind = StringArgumentType.getString(ctx, "kind");
+		int px = player.level() == realm ? player.getBlockX() : 0;
+		int pz = player.level() == realm ? player.getBlockZ() : 0;
+		net.minecraft.core.BlockPos found = null;
+		switch (kind) {
+			case "grand_temple" -> found = new net.minecraft.core.BlockPos(0, layout.column(0, -60).top, -60);
+			case "arena" -> {
+				search:
+				for (int r = 0; r < 8; r++) {
+					for (int cx = -r; cx <= r; cx++) {
+						for (int cz = -r; cz <= r; cz++) {
+							SkyRealmLayout.RegionCell cell = layout.regionCell(Math.floorDiv(px, SkyRealmLayout.REGION_CELL) + cx,
+								Math.floorDiv(pz, SkyRealmLayout.REGION_CELL) + cz);
+							if (!layout.inHeartlandZone(cell.centerX(), cell.centerZ())
+								&& layout.nearestRegionCell(cell.centerX(), cell.centerZ()).equals(cell)) {
+								found = new net.minecraft.core.BlockPos(cell.centerX(), layout.column(cell.centerX(), cell.centerZ()).top, cell.centerZ());
+								break search;
+							}
+						}
+					}
+				}
+			}
+			case "treasure" -> {
+				double best = Double.MAX_VALUE;
+				int gx = Math.floorDiv(px, SkyRealmLayout.HIDDEN_CELL), gz = Math.floorDiv(pz, SkyRealmLayout.HIDDEN_CELL);
+				for (int cx = -6; cx <= 6; cx++) {
+					for (int cz = -6; cz <= 6; cz++) {
+						SkyRealmLayout.Island is = layout.hiddenIsland(gx + cx, gz + cz);
+						if (is != null) {
+							double d = Math.hypot(is.x() - px, is.z() - pz);
+							SkyRealmLayout.Column col = layout.column(is.x(), is.z());
+							if (d < best && col.hiddenTop != SkyRealmLayout.NO_TERRAIN) {
+								best = d;
+								found = new net.minecraft.core.BlockPos(is.x(), col.hiddenTop, is.z());
+							}
+						}
+					}
+				}
+			}
+			default -> {
+				com.family.fantasydimensions.world.structure.SkyStructures.Kind want;
+				try {
+					want = com.family.fantasydimensions.world.structure.SkyStructures.Kind.valueOf(kind.toUpperCase(java.util.Locale.ROOT));
+				} catch (IllegalArgumentException e) {
+					ctx.getSource().sendFailure(Component.literal("Unknown structure " + kind));
+					return 0;
+				}
+				double best = Double.MAX_VALUE;
+				int gx = Math.floorDiv(px, SkyRealmLayout.ISLAND_CELL), gz = Math.floorDiv(pz, SkyRealmLayout.ISLAND_CELL);
+				for (int cx = -30; cx <= 30; cx++) {
+					for (int cz = -30; cz <= 30; cz++) {
+						SkyRealmLayout.Island is = layout.islandInCell(gx + cx, gz + cz);
+						if (is == null) {
+							continue;
+						}
+						double d = Math.hypot(is.x() - px, is.z() - pz);
+						if (d >= best) {
+							continue;
+						}
+						SkyRealmLayout.Column col = layout.column(is.x(), is.z());
+						if (com.family.fantasydimensions.world.structure.SkyStructures.kindFor(layout, is, col) == want) {
+							best = d;
+							found = new net.minecraft.core.BlockPos(is.x(), col.top, is.z());
+						}
+					}
+				}
+			}
+		}
+		if (found == null) {
+			ctx.getSource().sendFailure(Component.literal("No " + kind + " found nearby"));
+			return 0;
+		}
+		lastStructure = found;
+		net.minecraft.core.BlockPos at = found;
+		player.teleport(new TeleportTransition(realm, new Vec3(at.getX() + 22.5, at.getY() + 22, at.getZ() + 0.5), Vec3.ZERO, 90f, 38f,
+			TeleportTransition.DO_NOTHING));
+		ctx.getSource().sendSuccess(() -> Component.literal("Found " + kind + " at " + at.toShortString()), false);
 		return 1;
 	}
 

@@ -1,0 +1,13 @@
+{
+  "asset_id": "fantasydimensions:wizard",
+  "width": 1,
+  "height": 2,
+  "title": {
+    "translate": "painting.fantasydimensions.wizard.title",
+    "color": "aqua"
+  },
+  "author": {
+    "translate": "painting.fantasydimensions.wizard.author",
+    "color": "gray"
+  }
+}

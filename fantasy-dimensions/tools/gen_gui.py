@@ -58,6 +58,39 @@ def dragon_screen():
     save(img, os.path.join(ASSETS, "dragon.png"))
 
 
+def infuser_screen():
+    """Arcane Infuser: input + catalyst, crystal charge, progress arrow sprite at (176, 0), charge pip at (176, 20)."""
+    img = new(256, 256)
+    panel(img, 0, 0, 175, 165, base="#2a2038", trim="#ff5ad8")
+    slot(img, 38, 26)
+    slot(img, 62, 26)
+    slot(img, 50, 48)
+    inset(img, 119, 30, 144, 55, "#3a1a3a")
+    slot(img, 124, 35)
+    # empty arrow + rune circle behind the slots
+    for x in range(84, 112):
+        for y in range(33, 41):
+            if abs(y - 37) <= (112 - x) // 3 or (x < 104 and 35 <= y <= 39):
+                img[y, x] = (70, 50, 90, 255)
+    for y in range(3):
+        for x in range(9):
+            slot(img, 8 + x * 18, 84 + y * 18)
+    for x in range(9):
+        slot(img, 8 + x * 18, 142)
+    # filled arrow sprite (glowing pink), 28x8 at (176, 0)
+    for x in range(28):
+        for y in range(8):
+            if abs(y - 4) <= (28 - x) // 3 or (x < 20 and 2 <= y <= 6):
+                img[y, 176 + x] = (255, 90 + x * 4, 216, 255)
+    # charge pip sprite 6x6 at (176, 20)
+    for x in range(6):
+        for y in range(6):
+            if (x - 2.5) ** 2 + (y - 2.5) ** 2 <= 7:
+                img[20 + y, 176 + x] = (255, 170, 240, 255) if x + y < 5 else (220, 60, 200, 255)
+    save(img, os.path.join(ASSETS, "arcane_infuser.png"))
+
+
 if __name__ == "__main__":
     dragon_screen()
+    infuser_screen()
     print("gui textures written")

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "P": "fantasydimensions:polished_skystone",
+    "R": "fantasydimensions:star_rune_block",
+    "S": "fantasydimensions:purple_crystal_shard",
+    "T": "minecraft:enchanting_table"
+  },
+  "pattern": [
+    " S ",
+    "RTR",
+    "PPP"
+  ],
+  "result": {
+    "id": "fantasydimensions:arcane_infuser"
+  }
+}

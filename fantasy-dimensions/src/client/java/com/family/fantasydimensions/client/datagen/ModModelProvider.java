@@ -109,8 +109,11 @@ public class ModModelProvider extends FabricModelProvider {
 							.select(2, plainVariant(base.withSuffix("_cracked2")))));
 				}
 				case GRASS -> grass(gen, block);
-				case CUSTOM, LANTERN, ORIENTABLE -> gen.blockStateOutput.accept(
+				case CUSTOM, LANTERN -> gen.blockStateOutput.accept(
 					MultiVariantGenerator.dispatch(block, plainVariant(ModelLocationUtils.getModelLocation(block))));
+				case ORIENTABLE -> gen.blockStateOutput.accept(
+					MultiVariantGenerator.dispatch(block, plainVariant(ModelLocationUtils.getModelLocation(block)))
+						.with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING));
 				default -> throw new IllegalStateException("No model generator for " + info.id + " (" + info.model + ")");
 			}
 		}

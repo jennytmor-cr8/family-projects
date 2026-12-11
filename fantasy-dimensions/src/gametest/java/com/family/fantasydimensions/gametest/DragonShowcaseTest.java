@@ -53,7 +53,7 @@ public class DragonShowcaseTest implements FabricClientGameTest {
 	private static void shot(ClientGameTestContext context, TestSingleplayerContext sp, String name, double x, double y, double z, float yaw, float pitch) {
 		sp.getServer().runCommand("tp @a " + x + " " + y + " " + z + " " + yaw + " " + pitch);
 		context.waitTicks(5);
-		sp.getConnection().waitForChunksRender();
+		Tests.waitForWorld(context);
 		context.waitTicks(30);
 		context.takeScreenshot(name);
 	}

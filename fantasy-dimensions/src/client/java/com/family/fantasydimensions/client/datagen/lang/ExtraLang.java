@@ -99,7 +99,25 @@ public final class ExtraLang {
 		out.accept("boss.fantasydimensions.phase2", "%s grows furious! (Phase 2)");
 		out.accept("boss.fantasydimensions.phase3", "%s unleashes its full power! (Final phase)");
 		out.accept("message.fantasydimensions.altar_busy", "A guardian is already awake nearby.");
+		out.accept("container.fantasydimensions.arcane_infuser", "Arcane Infuser");
+		out.accept("container.fantasydimensions.runic_coffer", "Runic Coffer");
+		out.accept("tooltip.fantasydimensions.arcane_infuser", "Infuses an item with a catalyst, powered by crystal shards");
+		out.accept("tooltip.fantasydimensions.runic_coffer", "A huge rune-locked chest (54 slots)");
 		out.accept("tooltip.fantasydimensions.sigil", "Summons: %s");
 		out.accept("tooltip.fantasydimensions.sigil_help", "Use on an Ancient Altar");
+
+		// ---------------------------------------------------------------- paintings
+		out.accept("painting.fantasydimensions.moonlit_stag.title", "Moonlit Stag");
+		out.accept("painting.fantasydimensions.moonlit_stag.author", "A Lumifawn elder");
+		out.accept("painting.fantasydimensions.wizard.title", "The Starweaver");
+		out.accept("painting.fantasydimensions.wizard.author", "Archivist of the Spire");
+		out.accept("painting.fantasydimensions.archer.title", "Glimmerwood Ranger");
+		out.accept("painting.fantasydimensions.archer.author", "Unknown hand");
+		out.accept("painting.fantasydimensions.sky_dragon.title", "Wings over the Isles");
+		out.accept("painting.fantasydimensions.sky_dragon.author", "A dragon rider");
+		out.accept("painting.fantasydimensions.floating_isles.title", "The Floating Isles");
+		out.accept("painting.fantasydimensions.floating_isles.author", "A traveller");
+		out.accept("painting.fantasydimensions.crystal_grotto.title", "Crystal Grotto");
+		out.accept("painting.fantasydimensions.crystal_grotto.author", "A lost miner");
 	}
 }

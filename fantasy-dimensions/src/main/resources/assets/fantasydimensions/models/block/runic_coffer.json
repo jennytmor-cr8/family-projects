@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "fantasydimensions:block/runic_coffer_top",
+    "front": "fantasydimensions:block/runic_coffer_front",
+    "side": "fantasydimensions:block/runic_coffer_side"
+  }
+}

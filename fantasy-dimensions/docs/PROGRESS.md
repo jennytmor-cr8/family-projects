@@ -10,8 +10,8 @@
 | 6 | Dragon riding, flight, combat | ✅ done | Ride, fly, breath (R), ability (G), orders, guard/gather; `DragonGameplayTest` |
 | 7 | Breeding + growth | ✅ done | Eggs, incubator, genes + mutation, growth, levels, management screen |
 | 8 | Weapons, armor, magic | ✅ done | 10 legendary weapons with powers, 24 staffs (8 kinds), 2 bows, spear/tools, 5 armor sets with set bonuses; `CombatTest` |
-| 9 | Structures + bosses | ⏳ | Bosses done: 4 Ancient Dragons, Crystal Colossus, Archmage Veyl. Each has a boss bar, 3 phases, special attacks and rewards, and is summoned with a sigil on an Ancient Altar (`CreatureTest`). Structures still to do |
-| 10 | Interfaces, sounds, effects | ⏳ | Dragon screen done; encyclopedia, sounds, music to do |
+| 9 | Structures + bosses | ✅ done | 6 bosses (4 Ancient Dragons, Crystal Colossus, Archmage Veyl) with boss bars, 3 phases, special attacks and rewards, summoned by sigils on an Ancient Altar (`CreatureTest`). 8 structure types generated per region with loot chests (`StructureTest`) |
+| 10 | Interfaces, sounds, effects | ⏳ | Dragon screen, Arcane Infuser screen, Runic Coffer, 6 original paintings done (`MachineTest`); encyclopedia, sounds, music to do |
 | 11 | Multiplayer + persistence tests | ⏳ | Dragon data save/load round-trip tested |
 | 12 | Final JAR | ⬜ | |
 
@@ -23,7 +23,7 @@ export JAVA_HOME=/usr/lib/jvm/java-25-openjdk-amd64
 FD_TESTS=combat,gameplay xvfb-run -a ./gradlew runClientGameTest
 ```
 
-`FD_TESTS` picks tests by name (`tour`, `dragons`, `gameplay`, `combat`, `creatures`); empty runs all. Screenshots land in
+`FD_TESTS` picks tests by name (`tour`, `dragons`, `gameplay`, `combat`, `creatures`, `structures`, `machines`); empty runs all. Screenshots land in
 `build/run/clientGameTest/screenshots`.
 
 ## Getting the combat items in survival
@@ -57,3 +57,40 @@ FD_TESTS=combat,gameplay xvfb-run -a ./gradlew runClientGameTest
 
 The Ancient Altar is crafted from Celestium Fragments, a Star Rune Block, an Eye of Ender and Polished Skystone.
 Use a sigil on it to summon that boss. Only one boss can be awake within 64 blocks of the altar.
+
+## Structures
+
+Built by `SkyStructures` while chunks are decorated. Each island is decorated once, by the chunk holding its
+center. Trees and plants are kept off structure footprints by the `not_near_structure` placement filter.
+Operators can fly to the nearest one with `/fdrealm structure <kind>`.
+
+| Structure | Where | Contents |
+| --- | --- | --- |
+| Grand Sky Temple | Central island, north of the arrival plaza | Two temple chests, rune blocks |
+| Sky Temple | Heartland, Glimmerwood, Ruined Expanse, Cascade Isles | Pillared hall with stepped roof; staffs, crystals, celestium |
+| Magic Tower | Glimmerwood, Crystal Isles, Shadow Wilds, Storm Spires, central island | Library, enchanting table, alchemy floor, wizard's chest with a guaranteed staff |
+| Dungeon | Ruined Expanse, Shadow Wilds, Frost/Ember Isles, central island | Buried room with a region monster spawner and two chests (chance of a legendary weapon) |
+| Abandoned Village | Heartland, Glimmerwood, Ruined Expanse, central island | Four crumbling houses around a well; village chests |
+| Dragon Nest | Dragon Peaks (any element), Ember (fire), Frost (ice), Storm (lightning), Cascade (water) | 1–2 dragon eggs, scales, bones, nest chest with treats/saddle |
+| Treasure Chamber | Every hidden island high in the sky, some Crystal Isles | Gold vault with three treasure chests (legendary weapon or master staff guaranteed) |
+| Boss Arena | Center of every outer region | Rune circle, pillars, Ancient Altar and a chest holding that region's boss sigil |
+
+## Magical machines and paintings
+
+| Block | Recipe | Use |
+| --- | --- | --- |
+| Arcane Infuser | purple shard over star rune / enchanting table / star rune over 3 polished skystone | Input + catalyst + crystal shard charge (2 infusions per shard) |
+| Runic Coffer | polished skystone, star rune, 2 chests, purple shard | 54-slot rune chest, comparator output |
+
+| Infusion (input + catalyst) | Result |
+| --- | --- |
+| Dragon egg + celestium fragment | Empowered egg (all genes +0.06) |
+| Book + any crystal shard | Enchanted book (level 20) |
+| Golden apple + celestium fragment | Enchanted golden apple |
+| Magmite ingot + dragon scale | 2 dragonsteel ingots |
+| Raw stormium + glowstone dust | 2 charged stormium |
+| Celestium fragment + amethyst shard | Celestium ingot |
+| Dragon treat + gold ingot | 2 dragon scales |
+
+Paintings (Moonlit Stag, The Starweaver, Glimmerwood Ranger, Wings over the Isles, The Floating Isles, Crystal Grotto)
+are in the vanilla `placeable` tag, so a plain painting item hung in survival can pick them.

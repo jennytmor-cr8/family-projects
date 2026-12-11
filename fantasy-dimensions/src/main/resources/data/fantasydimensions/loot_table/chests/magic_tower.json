@@ -1,0 +1,328 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": {
+        "type": "minecraft:uniform",
+        "min": 3,
+        "max": 6
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:book",
+          "weight": 8,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:lapis_lazuli",
+          "weight": 8,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 8
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:experience_bottle",
+          "weight": 6,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 4
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:glowstone_dust",
+          "weight": 6,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 6
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fantasydimensions:red_crystal_shard",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 4
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fantasydimensions:orange_crystal_shard",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 4
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fantasydimensions:yellow_crystal_shard",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 4
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fantasydimensions:lime_crystal_shard",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 4
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fantasydimensions:cyan_crystal_shard",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 4
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fantasydimensions:blue_crystal_shard",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 4
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fantasydimensions:purple_crystal_shard",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 4
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fantasydimensions:pink_crystal_shard",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 4
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "fantasydimensions:blue_lantern_staff",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fantasydimensions:green_lantern_staff",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fantasydimensions:purple_lantern_staff",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fantasydimensions:lime_phial_staff",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fantasydimensions:pink_phial_staff",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fantasydimensions:blue_phial_staff",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fantasydimensions:red_tidehook_staff",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fantasydimensions:green_tidehook_staff",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fantasydimensions:blue_tidehook_staff",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fantasydimensions:cyan_snowflake_staff",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fantasydimensions:violet_snowflake_staff",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fantasydimensions:white_snowflake_staff",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fantasydimensions:blue_orbit_staff",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fantasydimensions:red_orbit_staff",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fantasydimensions:purple_orbit_staff",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fantasydimensions:gold_wingstone_staff",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fantasydimensions:lime_runeframe_staff",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fantasydimensions:yellow_runeframe_staff",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fantasydimensions:white_runeframe_staff",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "rolls": {
+        "type": "minecraft:uniform",
+        "min": 0,
+        "max": 1
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:enchanted_book",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fantasydimensions:celestium_fragment",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 6
+        }
+      ]
+    }
+  ],
+  "random_sequence": "fantasydimensions:chests/magic_tower"
+}
