@@ -29,19 +29,23 @@ Custom chunk generator (`SkyRealmChunkGenerator`) + custom biome source driven b
 * Each region is filled with **floating islands** (cells ≈ 72 blocks) with region-specific shape,
   top block, stone, ores, features, creatures and structures.
 
-| Region (biome) | Look | Resources | Creatures | Structures |
+| Region (biome) | Look | Resources | Creatures | Structures (boss arena sigil) |
 | --- | --- | --- | --- | --- |
-| Heartland (central island) | sky grass, lumiblossom trees (pink glowing — ref. image 4) | moonsilver | moon stags, sprites | Sky Temple (domed, ref. image 4) |
-| Glimmerwood | dense magic forest, glowing flora | moonsilver, aquamarine | sprites, treants | magic towers |
-| Crystal Isles | crystal spires, crystal caves (ref. image 6) | all 8 glimmer crystals, stormium | crystal golems | crystal caves, treasure chambers |
-| Ruined Expanse | broken pillars, ancient ruins | celestium (rare), moonsilver | ruin knights | ancient temples, dungeons, abandoned villages |
-| Cascade Isles | lakes and waterfalls falling off islands | aquamarine | water dragons | water dragon nests |
-| Dragon Peaks | tall jagged spires | all ores | wild dragons | dragon nests (all elements) |
-| Shadow Wilds (monster territory) | dark soil, purple fungus | umbrite | wraiths, shadow beasts | dungeons, Lich arena |
-| Frost Isles | snow, ice, rimestone | frostite | frost wisps, ice dragons | ice dragon nests, frost arena |
-| Ember Isles | emberstone, magma | magmite | ember imps, fire dragons | fire dragon nests, ember arena |
-| Storm Spires | high stormstone towers | stormium | storm elementals, lightning dragons | lightning nests, storm arena |
-| Hidden Isles (secret) | tiny islands very high / far off | celestium, loot | — | treasure chambers |
+| Heartland (central island) | sky grass, pink glowing lumiblossom trees (ref. image 4) | moonsilver | Lumifawn, Sky Ray, Glimmer Moth | Grand Sky Temple, village, tower and dungeon at the centre; temples, villages, towers |
+| Glimmerwood | dense magic forest, glowing flora | moonsilver, aquamarine | Lumifawn, Glimmer Moth | magic towers, villages, temples (crystal) |
+| Crystal Isles | crystal spires and crystal caves (ref. image 6) | all 8 crystals, stormium | Crystal Golem, Sky Ray | towers, treasure chambers (crystal) |
+| Crystal Caverns | glowing crystal caves under islands | crystals | Crystal Golem, Shade Wraith | — |
+| Ruined Expanse | broken pillars, ancient ruins | celestium (rare), moonsilver | Ruin Sentinel, Shade Wraith | temples, abandoned villages, dungeons (shadow) |
+| Cascade Isles | lakes and waterfalls pouring off islands | aquamarine | Water Dragon, Sky Ray, Lumifawn | temples, water dragon nests (abyss) |
+| Dragon Peaks | tall jagged spires | all ores | wild dragons of every element | dragon nests (a random Ancient Dragon) |
+| Shadow Wilds (monster territory) | dark soil, purple fungus | umbrite | Shade Wraith, Ember Imp | dungeons, towers (shadow) |
+| Frost Isles | snow, ice, rimestone | frostite | Frost Wolf, Ice Dragon | ice nests, dungeons (glacier) |
+| Ember Isles | emberstone, magma | magmite | Ember Imp, Fire Dragon | fire nests, dungeons (inferno) |
+| Storm Spires | high stormstone towers | stormium | Lightning Dragon, Sky Ray, Ruin Sentinel | towers, lightning nests (tempest) |
+| Hidden Isles (secret) | small islands very high up | celestium, loot | Lumifawn, Glimmer Moth, Crystal Golem | a treasure chamber on every one |
+
+Every outer region has a **boss arena** at its centre: a rune circle with an Ancient Altar and a chest holding that
+region's boss sigil. Bosses: Ancient Inferno / Glacier / Tempest / Abyss Dragons, Crystal Colossus, Archmage Veyl.
 
 ## Materials (ore → raw → processed)
 
@@ -57,7 +61,7 @@ Custom chunk generator (`SkyRealmChunkGenerator`) + custom biome source driven b
 | 5 | Dragonsteel | alloy (infuser) | — | dragonsteel ingot | dragon armor, legendary weapons |
 | 6 | Celestium | rare in ruins / hidden isles | celestium fragment | celestium ingot | legendary weapons |
 
-Plus dragon scales (dropped when dragons shed / bosses), ancient dragon hearts (boss drops).
+Plus dragon scales (shed by grown dragons, dropped by Ancient Dragons) and boss sigils.
 
 ## Reference image → in-game content (all obtainable in survival)
 
@@ -69,9 +73,21 @@ Plus dragon scales (dropped when dragons shed / bosses), ancient dragon hearts (
 3. **Armor** — Infernal (black/gold), Void (purple), Frost Knight (white with blue crystal plumes);
    plus Moonsilver and Dragonscale sets.
 4. **Floating islands** — the dimension itself; lumiblossom trees; Sky Temple; spire towers.
-5. **Rune blocks** — swirl/sun/tree/knot/star/eye rune blocks, rune glass + panes, mystic paintings
-   (stag, wizard, archer…), arcane machines.
+5. **Rune blocks** — swirl/sun/tree/knot/star/eye rune blocks (they wake and ripple when touched), rune glass +
+   panes, six original paintings (Moonlit Stag, The Starweaver wizard, Glimmerwood Ranger archer and more),
+   the Arcane Infuser (dark machine with pink sparks), the Vortex Block (crystal cube).
 6. **Crystal caves** — glowing crystal clusters and hanging crystals in 8 colors.
+
+## Systems
+
+* **Dragons** — eggs (nests, bosses, breeding), incubator, 4 growth stages, genes, levels, orders, riding and
+  flight, breath and element abilities, saddle and armor, carrying bag and chest delivery, management screen.
+* **Magic and combat** — legendary weapons with powers, 24 staffs, bows, 5 armor sets with set bonuses.
+* **Arcane Infuser** — crystal-powered infusions (dragonsteel, empowered eggs, enchanted books ...).
+* **Realm Bestiary** — encyclopedia filled in by seeing creatures; 27 advancements.
+* **Sound** — every creature, dragon, boss and spell voice and all music are original, synthesized by the tools in
+  `tools/`.
+* **Multiplayer** — all state lives on the server and syncs to clients (entity data, menus, attachments).
 
 ## Milestones
 
