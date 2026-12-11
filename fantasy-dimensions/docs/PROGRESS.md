@@ -13,7 +13,7 @@
 | 9 | Structures + bosses | ✅ done | 6 bosses (4 Ancient Dragons, Crystal Colossus, Archmage Veyl) with boss bars, 3 phases, special attacks and rewards, summoned by sigils on an Ancient Altar (`CreatureTest`). 8 structure types generated per region with loot chests (`StructureTest`) |
 | 10 | Interfaces, sounds, effects | ✅ done | Dragon screen, Arcane Infuser, Runic Coffer, 6 paintings (`MachineTest`); Realm Bestiary + 27 advancements (`BestiaryTest`); 53 original synthesized sound events + 5 original music tracks with region and boss music (`SoundTest`) |
 | 11 | Multiplayer + persistence tests | ✅ done | `PersistenceTest`: save, quit and reopen a world (dragon genes, level, name, order, owner, saddle, armor, bag; Bestiary; machines; realm return point). `MultiplayerTest`: real dedicated server over the network (dragon sync, dragon screen, Bestiary sync, realm travel, boss bar). Client code is kept out of the common source set by Loom's split source sets |
-| 12 | Final JAR | ✅ done | `./gradlew build` → `build/libs/fantasy-dimensions-1.0.0.jar` (8.8 MB, Fabric API is the only dependency); original mod icon; README with install steps and a survival guide |
+| 12 | Final JAR | ✅ done | `./gradlew build` → `build/libs/fantasy-dimensions-1.0.0.jar` (8.8 MB, Fabric API is the only dependency); original mod icon; README with install steps and a survival guide; full client test suite passes (13 tests, 122 checks) |
 
 ## Running the checks
 
