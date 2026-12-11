@@ -11,7 +11,7 @@
 | 7 | Breeding + growth | ✅ done | Eggs, incubator, genes + mutation, growth, levels, management screen |
 | 8 | Weapons, armor, magic | ✅ done | 10 legendary weapons with powers, 24 staffs (8 kinds), 2 bows, spear/tools, 5 armor sets with set bonuses; `CombatTest` |
 | 9 | Structures + bosses | ✅ done | 6 bosses (4 Ancient Dragons, Crystal Colossus, Archmage Veyl) with boss bars, 3 phases, special attacks and rewards, summoned by sigils on an Ancient Altar (`CreatureTest`). 8 structure types generated per region with loot chests (`StructureTest`) |
-| 10 | Interfaces, sounds, effects | ⏳ | Dragon screen, Arcane Infuser, Runic Coffer, 6 paintings (`MachineTest`); Realm Bestiary encyclopedia + 27 advancements (`BestiaryTest`); sounds and music to do |
+| 10 | Interfaces, sounds, effects | ✅ done | Dragon screen, Arcane Infuser, Runic Coffer, 6 paintings (`MachineTest`); Realm Bestiary + 27 advancements (`BestiaryTest`); 53 original synthesized sound events + 5 original music tracks with region and boss music (`SoundTest`) |
 | 11 | Multiplayer + persistence tests | ⏳ | Dragon data save/load round-trip tested |
 | 12 | Final JAR | ⬜ | |
 
@@ -23,7 +23,7 @@ export JAVA_HOME=/usr/lib/jvm/java-25-openjdk-amd64
 FD_TESTS=combat,gameplay xvfb-run -a ./gradlew runClientGameTest
 ```
 
-`FD_TESTS` picks tests by name (`tour`, `dragons`, `gameplay`, `combat`, `creatures`, `structures`, `machines`, `bestiary`); empty runs all. Screenshots land in
+`FD_TESTS` picks tests by name (`tour`, `dragons`, `gameplay`, `combat`, `creatures`, `structures`, `machines`, `bestiary`, `sounds`); empty runs all. Screenshots land in
 `build/run/clientGameTest/screenshots`.
 
 ## Getting the combat items in survival
@@ -108,3 +108,18 @@ adulthood, infusing, Bestiary progress) are awarded from code through `ModAdvanc
 
 Test note: a client gametest that sets `/difficulty peaceful` deadlocks in the Fabric test harness while closing the
 world, so the tests do not use it.
+
+## Sounds and music
+
+Every creature, dragon, boss, staff, gateway, altar, egg and infuser sound is original: synthesized from oscillators,
+noise and filters by `tools/gen_sounds.py` (library: `tools/audiolib.py`), which also writes `sounds.json` and the
+subtitles. Equipment, eating and UI clicks still use the vanilla sounds.
+
+Music, composed and rendered by `tools/gen_music.py`:
+
+| Track | Where it plays |
+| --- | --- |
+| Skyward, Glimmerwood Waltz | Heartland, Glimmerwood, Cascade Isles, hidden islands |
+| Crystal Echoes | Crystal Isles, Crystal Caverns, Frost Isles |
+| Ancient Embers | Ruined Expanse, Dragon Peaks, Shadow Wilds, Ember Isles, Storm Spires |
+| Wings of the Ancients | Any boss fight in the Sky Realm (client mixin on situational music) |

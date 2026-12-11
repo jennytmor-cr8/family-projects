@@ -20,6 +20,7 @@ public class FantasyDimensions implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
+		com.family.fantasydimensions.registry.ModSounds.init();
 		ModBlocks.init();
 		com.family.fantasydimensions.dragon.ModDragons.init();
 		com.family.fantasydimensions.combat.ModCombat.init();

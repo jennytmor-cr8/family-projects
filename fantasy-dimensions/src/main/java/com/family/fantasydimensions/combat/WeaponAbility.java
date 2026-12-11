@@ -119,7 +119,7 @@ public enum WeaponAbility {
 				player.setDeltaMovement(look.scale(0.3));
 				player.hurtMarked = true;
 				player.resetFallDistance();
-				Magic.sound(level, player, SoundEvents.ENDERMAN_TELEPORT, 0.8F, 0.6F);
+				Magic.sound(level, player, com.family.fantasydimensions.registry.ModSounds.MAGIC_TELEPORT, 0.8F, 0.7F);
 			}
 			case GALE_DASH -> {
 				Vec3 dest = Magic.safeBlink(player, 7);
@@ -162,7 +162,7 @@ public enum WeaponAbility {
 				for (int i = 0; i < 3; i++) {
 					SpiritMinionEntity.summon(level, player, SpellElement.BONE, 4 * power, 600);
 				}
-				Magic.sound(level, player, SoundEvents.EVOKER_PREPARE_SUMMON, 1F, 1.2F);
+				Magic.sound(level, player, com.family.fantasydimensions.registry.ModSounds.STAFF_SUMMON, 1F, 1F);
 			}
 			case EARTH_SLAM -> {
 				for (LivingEntity e : Magic.foesAround(level, player, pos, 4)) {
@@ -192,7 +192,7 @@ public enum WeaponAbility {
 					e.hurtMarked = true;
 					e.addEffect(new MobEffectInstance(MobEffects.GLOWING, 100, 0), player);
 				}
-				Magic.sound(level, player, SoundEvents.MACE_SMASH_GROUND_HEAVY, 1.5F, 0.6F);
+				Magic.sound(level, player, com.family.fantasydimensions.registry.ModSounds.CRYSTAL_COLOSSUS_SLAM, 1.5F, 1.1F);
 				Magic.sound(level, player, SoundEvents.AMETHYST_BLOCK_RESONATE, 1.5F, 0.6F);
 			}
 		}

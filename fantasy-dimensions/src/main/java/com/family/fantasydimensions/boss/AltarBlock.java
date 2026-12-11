@@ -5,7 +5,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
@@ -52,7 +51,7 @@ public class AltarBlock extends Block {
 			}
 			server.sendParticles(ParticleTypes.EXPLOSION_EMITTER, pos.getX() + 0.5, pos.getY() + 2, pos.getZ() + 0.5, 1, 0, 0, 0, 0);
 			SpellElement.burst(server, net.minecraft.world.phys.Vec3.atCenterOf(pos).add(0, 2, 0), SpellElement.ARCANE, 200, 2.5);
-			server.playSound(null, pos, SoundEvents.WITHER_SPAWN, SoundSource.HOSTILE, 2F, 1.2F);
+			server.playSound(null, pos, com.family.fantasydimensions.registry.ModSounds.ALTAR_SUMMON, SoundSource.HOSTILE, 2F, 1F);
 			stack.consume(1, player);
 		}
 		return InteractionResult.SUCCESS;

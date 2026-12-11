@@ -6,7 +6,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
@@ -88,7 +87,7 @@ public final class RealmTravel {
 			realm.setBlockAndUpdate(gateway, ModBlocks.SKY_GATEWAY.defaultBlockState());
 			realm.setBlockAndUpdate(floor.offset(-3, 1, 3), ModBlocks.ARCANE_LAMP.defaultBlockState());
 			realm.setBlockAndUpdate(floor.offset(3, 1, 3), ModBlocks.ARCANE_LAMP.defaultBlockState());
-			realm.playSound(null, gateway, SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.BLOCKS, 1f, 1f);
+			realm.playSound(null, gateway, com.family.fantasydimensions.registry.ModSounds.GATEWAY_TRAVEL, SoundSource.BLOCKS, 1f, 1f);
 		}
 		return floor.above();
 	}

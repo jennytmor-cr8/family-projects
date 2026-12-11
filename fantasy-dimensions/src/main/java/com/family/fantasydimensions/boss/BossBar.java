@@ -44,6 +44,7 @@ public final class BossBar {
 			if (now == 3) {
 				event.setDarkenScreen(true);
 			}
+			boss.playSound(com.family.fantasydimensions.registry.ModSounds.BOSS_PHASE, 4F, 1F);
 			return now;
 		}
 		return 0;

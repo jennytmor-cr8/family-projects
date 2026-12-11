@@ -2,7 +2,6 @@ package com.family.fantasydimensions.creature;
 
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.EntityType;
@@ -58,17 +57,17 @@ public class LumifawnEntity extends Animal {
 
 	@Override
 	protected SoundEvent getAmbientSound() {
-		return SoundEvents.GOAT_AMBIENT;
+		return com.family.fantasydimensions.registry.ModSounds.LUMIFAWN_AMBIENT;
 	}
 
 	@Override
 	protected SoundEvent getHurtSound(DamageSource source) {
-		return SoundEvents.GOAT_HURT;
+		return com.family.fantasydimensions.registry.ModSounds.LUMIFAWN_HURT;
 	}
 
 	@Override
 	protected SoundEvent getDeathSound() {
-		return SoundEvents.GOAT_DEATH;
+		return com.family.fantasydimensions.registry.ModSounds.LUMIFAWN_DEATH;
 	}
 
 	@Override

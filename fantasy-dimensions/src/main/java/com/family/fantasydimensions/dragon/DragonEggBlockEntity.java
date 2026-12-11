@@ -81,7 +81,7 @@ public class DragonEggBlockEntity extends BlockEntity {
 		int cracks = egg.progress() > 0.85F ? 2 : egg.progress() > 0.55F ? 1 : 0;
 		if (state.getValue(DragonEggBlock.CRACKS) != cracks) {
 			level.setBlockAndUpdate(pos, state.setValue(DragonEggBlock.CRACKS, cracks));
-			level.playSound(null, pos, SoundEvents.SNIFFER_EGG_CRACK, SoundSource.BLOCKS, 0.8F, 1.0F);
+			level.playSound(null, pos, com.family.fantasydimensions.registry.ModSounds.DRAGON_EGG_CRACK, SoundSource.BLOCKS, 0.8F, 1.0F);
 		}
 		if (egg.heat >= HATCH_TIME && level instanceof ServerLevel server) {
 			egg.hatch(server, pos, state);

@@ -12,7 +12,6 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.BossEvent;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
@@ -110,7 +109,7 @@ public class GuardianBossEntity extends Monster {
 	protected void customServerAiStep(ServerLevel level) {
 		super.customServerAiStep(level);
 		if (bar.tick() > 0) {
-			playSound(kind == Kind.ARCHMAGE ? SoundEvents.EVOKER_PREPARE_WOLOLO : SoundEvents.WARDEN_ROAR, 3F, 0.8F);
+			playSound(kind == Kind.ARCHMAGE ? com.family.fantasydimensions.registry.ModSounds.ARCHMAGE_CAST : com.family.fantasydimensions.registry.ModSounds.CRYSTAL_COLOSSUS_ROAR, 3F, 1F);
 			SpellElement.burst(level, position().add(0, getBbHeight() / 2, 0), element(), 100, 2);
 		}
 		LivingEntity target = getTarget();
@@ -143,7 +142,7 @@ public class GuardianBossEntity extends Monster {
 			}
 			level.sendParticles(new net.minecraft.core.particles.BlockParticleOption(ParticleTypes.BLOCK,
 				level.getBlockState(blockPosition().below())), getX(), getY() + 0.2, getZ(), 120, 4, 0.2, 4, 0.2);
-			playSound(SoundEvents.MACE_SMASH_GROUND_HEAVY, 3F, 0.5F);
+			playSound(com.family.fantasydimensions.registry.ModSounds.CRYSTAL_COLOSSUS_SLAM, 3F, 1F);
 			attackTimer = phase == 3 ? 50 : 90;
 		}
 		if (phase >= 2 && --specialTimer <= 0) {
@@ -155,7 +154,7 @@ public class GuardianBossEntity extends Monster {
 				shard.shoot(Math.cos(a), 0.05, Math.sin(a), 0.9F, 0F);
 				level.addFreshEntity(shard);
 			}
-			playSound(SoundEvents.AMETHYST_CLUSTER_BREAK, 3F, 0.6F);
+			playSound(com.family.fantasydimensions.registry.ModSounds.CRYSTAL_GOLEM_DEATH, 3F, 0.8F);
 			specialTimer = phase == 3 ? 100 : 160;
 		}
 		if (phase == 3 && --summonTimer <= 0) {
@@ -188,14 +187,14 @@ public class GuardianBossEntity extends Monster {
 				orb.shoot(d.x, d.y, d.z, 0.7F, 10F);
 				level.addFreshEntity(orb);
 			}
-			playSound(SoundEvents.ILLUSIONER_CAST_SPELL, 2F, 1F);
+			playSound(com.family.fantasydimensions.registry.ModSounds.ARCHMAGE_CAST, 2F, 1.1F);
 			attackTimer = phase == 3 ? 30 : 50;
 		}
 		if (phase >= 2 && --summonTimer <= 0) {
 			for (int i = 0; i < phase; i++) {
 				SpiritMinionEntity.summon(level, this, SpellElement.SHADOW, 5F, 500);
 			}
-			playSound(SoundEvents.EVOKER_PREPARE_SUMMON, 2F, 0.8F);
+			playSound(com.family.fantasydimensions.registry.ModSounds.STAFF_SUMMON, 2F, 0.8F);
 			summonTimer = 400;
 		}
 		if (phase == 3 && --specialTimer <= 0) {
@@ -204,7 +203,7 @@ public class GuardianBossEntity extends Monster {
 			for (int r = 1; r <= 6; r++) {
 				Magic.ring(level, target.position(), r, SpellElement.SHADOW, 12 * r);
 			}
-			playSound(SoundEvents.WARDEN_SONIC_BOOM, 2F, 1.2F);
+			playSound(com.family.fantasydimensions.registry.ModSounds.BOSS_PHASE, 2F, 1.4F);
 			specialTimer = 160;
 		}
 	}
@@ -219,7 +218,7 @@ public class GuardianBossEntity extends Monster {
 				if (level.noCollision(this, getDimensions(getPose()).makeBoundingBox(p))) {
 					SpellElement.burst(level, position().add(0, 1, 0), SpellElement.SHADOW, 30, 0.5);
 					teleportTo(p.x, p.y, p.z);
-					playSound(SoundEvents.ENDERMAN_TELEPORT, 1.5F, 0.8F);
+					playSound(com.family.fantasydimensions.registry.ModSounds.MAGIC_TELEPORT, 1.5F, 0.8F);
 					break;
 				}
 			}
@@ -312,17 +311,17 @@ public class GuardianBossEntity extends Monster {
 
 	@Override
 	protected @Nullable SoundEvent getAmbientSound() {
-		return kind == Kind.ARCHMAGE ? SoundEvents.EVOKER_AMBIENT : SoundEvents.AMETHYST_BLOCK_RESONATE;
+		return kind == Kind.ARCHMAGE ? com.family.fantasydimensions.registry.ModSounds.ARCHMAGE_AMBIENT : com.family.fantasydimensions.registry.ModSounds.CRYSTAL_COLOSSUS_AMBIENT;
 	}
 
 	@Override
 	protected SoundEvent getHurtSound(DamageSource source) {
-		return kind == Kind.ARCHMAGE ? SoundEvents.EVOKER_HURT : SoundEvents.AMETHYST_BLOCK_BREAK;
+		return kind == Kind.ARCHMAGE ? com.family.fantasydimensions.registry.ModSounds.ARCHMAGE_HURT : com.family.fantasydimensions.registry.ModSounds.CRYSTAL_COLOSSUS_HURT;
 	}
 
 	@Override
 	protected SoundEvent getDeathSound() {
-		return kind == Kind.ARCHMAGE ? SoundEvents.EVOKER_DEATH : SoundEvents.WARDEN_DEATH;
+		return kind == Kind.ARCHMAGE ? com.family.fantasydimensions.registry.ModSounds.ARCHMAGE_DEATH : com.family.fantasydimensions.registry.ModSounds.CRYSTAL_COLOSSUS_DEATH;
 	}
 
 	@Override

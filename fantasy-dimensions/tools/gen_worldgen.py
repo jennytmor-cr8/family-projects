@@ -252,6 +252,13 @@ SPAWNS = {
 }
 
 
+# original tracks (tools/gen_music.py): calm and waltz, crystal, dark
+REGION_MUSIC = {r: "fantasydimensions:music.realm_calm" for r in ["heartland", "glimmerwood", "cascade_isles", "hidden_isles"]}
+REGION_MUSIC.update({r: "fantasydimensions:music.realm_crystal" for r in ["crystal_isles", "crystal_caverns", "frost_isles"]})
+REGION_MUSIC.update({r: "fantasydimensions:music.realm_dark" for r in ["ruined_expanse", "dragon_peaks", "shadow_wilds",
+                                                                       "ember_isles", "storm_spires"]})
+
+
 def biome(name, sky, fog, grass, foliage, water="#3fd6ff", temp=0.7, downfall=0.5, precip=True,
           particles=None, music=None, light=None, **feats):
     spawns = SPAWNS.get(name)
@@ -265,7 +272,7 @@ def biome(name, sky, fog, grass, foliage, water="#3fd6ff", temp=0.7, downfall=0.
     if light:
         attrs["minecraft:visual/ambient_light_color"] = light
     attrs["minecraft:audio/background_music"] = {"default": {
-        "min_delay": 6000, "max_delay": 18000, "sound": music or "minecraft:music.overworld.cherry_grove"}}
+        "min_delay": 1200, "max_delay": 6000, "sound": music or REGION_MUSIC[name]}}
     write(f"worldgen/biome/{name}.json", {
         "attributes": attrs,
         "carvers": [],

@@ -16,7 +16,6 @@ import java.util.List;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.BossEvent;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.InteractionHand;
@@ -203,7 +202,7 @@ public class AncientDragonEntity extends DragonEntity {
 					bolt.shoot(d.x, d.y, d.z, 1.3F, 2F);
 					level.addFreshEntity(bolt);
 				}
-				playSound(SoundEvents.ENDER_DRAGON_SHOOT, 2F, 0.8F);
+				playSound(com.family.fantasydimensions.registry.ModSounds.DRAGON_ROAR, 2F, 0.7F);
 				volleyCooldown = phase == 3 ? 30 : 50;
 			}
 		} else if (cycle < 300) {
@@ -224,7 +223,7 @@ public class AncientDragonEntity extends DragonEntity {
 					meteor.shoot(-0.15, -1, 0, 1.2F, 0F);
 					level.addFreshEntity(meteor);
 				}
-				playSound(SoundEvents.BLAZE_SHOOT, 3F, 0.5F);
+				playSound(com.family.fantasydimensions.registry.ModSounds.DRAGON_BREATH_FIRE, 3F, 0.6F);
 			}
 			case ICE -> { // blizzard
 				for (LivingEntity e : Magic.foesAround(level, this, c, 9)) {
@@ -235,7 +234,7 @@ public class AncientDragonEntity extends DragonEntity {
 				}
 				Magic.ring(level, c, 9, SpellElement.FROST, 90);
 				level.sendParticles(ParticleTypes.SNOWFLAKE, c.x, c.y + 4, c.z, 300, 8, 3, 8, 0.05);
-				playSound(SoundEvents.POWDER_SNOW_STEP, 3F, 0.5F);
+				playSound(com.family.fantasydimensions.registry.ModSounds.DRAGON_BREATH_ICE, 3F, 0.6F);
 			}
 			case LIGHTNING -> { // storm
 				List<LivingEntity> foes = Magic.foesAround(level, this, c, 16);
@@ -261,7 +260,7 @@ public class AncientDragonEntity extends DragonEntity {
 				for (int r = 2; r <= 10; r += 2) {
 					Magic.ring(level, position(), r, SpellElement.WATER, 12 * r);
 				}
-				playSound(SoundEvents.TRIDENT_RIPTIDE_3.value(), 3F, 0.6F);
+				playSound(com.family.fantasydimensions.registry.ModSounds.DRAGON_BREATH_WATER, 3F, 0.6F);
 				useAbilityAsBoss(level);
 			}
 		}
@@ -277,7 +276,7 @@ public class AncientDragonEntity extends DragonEntity {
 	}
 
 	private void roar(ServerLevel level) {
-		playSound(SoundEvents.ENDER_DRAGON_GROWL, 4F, 0.7F);
+		playSound(com.family.fantasydimensions.registry.ModSounds.ANCIENT_DRAGON_ROAR, 4F, 1F);
 		SpellElement.burst(level, position().add(0, 3, 0), spell(), 120, 3);
 	}
 

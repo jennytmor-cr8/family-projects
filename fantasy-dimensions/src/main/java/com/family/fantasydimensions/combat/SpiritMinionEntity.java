@@ -8,7 +8,6 @@ import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -170,17 +169,17 @@ public class SpiritMinionEntity extends PathfinderMob {
 
 	@Override
 	protected @Nullable SoundEvent getAmbientSound() {
-		return SoundEvents.ALLAY_AMBIENT_WITHOUT_ITEM;
+		return com.family.fantasydimensions.registry.ModSounds.GLIMMER_MOTH_AMBIENT;
 	}
 
 	@Override
 	protected SoundEvent getHurtSound(DamageSource source) {
-		return SoundEvents.ALLAY_HURT;
+		return com.family.fantasydimensions.registry.ModSounds.SPELL_IMPACT;
 	}
 
 	@Override
 	protected SoundEvent getDeathSound() {
-		return SoundEvents.ALLAY_DEATH;
+		return com.family.fantasydimensions.registry.ModSounds.STAFF_CAST;
 	}
 
 	@Override

@@ -122,7 +122,7 @@ public class SpellBoltEntity extends ThrowableProjectile {
 					}
 				}
 			}
-			playSound(net.minecraft.sounds.SoundEvents.AMETHYST_BLOCK_BREAK, 0.6F, 1.4F);
+			playSound(com.family.fantasydimensions.registry.ModSounds.SPELL_IMPACT, 0.7F, 1F);
 			discard();
 		}
 	}

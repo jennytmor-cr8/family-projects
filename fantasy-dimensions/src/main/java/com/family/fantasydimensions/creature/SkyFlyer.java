@@ -83,7 +83,7 @@ public class SkyFlyer extends PathfinderMob {
 
 	@Override
 	protected net.minecraft.sounds.SoundEvent getAmbientSound() {
-		return ray ? net.minecraft.sounds.SoundEvents.DOLPHIN_AMBIENT : null;
+		return ray ? com.family.fantasydimensions.registry.ModSounds.SKY_RAY_AMBIENT : com.family.fantasydimensions.registry.ModSounds.GLIMMER_MOTH_AMBIENT;
 	}
 
 	@Override

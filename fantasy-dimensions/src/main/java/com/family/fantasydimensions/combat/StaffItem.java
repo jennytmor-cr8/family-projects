@@ -71,11 +71,11 @@ public class StaffItem extends Item {
 		switch (family) {
 			case GEMWOOD -> {
 				shoot(level, player, SpellBoltEntity.create(level, player, element, 4 * power, 0.35F), 1.6F, 0F);
-				Magic.sound(level, player, SoundEvents.AMETHYST_BLOCK_CHIME, 1F, 1.4F);
+				Magic.sound(level, player, com.family.fantasydimensions.registry.ModSounds.STAFF_CAST, 1F, 1.1F);
 			}
 			case LANTERN -> {
 				shoot(level, player, SpellBoltEntity.create(level, player, element, 5 * power, 0.45F).homing(), 1.0F, 0F);
-				Magic.sound(level, player, SoundEvents.ILLUSIONER_CAST_SPELL, 0.8F, 1.5F);
+				Magic.sound(level, player, com.family.fantasydimensions.registry.ModSounds.STAFF_CAST, 0.8F, 0.9F);
 			}
 			case TIDEHOOK -> {
 				shoot(level, player, SpellBoltEntity.create(level, player, element, 8 * power, 0.7F).splash(3F), 1.2F, 0F);
@@ -85,7 +85,7 @@ public class StaffItem extends Item {
 				for (int i = -2; i <= 2; i++) {
 					shoot(level, player, SpellBoltEntity.create(level, player, element, 3.5F * power, 0.25F), 1.8F, i * 8F);
 				}
-				Magic.sound(level, player, SoundEvents.AMETHYST_CLUSTER_BREAK, 1F, 1.6F);
+				Magic.sound(level, player, com.family.fantasydimensions.registry.ModSounds.STAFF_CAST, 1F, 1.3F);
 			}
 			case RUNEFRAME -> {
 				LivingEntity target = Magic.lookTarget(player, 24);
@@ -100,7 +100,7 @@ public class StaffItem extends Item {
 				for (int i = 0; i < 2; i++) {
 					SpiritMinionEntity.summon(level, player, element, 3 * power, 600);
 				}
-				Magic.sound(level, player, SoundEvents.EVOKER_PREPARE_SUMMON, 1F, 1.5F);
+				Magic.sound(level, player, com.family.fantasydimensions.registry.ModSounds.STAFF_SUMMON, 1F, 1.1F);
 			}
 			case WINGSTONE -> {
 				Vec3 dest = Magic.safeBlink(player, 10 + 6 * power);
@@ -113,7 +113,7 @@ public class StaffItem extends Item {
 				player.resetFallDistance();
 				player.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 60, 0));
 				SpellElement.burst(level, dest.add(0, 1, 0), element, 30, 0.4);
-				Magic.sound(level, player, SoundEvents.CHORUS_FRUIT_TELEPORT, 1F, 1.2F);
+				Magic.sound(level, player, com.family.fantasydimensions.registry.ModSounds.MAGIC_TELEPORT, 1F, 1.1F);
 			}
 			case PHIAL -> {
 				AABB box = player.getBoundingBox().inflate(8);
@@ -124,7 +124,7 @@ public class StaffItem extends Item {
 					SpellElement.burst(level, ally.position().add(0, 1, 0), element, 16, 0.5);
 				}
 				Magic.ring(level, player.position(), 8, element, 64);
-				Magic.sound(level, player, SoundEvents.BEACON_POWER_SELECT, 1F, 1.6F);
+				Magic.sound(level, player, com.family.fantasydimensions.registry.ModSounds.STAFF_SHIELD, 1F, 1.1F);
 			}
 		}
 		return true;

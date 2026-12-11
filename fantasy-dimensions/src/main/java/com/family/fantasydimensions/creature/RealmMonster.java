@@ -5,7 +5,6 @@ import com.family.fantasydimensions.combat.SpellElement;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -112,7 +111,7 @@ public class RealmMonster extends Monster implements RangedAttackMob {
 		Vec3 d = target.getEyePosition().subtract(bolt.position());
 		bolt.shoot(d.x, d.y, d.z, 1.1F, 4F);
 		server.addFreshEntity(bolt);
-		playSound(SoundEvents.BLAZE_SHOOT, 0.8F, 1.6F);
+		playSound(com.family.fantasydimensions.registry.ModSounds.EMBER_IMP_SHOOT, 0.8F, 1.0F);
 	}
 
 	@Override
@@ -173,32 +172,33 @@ public class RealmMonster extends Monster implements RangedAttackMob {
 	@Override
 	protected SoundEvent getAmbientSound() {
 		return switch (kind) {
-			case EMBER_IMP -> SoundEvents.BLAZE_AMBIENT;
-			case SHADE_WRAITH -> SoundEvents.VEX_AMBIENT;
-			case FROST_WOLF -> SoundEvents.POLAR_BEAR_WARNING;
-			case RUIN_SENTINEL, CRYSTAL_GOLEM -> null;
+			case EMBER_IMP -> com.family.fantasydimensions.registry.ModSounds.EMBER_IMP_AMBIENT;
+			case SHADE_WRAITH -> com.family.fantasydimensions.registry.ModSounds.SHADE_WRAITH_AMBIENT;
+			case FROST_WOLF -> com.family.fantasydimensions.registry.ModSounds.FROST_WOLF_AMBIENT;
+			case RUIN_SENTINEL -> com.family.fantasydimensions.registry.ModSounds.RUIN_SENTINEL_AMBIENT;
+			case CRYSTAL_GOLEM -> com.family.fantasydimensions.registry.ModSounds.CRYSTAL_GOLEM_AMBIENT;
 		};
 	}
 
 	@Override
 	protected SoundEvent getHurtSound(DamageSource source) {
 		return switch (kind) {
-			case EMBER_IMP -> SoundEvents.BLAZE_HURT;
-			case SHADE_WRAITH -> SoundEvents.VEX_HURT;
-			case FROST_WOLF -> SoundEvents.POLAR_BEAR_HURT;
-			case RUIN_SENTINEL -> SoundEvents.IRON_GOLEM_HURT;
-			case CRYSTAL_GOLEM -> SoundEvents.AMETHYST_BLOCK_HIT;
+			case EMBER_IMP -> com.family.fantasydimensions.registry.ModSounds.EMBER_IMP_HURT;
+			case SHADE_WRAITH -> com.family.fantasydimensions.registry.ModSounds.SHADE_WRAITH_HURT;
+			case FROST_WOLF -> com.family.fantasydimensions.registry.ModSounds.FROST_WOLF_HURT;
+			case RUIN_SENTINEL -> com.family.fantasydimensions.registry.ModSounds.RUIN_SENTINEL_HURT;
+			case CRYSTAL_GOLEM -> com.family.fantasydimensions.registry.ModSounds.CRYSTAL_GOLEM_HURT;
 		};
 	}
 
 	@Override
 	protected SoundEvent getDeathSound() {
 		return switch (kind) {
-			case EMBER_IMP -> SoundEvents.BLAZE_DEATH;
-			case SHADE_WRAITH -> SoundEvents.VEX_DEATH;
-			case FROST_WOLF -> SoundEvents.POLAR_BEAR_DEATH;
-			case RUIN_SENTINEL -> SoundEvents.IRON_GOLEM_DEATH;
-			case CRYSTAL_GOLEM -> SoundEvents.AMETHYST_BLOCK_BREAK;
+			case EMBER_IMP -> com.family.fantasydimensions.registry.ModSounds.EMBER_IMP_DEATH;
+			case SHADE_WRAITH -> com.family.fantasydimensions.registry.ModSounds.SHADE_WRAITH_DEATH;
+			case FROST_WOLF -> com.family.fantasydimensions.registry.ModSounds.FROST_WOLF_DEATH;
+			case RUIN_SENTINEL -> com.family.fantasydimensions.registry.ModSounds.RUIN_SENTINEL_DEATH;
+			case CRYSTAL_GOLEM -> com.family.fantasydimensions.registry.ModSounds.CRYSTAL_GOLEM_DEATH;
 		};
 	}
 

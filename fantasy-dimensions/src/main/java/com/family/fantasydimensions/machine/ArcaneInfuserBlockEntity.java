@@ -5,7 +5,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.NonNullList;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.WorldlyContainer;
@@ -90,7 +89,7 @@ public class ArcaneInfuserBlockEntity extends BaseContainerBlockEntity implement
 				be.items.get(CATALYST).shrink(1);
 				be.charge--;
 				be.progress = 0;
-				level.playSound(null, pos, SoundEvents.ENCHANTMENT_TABLE_USE, SoundSource.BLOCKS, 1F, 1.2F);
+				level.playSound(null, pos, com.family.fantasydimensions.registry.ModSounds.INFUSER_FINISH, SoundSource.BLOCKS, 1F, 1F);
 			}
 			be.setChanged();
 		} else if (be.progress > 0) {

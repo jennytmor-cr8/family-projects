@@ -1,0 +1,382 @@
+{
+  "dragon.ambient": {
+    "sounds": [
+      "fantasydimensions:dragon/ambient1",
+      "fantasydimensions:dragon/ambient2",
+      "fantasydimensions:dragon/ambient3"
+    ],
+    "subtitle": "subtitles.fantasydimensions.dragon.ambient"
+  },
+  "dragon.hatchling": {
+    "sounds": [
+      "fantasydimensions:dragon/hatchling1",
+      "fantasydimensions:dragon/hatchling2",
+      "fantasydimensions:dragon/hatchling3"
+    ],
+    "subtitle": "subtitles.fantasydimensions.dragon.hatchling"
+  },
+  "dragon.hurt": {
+    "sounds": [
+      "fantasydimensions:dragon/hurt1",
+      "fantasydimensions:dragon/hurt2"
+    ],
+    "subtitle": "subtitles.fantasydimensions.dragon.hurt"
+  },
+  "dragon.death": {
+    "sounds": [
+      "fantasydimensions:dragon/death"
+    ],
+    "subtitle": "subtitles.fantasydimensions.dragon.death"
+  },
+  "dragon.roar": {
+    "sounds": [
+      "fantasydimensions:dragon/roar1",
+      "fantasydimensions:dragon/roar2"
+    ],
+    "subtitle": "subtitles.fantasydimensions.dragon.roar"
+  },
+  "dragon.breath.fire": {
+    "sounds": [
+      "fantasydimensions:dragon/breath/fire"
+    ],
+    "subtitle": "subtitles.fantasydimensions.dragon.breath.fire"
+  },
+  "dragon.breath.ice": {
+    "sounds": [
+      "fantasydimensions:dragon/breath/ice"
+    ],
+    "subtitle": "subtitles.fantasydimensions.dragon.breath.ice"
+  },
+  "dragon.breath.lightning": {
+    "sounds": [
+      "fantasydimensions:dragon/breath/lightning"
+    ],
+    "subtitle": "subtitles.fantasydimensions.dragon.breath.lightning"
+  },
+  "dragon.breath.water": {
+    "sounds": [
+      "fantasydimensions:dragon/breath/water"
+    ],
+    "subtitle": "subtitles.fantasydimensions.dragon.breath.water"
+  },
+  "dragon.flap": {
+    "sounds": [
+      "fantasydimensions:dragon/flap"
+    ],
+    "subtitle": "subtitles.fantasydimensions.dragon.flap"
+  },
+  "lumifawn.ambient": {
+    "sounds": [
+      "fantasydimensions:lumifawn/ambient1",
+      "fantasydimensions:lumifawn/ambient2",
+      "fantasydimensions:lumifawn/ambient3"
+    ],
+    "subtitle": "subtitles.fantasydimensions.lumifawn.ambient"
+  },
+  "lumifawn.hurt": {
+    "sounds": [
+      "fantasydimensions:lumifawn/hurt1",
+      "fantasydimensions:lumifawn/hurt2"
+    ],
+    "subtitle": "subtitles.fantasydimensions.lumifawn.hurt"
+  },
+  "lumifawn.death": {
+    "sounds": [
+      "fantasydimensions:lumifawn/death"
+    ],
+    "subtitle": "subtitles.fantasydimensions.lumifawn.death"
+  },
+  "sky_ray.ambient": {
+    "sounds": [
+      "fantasydimensions:sky_ray/ambient1",
+      "fantasydimensions:sky_ray/ambient2"
+    ],
+    "subtitle": "subtitles.fantasydimensions.sky_ray.ambient"
+  },
+  "glimmer_moth.ambient": {
+    "sounds": [
+      "fantasydimensions:glimmer_moth/ambient1",
+      "fantasydimensions:glimmer_moth/ambient2"
+    ],
+    "subtitle": "subtitles.fantasydimensions.glimmer_moth.ambient"
+  },
+  "crystal_golem.ambient": {
+    "sounds": [
+      "fantasydimensions:crystal_golem/ambient1",
+      "fantasydimensions:crystal_golem/ambient2"
+    ],
+    "subtitle": "subtitles.fantasydimensions.crystal_golem.ambient"
+  },
+  "crystal_golem.hurt": {
+    "sounds": [
+      "fantasydimensions:crystal_golem/hurt1",
+      "fantasydimensions:crystal_golem/hurt2"
+    ],
+    "subtitle": "subtitles.fantasydimensions.crystal_golem.hurt"
+  },
+  "crystal_golem.death": {
+    "sounds": [
+      "fantasydimensions:crystal_golem/death"
+    ],
+    "subtitle": "subtitles.fantasydimensions.crystal_golem.death"
+  },
+  "ember_imp.ambient": {
+    "sounds": [
+      "fantasydimensions:ember_imp/ambient1",
+      "fantasydimensions:ember_imp/ambient2",
+      "fantasydimensions:ember_imp/ambient3"
+    ],
+    "subtitle": "subtitles.fantasydimensions.ember_imp.ambient"
+  },
+  "ember_imp.hurt": {
+    "sounds": [
+      "fantasydimensions:ember_imp/hurt1",
+      "fantasydimensions:ember_imp/hurt2"
+    ],
+    "subtitle": "subtitles.fantasydimensions.ember_imp.hurt"
+  },
+  "ember_imp.death": {
+    "sounds": [
+      "fantasydimensions:ember_imp/death"
+    ],
+    "subtitle": "subtitles.fantasydimensions.ember_imp.death"
+  },
+  "ember_imp.shoot": {
+    "sounds": [
+      "fantasydimensions:ember_imp/shoot"
+    ],
+    "subtitle": "subtitles.fantasydimensions.ember_imp.shoot"
+  },
+  "shade_wraith.ambient": {
+    "sounds": [
+      "fantasydimensions:shade_wraith/ambient1",
+      "fantasydimensions:shade_wraith/ambient2"
+    ],
+    "subtitle": "subtitles.fantasydimensions.shade_wraith.ambient"
+  },
+  "shade_wraith.hurt": {
+    "sounds": [
+      "fantasydimensions:shade_wraith/hurt1",
+      "fantasydimensions:shade_wraith/hurt2"
+    ],
+    "subtitle": "subtitles.fantasydimensions.shade_wraith.hurt"
+  },
+  "shade_wraith.death": {
+    "sounds": [
+      "fantasydimensions:shade_wraith/death"
+    ],
+    "subtitle": "subtitles.fantasydimensions.shade_wraith.death"
+  },
+  "frost_wolf.ambient": {
+    "sounds": [
+      "fantasydimensions:frost_wolf/ambient1",
+      "fantasydimensions:frost_wolf/ambient2"
+    ],
+    "subtitle": "subtitles.fantasydimensions.frost_wolf.ambient"
+  },
+  "frost_wolf.hurt": {
+    "sounds": [
+      "fantasydimensions:frost_wolf/hurt1",
+      "fantasydimensions:frost_wolf/hurt2"
+    ],
+    "subtitle": "subtitles.fantasydimensions.frost_wolf.hurt"
+  },
+  "frost_wolf.death": {
+    "sounds": [
+      "fantasydimensions:frost_wolf/death"
+    ],
+    "subtitle": "subtitles.fantasydimensions.frost_wolf.death"
+  },
+  "ruin_sentinel.ambient": {
+    "sounds": [
+      "fantasydimensions:ruin_sentinel/ambient1",
+      "fantasydimensions:ruin_sentinel/ambient2"
+    ],
+    "subtitle": "subtitles.fantasydimensions.ruin_sentinel.ambient"
+  },
+  "ruin_sentinel.hurt": {
+    "sounds": [
+      "fantasydimensions:ruin_sentinel/hurt1",
+      "fantasydimensions:ruin_sentinel/hurt2"
+    ],
+    "subtitle": "subtitles.fantasydimensions.ruin_sentinel.hurt"
+  },
+  "ruin_sentinel.death": {
+    "sounds": [
+      "fantasydimensions:ruin_sentinel/death"
+    ],
+    "subtitle": "subtitles.fantasydimensions.ruin_sentinel.death"
+  },
+  "ruin_sentinel.slam": {
+    "sounds": [
+      "fantasydimensions:ruin_sentinel/slam"
+    ],
+    "subtitle": "subtitles.fantasydimensions.ruin_sentinel.slam"
+  },
+  "crystal_colossus.ambient": {
+    "sounds": [
+      "fantasydimensions:crystal_colossus/ambient"
+    ],
+    "subtitle": "subtitles.fantasydimensions.crystal_colossus.ambient"
+  },
+  "crystal_colossus.roar": {
+    "sounds": [
+      "fantasydimensions:crystal_colossus/roar"
+    ],
+    "subtitle": "subtitles.fantasydimensions.crystal_colossus.roar"
+  },
+  "crystal_colossus.hurt": {
+    "sounds": [
+      "fantasydimensions:crystal_colossus/hurt"
+    ],
+    "subtitle": "subtitles.fantasydimensions.crystal_colossus.hurt"
+  },
+  "crystal_colossus.death": {
+    "sounds": [
+      "fantasydimensions:crystal_colossus/death"
+    ],
+    "subtitle": "subtitles.fantasydimensions.crystal_colossus.death"
+  },
+  "crystal_colossus.slam": {
+    "sounds": [
+      "fantasydimensions:crystal_colossus/slam"
+    ],
+    "subtitle": "subtitles.fantasydimensions.crystal_colossus.slam"
+  },
+  "archmage.ambient": {
+    "sounds": [
+      "fantasydimensions:archmage/ambient1",
+      "fantasydimensions:archmage/ambient2"
+    ],
+    "subtitle": "subtitles.fantasydimensions.archmage.ambient"
+  },
+  "archmage.hurt": {
+    "sounds": [
+      "fantasydimensions:archmage/hurt"
+    ],
+    "subtitle": "subtitles.fantasydimensions.archmage.hurt"
+  },
+  "archmage.death": {
+    "sounds": [
+      "fantasydimensions:archmage/death"
+    ],
+    "subtitle": "subtitles.fantasydimensions.archmage.death"
+  },
+  "archmage.cast": {
+    "sounds": [
+      "fantasydimensions:archmage/cast"
+    ],
+    "subtitle": "subtitles.fantasydimensions.archmage.cast"
+  },
+  "magic.teleport": {
+    "sounds": [
+      "fantasydimensions:magic/teleport"
+    ],
+    "subtitle": "subtitles.fantasydimensions.magic.teleport"
+  },
+  "boss.phase": {
+    "sounds": [
+      "fantasydimensions:boss/phase"
+    ],
+    "subtitle": "subtitles.fantasydimensions.boss.phase"
+  },
+  "ancient_dragon.roar": {
+    "sounds": [
+      "fantasydimensions:ancient_dragon/roar1",
+      "fantasydimensions:ancient_dragon/roar2"
+    ],
+    "subtitle": "subtitles.fantasydimensions.ancient_dragon.roar"
+  },
+  "ancient_dragon.storm": {
+    "sounds": [
+      "fantasydimensions:ancient_dragon/storm"
+    ],
+    "subtitle": "subtitles.fantasydimensions.ancient_dragon.storm"
+  },
+  "staff.cast": {
+    "sounds": [
+      "fantasydimensions:staff/cast1",
+      "fantasydimensions:staff/cast2"
+    ],
+    "subtitle": "subtitles.fantasydimensions.staff.cast"
+  },
+  "staff.summon": {
+    "sounds": [
+      "fantasydimensions:staff/summon"
+    ],
+    "subtitle": "subtitles.fantasydimensions.staff.summon"
+  },
+  "staff.shield": {
+    "sounds": [
+      "fantasydimensions:staff/shield"
+    ],
+    "subtitle": "subtitles.fantasydimensions.staff.shield"
+  },
+  "spell.impact": {
+    "sounds": [
+      "fantasydimensions:spell/impact"
+    ],
+    "subtitle": "subtitles.fantasydimensions.spell.impact"
+  },
+  "altar.summon": {
+    "sounds": [
+      "fantasydimensions:altar/summon"
+    ],
+    "subtitle": "subtitles.fantasydimensions.altar.summon"
+  },
+  "gateway.travel": {
+    "sounds": [
+      "fantasydimensions:gateway/travel"
+    ],
+    "subtitle": "subtitles.fantasydimensions.gateway.travel"
+  },
+  "infuser.finish": {
+    "sounds": [
+      "fantasydimensions:infuser/finish"
+    ],
+    "subtitle": "subtitles.fantasydimensions.infuser.finish"
+  },
+  "dragon_egg.crack": {
+    "sounds": [
+      "fantasydimensions:dragon_egg/crack1",
+      "fantasydimensions:dragon_egg/crack2"
+    ],
+    "subtitle": "subtitles.fantasydimensions.dragon_egg.crack"
+  },
+  "music.realm_calm": {
+    "sounds": [
+      {
+        "name": "fantasydimensions:music/skyward",
+        "stream": true
+      },
+      {
+        "name": "fantasydimensions:music/glimmerwood_waltz",
+        "stream": true
+      }
+    ]
+  },
+  "music.realm_crystal": {
+    "sounds": [
+      {
+        "name": "fantasydimensions:music/crystal_echoes",
+        "stream": true
+      }
+    ]
+  },
+  "music.realm_dark": {
+    "sounds": [
+      {
+        "name": "fantasydimensions:music/ancient_embers",
+        "stream": true
+      }
+    ]
+  },
+  "music.boss": {
+    "sounds": [
+      {
+        "name": "fantasydimensions:music/wings_of_the_ancients",
+        "stream": true
+      }
+    ]
+  }
+}

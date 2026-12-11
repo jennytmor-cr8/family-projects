@@ -351,6 +351,9 @@ public class DragonEntity extends TamableAnimal {
 			if (isTame() && stage().canBeRidden() && random.nextInt(18000) == 0) {
 				spawnAtLocation(server, new net.minecraft.world.item.ItemStack(com.family.fantasydimensions.combat.ModCombat.DRAGON_SCALE));
 			}
+			if (isFlying() && tickCount % 16 == 0) {
+				playSound(com.family.fantasydimensions.registry.ModSounds.DRAGON_FLAP, 0.5F + 0.25F * stage().ordinal(), getVoicePitch());
+			}
 			if (isTame() && tickCount % 40 == 0) {
 				if (stage() == DragonStage.ADULT && getOwner() instanceof ServerPlayer owner) {
 					com.family.fantasydimensions.registry.ModAdvancements.award(owner, "adult");
@@ -652,10 +655,10 @@ public class DragonEntity extends TamableAnimal {
 
 	private SoundEvent breathSound() {
 		return switch (element) {
-			case FIRE -> SoundEvents.BLAZE_SHOOT;
-			case ICE -> SoundEvents.POWDER_SNOW_STEP;
-			case LIGHTNING -> SoundEvents.BEACON_AMBIENT;
-			case WATER -> SoundEvents.BUBBLE_COLUMN_UPWARDS_AMBIENT;
+			case FIRE -> com.family.fantasydimensions.registry.ModSounds.DRAGON_BREATH_FIRE;
+			case ICE -> com.family.fantasydimensions.registry.ModSounds.DRAGON_BREATH_ICE;
+			case LIGHTNING -> com.family.fantasydimensions.registry.ModSounds.DRAGON_BREATH_LIGHTNING;
+			case WATER -> com.family.fantasydimensions.registry.ModSounds.DRAGON_BREATH_WATER;
 		};
 	}
 
@@ -711,7 +714,7 @@ public class DragonEntity extends TamableAnimal {
 			}
 			heal(10F);
 		}
-		playSound(element == DragonElement.LIGHTNING ? SoundEvents.LIGHTNING_BOLT_THUNDER : SoundEvents.ENDER_DRAGON_GROWL, 1.5F, 1.2F);
+		playSound(element == DragonElement.LIGHTNING ? SoundEvents.LIGHTNING_BOLT_THUNDER : com.family.fantasydimensions.registry.ModSounds.DRAGON_ROAR, 1.5F, 1.0F);
 		entityData.set(DATA_ABILITY_COOLDOWN, 400);
 		return true;
 	}
@@ -971,17 +974,17 @@ public class DragonEntity extends TamableAnimal {
 
 	@Override
 	protected SoundEvent getAmbientSound() {
-		return stage() == DragonStage.HATCHLING ? SoundEvents.PARROT_AMBIENT : SoundEvents.ENDER_DRAGON_AMBIENT;
+		return stage() == DragonStage.HATCHLING ? com.family.fantasydimensions.registry.ModSounds.DRAGON_HATCHLING : com.family.fantasydimensions.registry.ModSounds.DRAGON_AMBIENT;
 	}
 
 	@Override
 	protected SoundEvent getHurtSound(DamageSource source) {
-		return SoundEvents.ENDER_DRAGON_HURT;
+		return stage() == DragonStage.HATCHLING ? com.family.fantasydimensions.registry.ModSounds.DRAGON_HATCHLING : com.family.fantasydimensions.registry.ModSounds.DRAGON_HURT;
 	}
 
 	@Override
 	protected SoundEvent getDeathSound() {
-		return SoundEvents.ENDER_DRAGON_HURT;
+		return com.family.fantasydimensions.registry.ModSounds.DRAGON_DEATH;
 	}
 
 	@Override
