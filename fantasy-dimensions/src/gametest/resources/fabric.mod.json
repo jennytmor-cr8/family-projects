@@ -5,7 +5,7 @@
 	"name": "Fantasy Dimensions Game Tests",
 	"environment": "*",
 	"entrypoints": {
-		"fabric-client-gametest": ["com.family.fantasydimensions.gametest.VisualTourTest", "com.family.fantasydimensions.gametest.DragonShowcaseTest", "com.family.fantasydimensions.gametest.DragonGameplayTest", "com.family.fantasydimensions.gametest.CombatTest", "com.family.fantasydimensions.gametest.CreatureTest", "com.family.fantasydimensions.gametest.StructureTest", "com.family.fantasydimensions.gametest.MachineTest", "com.family.fantasydimensions.gametest.BestiaryTest", "com.family.fantasydimensions.gametest.SoundTest"]
+		"fabric-client-gametest": ["com.family.fantasydimensions.gametest.VisualTourTest", "com.family.fantasydimensions.gametest.DragonShowcaseTest", "com.family.fantasydimensions.gametest.DragonGameplayTest", "com.family.fantasydimensions.gametest.CombatTest", "com.family.fantasydimensions.gametest.CreatureTest", "com.family.fantasydimensions.gametest.StructureTest", "com.family.fantasydimensions.gametest.MachineTest", "com.family.fantasydimensions.gametest.BestiaryTest", "com.family.fantasydimensions.gametest.SoundTest", "com.family.fantasydimensions.gametest.PersistenceTest", "com.family.fantasydimensions.gametest.MultiplayerTest"]
 	},
 	"depends": {"fantasydimensions": "*"}
 }

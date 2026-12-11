@@ -12,7 +12,7 @@
 | 8 | Weapons, armor, magic | ✅ done | 10 legendary weapons with powers, 24 staffs (8 kinds), 2 bows, spear/tools, 5 armor sets with set bonuses; `CombatTest` |
 | 9 | Structures + bosses | ✅ done | 6 bosses (4 Ancient Dragons, Crystal Colossus, Archmage Veyl) with boss bars, 3 phases, special attacks and rewards, summoned by sigils on an Ancient Altar (`CreatureTest`). 8 structure types generated per region with loot chests (`StructureTest`) |
 | 10 | Interfaces, sounds, effects | ✅ done | Dragon screen, Arcane Infuser, Runic Coffer, 6 paintings (`MachineTest`); Realm Bestiary + 27 advancements (`BestiaryTest`); 53 original synthesized sound events + 5 original music tracks with region and boss music (`SoundTest`) |
-| 11 | Multiplayer + persistence tests | ⏳ | Dragon data save/load round-trip tested |
+| 11 | Multiplayer + persistence tests | ✅ done | `PersistenceTest`: save, quit and reopen a world (dragon genes, level, name, order, owner, saddle, armor, bag; Bestiary; machines; realm return point). `MultiplayerTest`: real dedicated server over the network (dragon sync, dragon screen, Bestiary sync, realm travel, boss bar). Client code is kept out of the common source set by Loom's split source sets |
 | 12 | Final JAR | ⬜ | |
 
 ## Running the checks
@@ -23,7 +23,7 @@ export JAVA_HOME=/usr/lib/jvm/java-25-openjdk-amd64
 FD_TESTS=combat,gameplay xvfb-run -a ./gradlew runClientGameTest
 ```
 
-`FD_TESTS` picks tests by name (`tour`, `dragons`, `gameplay`, `combat`, `creatures`, `structures`, `machines`, `bestiary`, `sounds`); empty runs all. Screenshots land in
+`FD_TESTS` picks tests by name (`tour`, `dragons`, `gameplay`, `combat`, `creatures`, `structures`, `machines`, `bestiary`, `sounds`, `persistence`, `multiplayer`); empty runs all. Screenshots land in
 `build/run/clientGameTest/screenshots`.
 
 ## Getting the combat items in survival
